@@ -1,40 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <link rel="preload" as="image" href="icon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Haal Chaal — India's fast, secure, and glassmorphic Android messaging app with HD voice & video calling, 24-hour status updates, custom wallpapers, and offline-first sync.">
+    <meta name="theme-color" content="#00A859">
     <title>Haal Chaal - Premium Secure Messaging</title>
 
     <!-- Google AdSense Verification Code -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
 
     <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
                     colors: {
                         'hc-green': 'var(--hc-green)',
                         'hc-neon': 'var(--hc-neon)',
-                        'app-bg': 'var(--app-bg)',
-                        'app-header': 'var(--app-header)',
+                        'hc-dark-green': 'var(--hc-dark-green)',
+                        'bg-page': 'var(--bg-page)',
+                        'bg-surface': 'var(--bg-surface)',
                         'text-primary': 'var(--text-primary)',
                         'text-secondary': 'var(--text-secondary)',
                         'border-glass-subtle': 'var(--border-glass-subtle)'
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
         /* ==========================================================================
-           1. CSS VARIABLES & DUAL THEME ARCHITECTURE
+           1. CSS VARIABLES & DUAL THEME ARCHITECTURE (Original Haal Chaal Palette)
            ========================================================================== */
         :root {
             /* HaalChaal Mode (Light) */
@@ -44,52 +54,39 @@
 
             --bg-page: #F4F9F6;
             --bg-surface: #FFFFFF;
-            --bg-glass: rgba(255, 255, 255, 0.7);
-            --bg-glass-heavy: rgba(255, 255, 255, 0.85);
+            --bg-glass: rgba(255, 255, 255, 0.72);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.88);
 
-            --border-glass: rgba(255, 255, 255, 0.8);
-            --border-glass-subtle: rgba(0, 0, 0, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.85);
+            --border-glass-subtle: rgba(17, 27, 33, 0.07);
 
             --text-primary: #111B21;
-            --text-secondary: #667781;
+            --text-secondary: #54656F;
 
-            --shadow-glass: 0 20px 40px -10px rgba(0, 168, 89, 0.15);
-            --shadow-neon: 0 0 25px rgba(0, 230, 118, 0.2);
-
-            /* Glossy Transparent App UI (Inside Phone) */
-            --app-bg-glass: rgba(255, 255, 255, 0.4);
-            --app-header-glass: rgba(255, 255, 255, 0.65);
-            --item-hover-glass: rgba(255, 255, 255, 0.3);
-            --msg-in: rgba(255, 255, 255, 0.85);
-            --msg-out: rgba(231, 255, 219, 0.9);
+            --shadow-glass: 0 20px 42px -12px rgba(0, 168, 89, 0.14);
+            --shadow-neon: 0 0 28px rgba(0, 230, 118, 0.22);
 
             --status-ring: conic-gradient(from 0deg, var(--hc-green), var(--hc-neon), var(--hc-green));
-            --particle-color: rgba(0, 168, 89, 0.25);
+            --particle-color: rgba(0, 168, 89, 0.24);
         }
 
-        /* Enhanced Dark Mode Override (Deep & Glowing) */
+        /* Enhanced Dark Mode Override (Deep Obsidian & Glowing Emerald) */
         [data-theme="dark"] {
             --bg-page: #060A0D;
             --bg-surface: #0E161C;
-            --bg-glass: rgba(14, 22, 28, 0.6);
-            --bg-glass-heavy: rgba(14, 22, 28, 0.9);
+            --bg-glass: rgba(14, 22, 28, 0.68);
+            --bg-glass-heavy: rgba(10, 16, 20, 0.92);
 
-            --border-glass: rgba(0, 230, 118, 0.15);
-            --border-glass-subtle: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(0, 230, 118, 0.18);
+            --border-glass-subtle: rgba(255, 255, 255, 0.06);
 
-            --text-primary: #F0F4F8;
+            --text-primary: #E9EDEF;
             --text-secondary: #94A3B8;
 
-            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
-            --shadow-neon: 0 0 45px rgba(0, 230, 118, 0.25);
+            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.88);
+            --shadow-neon: 0 0 45px rgba(0, 230, 118, 0.26);
 
-            --app-bg-glass: rgba(10, 16, 20, 0.5);
-            --app-header-glass: rgba(15, 23, 30, 0.7);
-            --item-hover-glass: rgba(255, 255, 255, 0.06);
-            --msg-in: rgba(20, 30, 38, 0.9);
-            --msg-out: rgba(0, 92, 75, 0.9);
-
-            --particle-color: rgba(0, 230, 118, 0.15);
+            --particle-color: rgba(0, 230, 118, 0.16);
         }
 
         /* ==========================================================================
@@ -101,14 +98,14 @@
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-page);
             color: var(--text-primary);
-            transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s ease;
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s ease;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border-glass-subtle); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 168, 89, 0.25); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--hc-green); }
 
         /* ==========================================================================
@@ -116,7 +113,9 @@
            ========================================================================== */
         #particleCanvas {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
             z-index: -2;
             pointer-events: none;
         }
@@ -124,265 +123,455 @@
         .ambient-mesh {
             position: fixed;
             border-radius: 50%;
-            filter: blur(100px);
+            filter: blur(105px);
             z-index: -1;
-            opacity: 0.7;
-            animation: mesh-float 20s infinite alternate ease-in-out;
+            opacity: 0.72;
+            animation: mesh-float 22s infinite alternate ease-in-out;
             pointer-events: none;
             transition: all 0.6s ease;
         }
-        .mesh-1 { width: 50vw; height: 50vw; background: var(--particle-color); top: -10%; left: -10%; }
-        .mesh-2 { width: 45vw; height: 45vw; background: rgba(0,230,118,0.15); bottom: 5%; right: -5%; animation-delay: -5s; }
-        .mesh-3 { width: 35vw; height: 35vw; background: rgba(0,168,89,0.12); top: 30%; left: 35%; animation-delay: -2s; filter: blur(90px); }
+        .mesh-1 { width: 48vw; height: 48vw; background: var(--particle-color); top: -12%; left: -10%; }
+        .mesh-2 { width: 42vw; height: 42vw; background: rgba(0, 230, 118, 0.14); bottom: 4%; right: -6%; animation-delay: -6s; }
+        .mesh-3 { width: 32vw; height: 32vw; background: rgba(0, 168, 89, 0.11); top: 32%; left: 36%; animation-delay: -3s; }
 
-        [data-theme="dark"] .ambient-mesh { filter: blur(120px); opacity: 0.8; }
+        [data-theme="dark"] .ambient-mesh { filter: blur(125px); opacity: 0.82; }
 
         @keyframes mesh-float {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(3%, 10%) scale(1.05); }
+            50% { transform: translate(3%, 8%) scale(1.05); }
             100% { transform: translate(-3%, -5%) scale(0.95); }
         }
 
         /* ==========================================================================
-           4. SPLASH SCREEN
+           4. FAST BRANDED SPLASH SCREEN
            ========================================================================== */
         #splashScreen {
             position: fixed; inset: 0; background: var(--bg-page); z-index: 9999;
             display: flex; align-items: center; justify-content: center; overflow: hidden;
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
         .splash-pulse-bg {
-            position: absolute; width: 120vw; height: 120vw;
+            position: absolute; width: 110vw; height: 110vw;
             background: radial-gradient(circle, var(--particle-color) 0%, transparent 60%);
-            animation: splash-pulse 4s infinite alternate ease-in-out; opacity: 0.5;
+            animation: splash-pulse 3.5s infinite alternate ease-in-out; opacity: 0.5;
         }
+        .splash-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+        .s-ring { position: absolute; border-radius: 50%; border: 1px dashed var(--hc-green); opacity: 0.25; }
+        [data-theme="dark"] .s-ring { border-color: var(--hc-neon); opacity: 0.16; }
+        .s-ring-1 { width: 250px; height: 250px; animation: spin 18s linear infinite; }
+        .s-ring-2 { width: 380px; height: 380px; opacity: 0.14; animation: spin 28s linear infinite reverse; }
 
-        .splash-rings { position: absolute; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-        .s-ring { position: absolute; border-radius: 50%; border: 1px dashed var(--hc-green); opacity: 0.25; transition: 0.6s; }
-        [data-theme="dark"] .s-ring { border-color: var(--hc-neon); opacity: 0.15; }
-        .s-ring-1 { width: 280px; height: 280px; animation: spin 20s linear infinite; }
-        .s-ring-2 { width: 420px; height: 420px; border-width: 1px; opacity: 0.15; animation: spin 30s linear infinite reverse; }
-
-        .splash-content { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
+        .splash-content {
+            position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center;
+            animation: fade-in-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
         .splash-logo-card {
-            width: 120px; height: 120px; background: var(--bg-surface); backdrop-filter: blur(10px);
-            border-radius: 35px; padding: 0; 
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), inset 0 2px 10px rgba(255,255,255,0.4), var(--shadow-neon);
-            border: 1px solid var(--border-glass); animation: float 4s infinite ease-in-out;
-            display: flex; align-items: center; justify-content: center; overflow: hidden; transition: all 0.6s ease;
+            width: 108px; height: 108px; background: var(--bg-surface);
+            border-radius: 32px; overflow: hidden;
+            box-shadow: 0 22px 46px rgba(0, 0, 0, 0.15), inset 0 2px 10px rgba(255, 255, 255, 0.35), var(--shadow-neon);
+            border: 1px solid var(--border-glass); animation: float 3.2s infinite ease-in-out;
+            display: flex; align-items: center; justify-content: center;
         }
-        [data-theme="dark"] .splash-logo-card { background: rgba(20, 28, 35, 0.8); }
+        [data-theme="dark"] .splash-logo-card { background: rgba(18, 28, 34, 0.9); }
 
-        .splash-logo-card img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 15px rgba(0,0,0,0.25)); }
+        .loader-dots { display: flex; gap: 7px; margin-top: 22px; justify-content: center; }
+        .loader-dots span { width: 7px; height: 7px; background: var(--hc-green); border-radius: 50%; animation: dot-bounce 1.2s infinite ease-in-out both; }
+        .loader-dots span:nth-child(1) { animation-delay: -0.28s; }
+        .loader-dots span:nth-child(2) { animation-delay: -0.14s; }
 
-        .splash-text-container { margin-top: 28px; text-align: center; }
-        .loader-dots { display: flex; gap: 8px; margin-top: 30px; justify-content: center;}
-        .loader-dots span { width: 8px; height: 8px; background: var(--hc-green); border-radius: 50%; animation: dot-bounce 1.4s infinite ease-in-out both; }
-        .loader-dots span:nth-child(1) { animation-delay: -0.32s; }
-        .loader-dots span:nth-child(2) { animation-delay: -0.16s; }
-
-        @keyframes splash-pulse { 0% { transform: scale(0.9); } 100% { transform: scale(1.1); } }
+        @keyframes splash-pulse { 0% { transform: scale(0.92); } 100% { transform: scale(1.08); } }
         @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes fade-in-up { 0% { opacity: 0; transform: translateY(20px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes dot-bounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.5;} 40% { transform: scale(1); opacity: 1;} }
+        @keyframes fade-in-up { 0% { opacity: 0; transform: translateY(16px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        @keyframes dot-bounce { 0%, 80%, 100% { transform: scale(0.3); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
 
         /* ==========================================================================
            5. GLOSSY UI COMPONENTS
            ========================================================================== */
         .glass-panel {
-            background: var(--bg-glass); backdrop-filter: blur(25px) saturate(200%); -webkit-backdrop-filter: blur(25px) saturate(200%);
-            border: 1px solid var(--border-glass-subtle); box-shadow: var(--shadow-glass), inset 0 1px 1px var(--border-glass);
-            border-radius: 24px; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--bg-glass);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-glass), inset 0 1px 1px var(--border-glass);
+            border-radius: 24px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
         }
-        .glass-panel:hover { transform: translateY(-5px); box-shadow: 0 30px 60px -12px rgba(0, 168, 89, 0.2); border: 1px solid rgba(0, 230, 118, 0.4); }
+        .glass-panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 55px -12px rgba(0, 168, 89, 0.22);
+            border-color: rgba(0, 230, 118, 0.38);
+        }
 
         .btn-premium {
-            background: linear-gradient(135deg, var(--hc-green), var(--hc-dark-green)); color: white; font-weight: 700;
-            padding: 16px 32px; border-radius: 99px; border: none; cursor: pointer; position: relative; overflow: hidden;
-            box-shadow: 0 10px 25px var(--particle-color), inset 0 2px 0 rgba(255,255,255,0.3); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(135deg, var(--hc-green), var(--hc-dark-green));
+            color: #FFFFFF; font-weight: 700;
+            padding: 15px 30px; border-radius: 999px; border: none; cursor: pointer;
+            position: relative; overflow: hidden;
+            box-shadow: 0 12px 26px rgba(0, 168, 89, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
             display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
         }
-        .btn-premium::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-20deg); transition: 0.5s; }
-        .btn-premium:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 35px var(--particle-color), inset 0 2px 0 rgba(255,255,255,0.4); }
+        .btn-premium::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: skewX(-20deg); transition: 0.55s;
+        }
+        .btn-premium:hover {
+            transform: translateY(-2.5px) scale(1.015);
+            box-shadow: 0 18px 34px rgba(0, 168, 89, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+        }
         .btn-premium:hover::before { left: 150%; }
 
-        .section-padding { padding: 100px 5%; min-height: 100vh; display: flex; align-items: center;}
-        .main-container { max-width: 1280px; margin: 0 auto; width: 100%; position: relative; z-index: 10; }
-
-        /* ==========================================================================
-           6. 3D PHONE MOCKUP
-           ========================================================================== */
-        .perspective-container { perspective: 2000px; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; }
-        .phone-mockup {
-            width: 320px; height: 650px; background: #000000; border-radius: 45px; padding: 10px;
-            box-shadow: inset 0 0 0 2px #333, inset 0 0 0 6px #111, 0 40px 80px -20px rgba(0,0,0,0.8), var(--shadow-neon);
-            position: relative; transform-style: preserve-3d; transition: transform 0.1s ease-out, box-shadow 0.6s ease;
+        .btn-outline-glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass-subtle);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 14px 26px;
+            border-radius: 999px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            transition: all 0.25s ease;
         }
-        @media (max-width: 400px) { .phone-mockup { transform: scale(0.9); margin-top: -20px;} }
-
-        .phone-mockup::before { content: ''; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 90px; height: 28px; background: #000; border-radius: 20px; z-index: 50; box-shadow: inset 0 -1px 2px rgba(255,255,255,0.1); }
-        .phone-mockup::after { content: ''; position: absolute; left: -3px; top: 120px; width: 3px; height: 50px; background: #222; border-radius: 4px 0 0 4px; box-shadow: 0 60px 0 0 #222; }
-        .power-btn { position: absolute; right: -3px; top: 140px; width: 3px; height: 50px; background: #222; border-radius: 0 4px 4px 0; }
-
-        /* ==========================================================================
-           7. PHONE SCREEN: DARK GLOSSY GLASS EFFECT
-           ========================================================================== */
-        .phone-screen {
-            --p-bg: rgba(10, 16, 20, 0.65); --p-header: rgba(14, 22, 28, 0.75); --p-text: #FFFFFF; --p-text-muted: #94A3B8;
-            --p-border: rgba(255, 255, 255, 0.08); --p-hover: rgba(255, 255, 255, 0.05); --p-msg-in: rgba(255, 255, 255, 0.1); --p-msg-out: rgba(0, 168, 89, 0.85);
-            width: 100%; height: 100%; background: var(--p-bg); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%);
-            border-radius: 35px; overflow: hidden; position: relative; display: flex; flex-direction: column;
-            border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9); color: var(--p-text);
+        .btn-outline-glass:hover {
+            border-color: var(--hc-green);
+            color: var(--hc-green);
+            transform: translateY(-2px);
         }
 
-        .phone-screen .app-header { background: var(--p-header); padding: 45px 18px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--p-border); z-index: 40; backdrop-filter: blur(15px); }
-        .phone-screen .app-top-bar { display: flex; justify-content: space-between; align-items: center; }
-        .phone-screen .app-title { font-size: 20px; font-weight: 800; color: var(--hc-green); letter-spacing: -0.5px;}
-        .phone-screen .app-icons { display: flex; gap: 16px; color: var(--p-text-muted); font-size: 16px; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 15px; border-radius: 999px;
+            font-size: 11.5px; font-weight: 700;
+            color: var(--hc-green);
+            background: rgba(0, 168, 89, 0.11);
+            border: 1px solid rgba(0, 168, 89, 0.22);
+            text-transform: uppercase; letter-spacing: 0.9px;
+        }
+        [data-theme="dark"] .section-tag { color: var(--hc-neon); background: rgba(0, 230, 118, 0.10); border-color: rgba(0, 230, 118, 0.22); }
 
-        .phone-screen .app-tabs { display: flex; justify-content: space-between; font-weight: 600; color: var(--p-text-muted); font-size: 14px; position: relative;}
-        .phone-screen .app-tab { padding-bottom: 8px; cursor: pointer; flex: 1; text-align: center; transition: 0.3s; }
-        .phone-screen .app-tab.active { color: var(--hc-green); }
-        .phone-screen .tab-indicator { position: absolute; bottom: 0; left: 0; height: 3px; width: 33.33%; background: var(--hc-green); border-radius: 3px 3px 0 0; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--hc-green), #00C6FF);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, var(--hc-neon), #38BDF8);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
 
-        .phone-screen .views-container { flex: 1; position: relative; overflow: hidden; background: transparent; }
-        .phone-screen .app-view { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s; transform: translateX(100%); opacity: 0; pointer-events: none; }
-        .phone-screen .app-view.active { transform: translateX(0); opacity: 1; pointer-events: auto; }
-        .phone-screen .app-view.left { transform: translateX(-100%); opacity: 0; }
+        .coming-soon-badge {
+            position: absolute; top: 18px; right: 18px;
+            background: rgba(0, 168, 89, 0.11); color: var(--hc-green);
+            padding: 4px 10px; border-radius: 999px;
+            font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
+            border: 1px solid rgba(0, 168, 89, 0.22);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        [data-theme="dark"] .coming-soon-badge { color: var(--hc-neon); border-color: rgba(0, 230, 118, 0.24); }
 
-        .phone-screen .chat-list-item { display: flex; gap: 12px; padding: 12px 18px; background: transparent; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid var(--p-border); }
-        .phone-screen .chat-list-item:hover { background: var(--p-hover); }
-        .phone-screen .avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 16px; position: relative; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
-        .phone-screen .avatar-online::after { content: ''; position: absolute; bottom: 2px; right: 2px; width: 12px; height: 12px; background: var(--hc-neon); border: 2px solid var(--p-bg); border-radius: 50%; box-shadow: 0 0 5px var(--hc-neon);}
-
-        .phone-screen .chat-list-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-        .phone-screen .chat-list-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-        .phone-screen .chat-name { font-weight: 700; font-size: 15px; color: var(--p-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0,0,0,0.8);}
-        .phone-screen .chat-time-list { font-size: 11px; font-weight: 500; color: var(--p-text-muted); }
-        .phone-screen .chat-preview { font-size: 13px; color: var(--p-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500;}
-        .phone-screen .unread-badge { background: var(--hc-green); color: white; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px; min-width: 18px; text-align: center; display: inline-block; box-shadow: 0 2px 5px rgba(0,0,0,0.5);}
-
-        .phone-screen .chat-room { position: absolute; inset: 0; z-index: 100; background: rgba(8, 12, 16, 0.85); display: flex; flex-direction: column; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        .phone-screen .chat-room.active { transform: translateX(0); }
-        .phone-screen .chat-room-header { background: var(--p-header); padding: 40px 12px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--p-border); z-index: 10; backdrop-filter: blur(15px);}
-        .phone-screen .back-btn { font-size: 18px; color: var(--p-text-muted); cursor: pointer; padding: 5px; }
-
-        .phone-screen .chat-room-body { flex: 1; padding: 15px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth;}
-        .phone-screen .bubble { max-width: 82%; padding: 8px 12px; border-radius: 16px; font-size: 14px; line-height: 1.4; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.2); backdrop-filter: blur(5px); animation: pop-msg 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; transform-origin: bottom; opacity: 0; transform: scale(0.9); }
-        @keyframes pop-msg { to { opacity: 1; transform: scale(1); } }
-        .phone-screen .bubble.in { align-self: flex-start; background: var(--p-msg-in); color: var(--p-text); border-top-left-radius: 4px; border: 1px solid var(--p-border);}
-        .phone-screen .bubble.out { align-self: flex-end; background: var(--p-msg-out); color: #FFF; border-top-right-radius: 4px; }
-        .phone-screen .msg-time { font-size: 10px; color: rgba(255,255,255,0.7); float: right; margin-top: 4px; margin-left: 8px; display: flex; align-items: center; gap: 3px;}
-        .phone-screen .read-tick { color: #53bdeb; }
-
-        .phone-screen .typing-indicator { display: none; gap: 4px; padding: 10px 14px; background: var(--p-msg-in); border-radius: 16px; border-top-left-radius: 4px; align-self: flex-start; width: max-content; backdrop-filter: blur(5px); border: 1px solid var(--p-border);}
-
-        .phone-screen .chat-room-input { background: transparent; padding: 8px 12px 20px; display: flex; align-items: center; gap: 8px; position: relative; border-top: 1px solid var(--p-border);}
-        .phone-screen .emoji-btn { font-size: 22px; color: var(--p-text-muted); cursor: pointer; transition: transform 0.2s; text-shadow: 0 1px 2px rgba(0,0,0,0.5);}
-        .phone-screen .emoji-btn:hover { color: var(--hc-green); transform: scale(1.1); }
-        .phone-screen .input-bar { flex: 1; background: var(--p-msg-in); height: 40px; border-radius: 20px; padding: 0 12px; display: flex; align-items: center; color: var(--p-text); border: 1px solid var(--p-border); font-size: 14px; backdrop-filter: blur(5px); }
-        .phone-screen .mic-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--hc-green); color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); cursor: pointer;}
-
-        .phone-screen .emoji-popup { position: absolute; bottom: 70px; left: 10px; background: rgba(20, 28, 35, 0.9); backdrop-filter: blur(15px); border-radius: 15px; padding: 10px; display: flex; gap: 10px; font-size: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); border: 1px solid var(--p-border); transform: scale(0); opacity: 0; transform-origin: bottom left; transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-        .phone-screen .emoji-popup.active { transform: scale(1); opacity: 1; }
-        .phone-screen .emoji-item { cursor: pointer; transition: 0.2s; }
-        .phone-screen .emoji-item:hover { transform: translateY(-3px) scale(1.2); }
-
-        .phone-screen .status-section { padding: 12px 18px; border-bottom: 1px solid var(--p-border); }
-        .phone-screen .status-title { font-size: 13px; font-weight: 600; color: var(--p-text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .phone-screen .status-row { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 5px; }
-        .phone-screen .status-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; flex-shrink: 0; }
-        .phone-screen .s-ring-wrap { width: 58px; height: 58px; border-radius: 50%; padding: 3px; background: var(--status-ring); box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
-        .phone-screen .s-ring-wrap.viewed { background: var(--p-border); }
-        .phone-screen .s-inner-img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; font-weight: bold;}
-        .phone-screen .s-name { font-size: 12px; font-weight: 600; color: var(--p-text); text-shadow: 0 1px 2px rgba(0,0,0,0.8);}
+        .pulse-dot {
+            width: 6px; height: 6px; background: var(--hc-neon);
+            border-radius: 50%; box-shadow: 0 0 8px var(--hc-neon);
+            animation: pulse-glow 1.5s infinite alternate;
+        }
+        @keyframes pulse-glow { 0% { transform: scale(0.8); opacity: 0.55; } 100% { transform: scale(1.25); opacity: 1; } }
 
         /* ==========================================================================
-           8. WEBSITE NAVIGATION & MOBILE MENU SETUP
+           6. WEBSITE NAVIGATION & MOBILE MENU
            ========================================================================== */
         header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 75px; z-index: 1000;
-            display: flex; align-items: center; transition: all 0.3s;
+            position: fixed; top: 0; left: 0; width: 100%; height: 74px; z-index: 1000;
+            display: flex; align-items: center; transition: all 0.3s ease;
         }
-        header.scrolled { background: var(--bg-glass-heavy); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-glass-subtle); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-        .nav-content { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 5%; }
+        header.scrolled {
+            background: var(--bg-glass-heavy);
+            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border-glass-subtle);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        }
 
-        /* PC Navigation Links */
-        .nav-links { display: flex; gap: 25px; font-weight: 600; font-size: 14px; color: var(--text-secondary); align-items: center; }
-        .nav-links a { transition: color 0.2s; cursor: pointer; }
+        .nav-links { display: flex; gap: 26px; font-weight: 600; font-size: 14px; color: var(--text-secondary); align-items: center; }
+        .nav-links a { transition: color 0.2s ease; }
         .nav-links a:hover, .nav-links a.active { color: var(--hc-green); }
+        [data-theme="dark"] .nav-links a:hover, [data-theme="dark"] .nav-links a.active { color: var(--hc-neon); }
 
-        .mobile-menu-btn { display: none; font-size: 22px; color: var(--text-primary); background: transparent; border: none; cursor: pointer; padding: 5px; margin-left: 10px;}
+        .mobile-menu-btn { display: none; font-size: 21px; color: var(--text-primary); background: transparent; border: none; cursor: pointer; padding: 8px; border-radius: 10px; }
 
-        /* MOBILE MENU OVERRIDE */
         @media (max-width: 968px) {
-            .mobile-menu-btn { display: block; }
+            .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
             .nav-links {
-                position: absolute; top: 75px; left: 0; width: 100%;
-                background: var(--bg-glass-heavy); backdrop-filter: blur(25px);
-                flex-direction: column; padding: 30px 0; gap: 25px;
+                position: absolute; top: 74px; left: 0; width: 100%;
+                background: var(--bg-glass-heavy);
+                backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+                flex-direction: column; padding: 26px 0; gap: 22px;
                 border-bottom: 1px solid var(--border-glass-subtle);
-                box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-                /* Premium slide-down effect using clip-path */
+                box-shadow: 0 24px 44px rgba(0, 0, 0, 0.22);
                 clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-                transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                pointer-events: none;
+                transition: clip-path 0.38s cubic-bezier(0.16, 1, 0.3, 1);
             }
             .nav-links.mobile-active {
                 clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                pointer-events: auto;
             }
         }
 
         .theme-switch {
-            width: 60px; height: 32px; border-radius: 30px; background: var(--bg-surface); border: 1px solid var(--border-glass);
-            display: flex; align-items: center; padding: 4px; cursor: pointer; box-shadow: inset 0 2px 5px var(--border-glass-subtle);
+            width: 58px; height: 32px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 4px; cursor: pointer;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+            transition: background 0.3s ease;
         }
-        .theme-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--hc-green); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        [data-theme="dark"] .theme-thumb { transform: translateX(28px); background: #202C33; color: var(--hc-neon); box-shadow: 0 0 10px var(--hc-neon); }
+        .theme-thumb {
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 12px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px); background: #1B2831; color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
 
-        #home { padding-top: 100px; padding-bottom: 50px; }
-        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
-        @media (max-width: 968px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero-text-content { display: flex; flex-direction: column; align-items: center; } }
-        .hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; }
-        .text-gradient { background: linear-gradient(135deg, var(--hc-green), #00d2ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        /* ==========================================================================
+           7. 3D INTERACTIVE PHONE MOCKUP
+           ========================================================================== */
+        .perspective-container { perspective: 2000px; display: flex; justify-content: center; align-items: center; width: 100%; }
+        .phone-mockup {
+            width: 322px; height: 654px; background: #050709; border-radius: 46px; padding: 10px;
+            box-shadow: inset 0 0 0 2px #2c343b, inset 0 0 0 6px #0f1316, 0 40px 80px -20px rgba(0, 0, 0, 0.72), var(--shadow-neon);
+            position: relative; transform-style: preserve-3d;
+            transition: transform 0.14s ease-out, box-shadow 0.5s ease;
+        }
+        @media (max-width: 400px) {
+            .phone-mockup { transform: scale(0.92); margin: -18px auto 0; }
+        }
+        .phone-mockup::before {
+            content: ''; position: absolute; top: 19px; left: 50%; transform: translateX(-50%);
+            width: 88px; height: 25px; background: #000; border-radius: 20px; z-index: 60;
+            box-shadow: inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+        }
+        .phone-mockup::after {
+            content: ''; position: absolute; left: -3px; top: 120px; width: 3px; height: 48px;
+            background: #232a30; border-radius: 4px 0 0 4px; box-shadow: 0 58px 0 0 #232a30;
+        }
+        .power-btn { position: absolute; right: -3px; top: 142px; width: 3px; height: 52px; background: #232a30; border-radius: 0 4px 4px 0; }
 
-        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 50px; }
-        .feat-card { padding: 30px; display: flex; flex-direction: column; gap: 15px; position: relative; overflow: hidden; }
-        .feat-card::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: radial-gradient(circle, var(--particle-color) 0%, transparent 70%); opacity: 0; transition: opacity 0.4s; pointer-events: none;}
-        .feat-card:hover::before { opacity: 1; }
-        .feat-icon { width: 60px; height: 60px; border-radius: 16px; background: rgba(0,168,89,0.1); color: var(--hc-green); display: flex; align-items: center; justify-content: center; font-size: 24px; position: relative; z-index: 1;}
+        .phone-screen {
+            --p-bg: #0B141A;
+            --p-header: rgba(19, 29, 36, 0.92);
+            --p-text: #E9EDEF;
+            --p-text-muted: #8696A0;
+            --p-border: rgba(255, 255, 255, 0.07);
+            --p-hover: rgba(255, 255, 255, 0.05);
+            --p-msg-in: #1F2C34;
+            --p-msg-out: #005C4B;
 
-        .coming-soon-badge { position: absolute; top: 20px; right: 20px; background: rgba(0,168,89,0.1); color: var(--hc-green); padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; border: 1px solid rgba(0,168,89,0.2); display: flex; align-items: center; gap: 5px; }
-        .pulse-dot { width: 6px; height: 6px; background: var(--hc-neon); border-radius: 50%; box-shadow: 0 0 8px var(--hc-neon); animation: pulse-glow 1.5s infinite alternate; }
-        @keyframes pulse-glow { 0% { transform: scale(0.8); opacity: 0.5;} 100% { transform: scale(1.2); opacity: 1;} }
+            width: 100%; height: 100%; background: var(--p-bg);
+            border-radius: 36px; overflow: hidden; position: relative;
+            display: flex; flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--p-text);
+        }
 
-        .section-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 30px; font-size: 12px; font-weight: 700; color: var(--hc-green); background: rgba(0,168,89,0.1); border: 1px solid rgba(0,168,89,0.2); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;}
-        h2.section-heading { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 20px; }
+        .phone-screen .app-header {
+            background: var(--p-header); padding: 48px 16px 0;
+            display: flex; flex-direction: column; gap: 11px;
+            border-bottom: 1px solid var(--p-border); z-index: 40;
+            backdrop-filter: blur(14px);
+        }
+        .phone-screen .app-top-bar { display: flex; justify-content: space-between; align-items: center; }
+        .phone-screen .app-title { font-size: 19px; font-weight: 800; color: var(--hc-neon); letter-spacing: -0.4px; }
+        .phone-screen .app-icons { display: flex; gap: 15px; color: var(--p-text-muted); font-size: 15px; }
+
+        .phone-screen .app-tabs { display: flex; justify-content: space-between; font-weight: 700; color: var(--p-text-muted); font-size: 13px; position: relative; }
+        .phone-screen .app-tab { padding-bottom: 9px; cursor: pointer; flex: 1; text-align: center; transition: color 0.25s; }
+        .phone-screen .app-tab.active { color: var(--hc-neon); }
+        .phone-screen .tab-indicator {
+            position: absolute; bottom: 0; left: 0; height: 2.5px; width: 33.33%;
+            background: var(--hc-neon); border-radius: 3px 3px 0 0;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .phone-screen .views-container { flex: 1; position: relative; overflow: hidden; }
+        .phone-screen .app-view {
+            position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;
+            transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s;
+            transform: translateX(100%); opacity: 0; pointer-events: none;
+        }
+        .phone-screen .app-view.active { transform: translateX(0); opacity: 1; pointer-events: auto; }
+        .phone-screen .app-view.left { transform: translateX(-100%); opacity: 0; }
+
+        .phone-screen .chat-list-item {
+            display: flex; gap: 11px; padding: 11px 15px; cursor: pointer;
+            transition: background 0.18s; border-bottom: 1px solid var(--p-border); align-items: center;
+        }
+        .phone-screen .chat-list-item:hover { background: var(--p-hover); }
+
+        .phone-screen .avatar-ring-wrap {
+            width: 50px; height: 50px; border-radius: 50%; padding: 2.5px;
+            background: var(--status-ring); flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+        }
+        .phone-screen .avatar-ring-wrap.seen { background: rgba(255, 255, 255, 0.22); }
+        .phone-screen .avatar-ring-wrap.none { background: transparent; padding: 0; }
+
+        .phone-screen .avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 15px; position: relative; flex-shrink: 0;
+        }
+        .phone-screen .avatar-online::after {
+            content: ''; position: absolute; bottom: 1px; right: 1px;
+            width: 11px; height: 11px; background: var(--hc-neon);
+            border: 2px solid var(--p-bg); border-radius: 50%;
+        }
+
+        .phone-screen .chat-list-info { flex: 1; min-width: 0; }
+        .phone-screen .chat-list-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+        .phone-screen .chat-name { font-weight: 700; font-size: 14px; color: var(--p-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .phone-screen .chat-time-list { font-size: 10.5px; font-weight: 500; color: var(--p-text-muted); }
+        .phone-screen .chat-preview { font-size: 12px; color: var(--p-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .phone-screen .unread-badge {
+            background: var(--hc-green); color: white; font-size: 10px; font-weight: 700;
+            padding: 1.5px 6px; border-radius: 10px; min-width: 18px; text-align: center;
+        }
+
+        /* In-Phone Chat Room Overlay */
+        .phone-screen .chat-room {
+            position: absolute; inset: 0; z-index: 100;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 168, 89, 0.08), transparent 45%), #0B141A;
+            display: flex; flex-direction: column;
+            transform: translateX(100%); transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .phone-screen .chat-room.active { transform: translateX(0); }
+        .phone-screen .chat-room-header {
+            background: var(--p-header); padding: 44px 12px 10px;
+            display: flex; align-items: center; gap: 9px;
+            border-bottom: 1px solid var(--p-border); backdrop-filter: blur(14px);
+        }
+        .phone-screen .chat-room-body {
+            flex: 1; padding: 12px 11px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
+        }
+        .phone-screen .bubble {
+            max-width: 84%; padding: 7px 11px; border-radius: 15px;
+            font-size: 12.5px; line-height: 1.38; position: relative;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+            animation: pop-msg 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+            opacity: 0; transform: translateY(8px) scale(0.95);
+        }
+        @keyframes pop-msg { to { opacity: 1; transform: translateY(0) scale(1); } }
+        .phone-screen .bubble.in { align-self: flex-start; background: var(--p-msg-in); color: var(--p-text); border-top-left-radius: 4px; }
+        .phone-screen .bubble.out { align-self: flex-end; background: var(--p-msg-out); color: #FFFFFF; border-top-right-radius: 4px; }
+        .phone-screen .msg-time { font-size: 9.5px; color: rgba(255, 255, 255, 0.68); float: right; margin-top: 4px; margin-left: 8px; display: inline-flex; align-items: center; gap: 3px; }
+        .phone-screen .read-tick { color: #53BDEB; }
+
+        .phone-screen .typing-indicator {
+            display: none; gap: 4px; padding: 8px 12px;
+            background: var(--p-msg-in); border-radius: 14px; border-top-left-radius: 4px;
+            align-self: flex-start; width: max-content;
+        }
+
+        .phone-screen .chat-room-input {
+            background: rgba(11, 20, 26, 0.92); padding: 8px 10px 18px;
+            display: flex; align-items: center; gap: 7px; position: relative;
+            border-top: 1px solid var(--p-border);
+        }
+        .phone-screen .input-pill {
+            flex: 1; background: #1F2C34; height: 38px; border-radius: 22px;
+            padding: 0 10px; display: flex; align-items: center; gap: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .phone-screen .input-pill input {
+            flex: 1; background: transparent; border: none; outline: none;
+            color: #FFFFFF; font-size: 12.5px; min-width: 0;
+        }
+        .phone-screen .input-pill input::placeholder { color: #8696A0; }
+        .phone-screen .send-circle {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--hc-green); color: white; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+            flex-shrink: 0; transition: transform 0.15s ease;
+        }
+        .phone-screen .send-circle:active { transform: scale(0.92); }
+
+        .phone-screen .emoji-popup {
+            position: absolute; bottom: 64px; left: 10px;
+            background: rgba(20, 32, 40, 0.96); backdrop-filter: blur(16px);
+            border-radius: 16px; padding: 8px 10px; display: flex; gap: 10px; font-size: 18px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); border: 1px solid var(--p-border);
+            transform: scale(0); opacity: 0; transform-origin: bottom left;
+            transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none;
+        }
+        .phone-screen .emoji-popup.active { transform: scale(1); opacity: 1; pointer-events: auto; }
+        .phone-screen .emoji-item { cursor: pointer; transition: transform 0.15s; }
+        .phone-screen .emoji-item:hover { transform: scale(1.25); }
+
+        /* In-Phone Interactive Video Call Overlay */
+        .phone-screen .video-call-overlay {
+            position: absolute; inset: 0; z-index: 120;
+            background: radial-gradient(circle at 50% 28%, #103A3D, #070E13 75%);
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 48px 16px 22px;
+            transform: translateY(100%); opacity: 0; pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        .phone-screen .video-call-overlay.active { transform: translateY(0); opacity: 1; pointer-events: auto; }
+        .vc-filter-natural { filter: brightness(1.06) contrast(1.04) saturate(1.06); }
+        .vc-filter-studio { filter: brightness(1.16) contrast(1.08) saturate(1.08); }
+        .vc-filter-warm { filter: brightness(1.08) sepia(0.16) saturate(1.14); }
+
+        /* In-Phone Status Story Preview Overlay */
+        .phone-screen .status-viewer-overlay {
+            position: absolute; inset: 0; z-index: 115;
+            background: linear-gradient(135deg, #007A40, #00A859 50%, #06281E);
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 46px 16px 22px;
+            transform: scale(0.92); opacity: 0; pointer-events: none;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .phone-screen .status-viewer-overlay.active { transform: scale(1); opacity: 1; pointer-events: auto; }
+
+        /* FAQ Accordion Smoothness */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.32s ease, opacity 0.28s ease; opacity: 0; }
+        .faq-item.open .faq-answer { max-height: 260px; opacity: 1; }
+        .faq-item.open .faq-chevron { transform: rotate(180deg); }
     </style>
 </head>
 <body data-theme="light">
 
-    <!-- Glowing Background Orbs -->
+    <!-- Glowing Background Orbs & Particle Canvas -->
     <canvas id="particleCanvas"></canvas>
     <div class="ambient-mesh mesh-1"></div>
     <div class="ambient-mesh mesh-2"></div>
     <div class="ambient-mesh mesh-3"></div>
 
-    <!-- Splash Screen -->
-    <div id="splashScreen">
+    <!-- Fast Branded Splash Screen -->
+    <div id="splashScreen" aria-hidden="true">
         <div class="splash-pulse-bg"></div>
-        <div class="splash-rings"><div class="s-ring s-ring-1"></div><div class="s-ring s-ring-2"></div></div>
+        <div class="splash-rings">
+            <div class="s-ring s-ring-1"></div>
+            <div class="s-ring s-ring-2"></div>
+        </div>
         <div class="splash-content">
             <div class="splash-logo-card">
-                <!-- Eager Loading Added Here -->
-                <img src="icon.png" width="120" height="120" loading="eager" alt="Haal Chaal Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="w-full h-full bg-hc-green flex items-center justify-center relative z-10 hidden" style="display:none;"><span class="text-white font-black text-4xl">HC</span></div>
+                <img src="icon.png" width="108" height="108" loading="eager" alt="Haal Chaal Logo"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <!-- Inline SVG Fallback if previewed standalone without icon.png -->
+                <div class="w-full h-full bg-gradient-to-br from-[#00C86B] to-[#007A40] items-center justify-center" style="display:none;">
+                    <svg viewBox="0 0 24 24" class="w-16 h-16 fill-white" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12,2.2C6.59,2.2 2.2,6.36 2.2,11.5c0,1.98 0.65,3.82 1.77,5.33L2.6,21.4l4.79,-1.26C8.78,20.57 10.35,20.8 12,20.8c5.41,0 9.8,-4.16 9.8,-9.3S17.41,2.2 12,2.2zM12,4.1c4.36,0 7.9,3.31 7.9,7.4s-3.54,7.4 -7.9,7.4c-1.47,0 -2.85,-0.38 -4.03,-1.05l-0.46,-0.26 -2.62,0.69 0.72,-2.48 -0.29,-0.45C4.54,14.23 4.1,12.91 4.1,11.5 4.1,7.41 7.64,4.1 12,4.1z"/>
+                        <path d="M7.0,8.1h1.75v2.65h2.25V8.1h1.75v6.8H11.0v-2.7H8.75v2.7H7.0V8.1z"/>
+                        <path fill-rule="evenodd" d="M14.45,8.1h1.85l2.35,6.8h-1.8l-0.45,-1.45h-2.15l-0.45,1.45H12.05L14.45,8.1zM14.65,12.1h1.35l-0.68,-2.25L14.65,12.1z"/>
+                    </svg>
+                </div>
             </div>
-            <div class="splash-text-container">
-                <h1 class="text-2xl font-extrabold tracking-tight text-hc-green mb-1">Haal Chaal</h1>
-                <p class="text-[10px] font-bold tracking-[3px] text-hc-green opacity-60">SECURE MESSAGING</p>
+            <div class="mt-6 text-center">
+                <p class="text-2xl font-extrabold tracking-tight text-hc-green">Haal Chaal</p>
+                <p class="text-[10px] font-bold tracking-[3px] text-hc-green opacity-70 mt-1">SECURE MESSAGING</p>
             </div>
             <div class="loader-dots"><span></span><span></span><span></span></div>
         </div>
@@ -390,90 +579,815 @@
 
     <!-- Website Header Navigation -->
     <header id="mainHeader">
-        <div class="nav-content">
-            <a href="#home" class="flex items-center gap-3">
+        <div class="max-w-7xl mx-auto w-full px-5 sm:px-6 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#home" class="flex items-center gap-3 group">
                 <div class="w-11 h-11 relative rounded-[14px] flex items-center justify-center shadow-lg border border-[var(--border-glass-subtle)] overflow-hidden bg-[var(--bg-surface)]">
-                    <!-- Eager Loading Added Here -->
-                    <img src="icon.png" width="44" height="44" loading="eager" class="w-full h-full object-cover scale-110" alt="HC Logo">
+                    <img src="icon.png" width="44" height="44" loading="eager" class="w-full h-full object-cover scale-110" alt="Haal Chaal Logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-full h-full bg-gradient-to-br from-[#00C86B] to-[#007A40] items-center justify-center text-white font-black text-sm" style="display:none;">HA</div>
                 </div>
-                <span class="font-bold text-xl tracking-tight">Haal Chaal</span>
+                <div class="leading-tight">
+                    <span class="font-extrabold text-xl tracking-tight block">Haal Chaal</span>
+                    <span class="text-[10px] font-bold tracking-widest uppercase text-hc-green dark:text-hc-neon opacity-80">by Velqur</span>
+                </div>
             </a>
 
             <!-- Navigation Links -->
-            <nav class="nav-links" id="navLinks">
+            <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
                 <a href="#home" class="active">Home</a>
                 <a href="#features">Features</a>
+                <a href="#changelog">What's New</a>
                 <a href="#upcoming">Upcoming</a>
-                <a href="tools" class="font-bold text-[#00A859] hover:opacity-80 transition-all md:ml-4">Tools Hub 🚀</a>
+                <a href="#download">Download</a>
+                <a href="tools" class="font-bold text-[#00A859] dark:text-[#00E676] hover:opacity-80 transition-all md:ml-2">Tools Hub 🚀</a>
             </nav>
 
-            <div class="flex items-center gap-4">
-                <div class="text-xs font-bold text-text-secondary hidden sm:block mr-2" id="themeLabel">HaalChaal Mode</div>
-                <div class="theme-switch" id="themeBtn">
+            <!-- Theme Switch & Mobile Hamburger -->
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-text-secondary hidden lg:inline" id="themeLabel">HaalChaal Mode</span>
+                <button type="button" class="theme-switch" id="themeBtn" aria-label="Toggle Light and Dark Theme">
                     <div class="theme-thumb"><i class="fas fa-sun" id="themeIcon"></i></div>
-                </div>
-
-                <!-- NEW: Hamburger Menu Button for Mobile -->
-                <button id="mobileMenuBtn" class="mobile-menu-btn focus:outline-none">
+                </button>
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn focus:outline-none" aria-label="Toggle Menu">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- SECTION 1: HOME -->
-    <section id="home" class="section-padding">
-        <div class="main-container hero-grid">
-            <!-- Left: Hero Content -->
-            <div class="hero-text-content">
-                <div class="section-tag"><span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-hc-green opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-hc-green"></span></span>V 1.0 Deployed Live</div>
-                <h1 class="hero-title">Ab <span class="text-gradient">Glossy</span> andaaz me pucho,<br>Kya Haal Chaal?</h1>
-                <p class="text-lg text-text-secondary line-height-1.6 mb-8 max-w-md">India's own premium, secure, and highly animated messaging experience. Seamless End-to-end encrypted chats with a fully glassmorphic UI.</p>
-                <div class="flex flex-col sm:flex-row gap-5 items-center">
-                    <a href="#download" class="btn-premium w-full sm:w-auto text-lg">Get Started <i class="fas fa-arrow-right"></i></a>
-                    <div class="text-sm font-medium text-text-secondary flex items-center gap-2"><i class="fab fa-android text-hc-green text-xl"></i> Android Only</div>
+    <!-- ==========================================================================
+         SECTION 1: HERO & INTERACTIVE 3D APP PREVIEW
+         ========================================================================== -->
+    <section id="home" class="pt-28 pb-16 sm:pt-32 sm:pb-24 px-5 sm:px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- Left Column: Hero Copy & Primary CTAs -->
+            <div class="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
+                <div class="section-tag mb-5">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-hc-green opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-hc-green"></span>
+                    </span>
+                    <span id="heroVersionBadge">Latest Release Live</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl xl:text-[3.9rem] font-black leading-[1.09] tracking-tight mb-5">
+                    Ab <span class="text-gradient">Glossy</span> andaaz me pucho,<br>
+                    Kya Haal Chaal?
+                </h1>
+
+                <p class="text-base sm:text-lg text-text-secondary leading-relaxed mb-8 max-w-xl">
+                    India's own fast, private, and fluid Android messaging app. Enjoy offline-first real-time chats, thermal-cool HD voice &amp; video calls with Portrait Face Glow, 24-hour status stories, custom photo wallpapers, and native system sharing — built for everyday 5G, 4G, and 3G networks.
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center">
+                    <a href="#download" class="btn-premium w-full sm:w-auto text-base sm:text-lg">
+                        <i class="fab fa-android text-2xl"></i>
+                        <span>Download Free APK</span>
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#features" class="btn-outline-glass w-full sm:w-auto text-sm sm:text-base">
+                        <i class="fas fa-sparkles text-hc-green"></i>
+                        <span>Explore Features</span>
+                    </a>
+                </div>
+
+                <!-- Real Platform Highlights -->
+                <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-text-secondary">
+                    <span class="flex items-center gap-2">
+                        <i class="fas fa-shield-halved text-hc-green"></i> End-to-End Encrypted
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <i class="fas fa-video text-hc-green"></i> Thermal-Cool HD Calls
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <i class="fab fa-android text-hc-green"></i> Android 8.0+ (arm64)
+                    </span>
                 </div>
             </div>
 
-            <!-- Right: 3D Live Phone Mockup -->
-            <div class="perspective-container" id="scene3D">
-                <div class="phone-mockup" id="phoneMockup">
-                    <div class="power-btn"></div>
-                    <div class="phone-screen">
-                        <div class="app-header">
-                            <div class="app-top-bar"><span class="app-title">Haal Chaal</span><div class="app-icons"><i class="fas fa-camera"></i><i class="fas fa-search"></i><i class="fas fa-ellipsis-v"></i></div></div>
-                            <div class="app-tabs"><div class="app-tab active" onclick="switchTab(0)">Chats</div><div class="app-tab" onclick="switchTab(1)">Status</div><div class="app-tab" onclick="switchTab(2)">Calls</div><div class="tab-indicator" id="tabIndicator"></div></div>
+            <!-- Right Column: Interactive 3D Phone Mockup -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="perspective-container" id="scene3D">
+                    <div class="phone-mockup" id="phoneMockup">
+                        <div class="power-btn"></div>
+                        <div class="phone-screen">
+                            <!-- App Top Bar & Tabs -->
+                            <div class="app-header">
+                                <div class="app-top-bar">
+                                    <span class="app-title">Haal Chaal</span>
+                                    <div class="app-icons">
+                                        <i class="fas fa-camera cursor-pointer hover:text-white" title="Camera" onclick="openStatusPreview('My Status', 'Capture photos or 60s videos with built-in crop & draw editor! ✨')"></i>
+                                        <i class="fas fa-search cursor-pointer hover:text-white" title="Search"></i>
+                                        <i class="fas fa-ellipsis-v cursor-pointer hover:text-white" title="Menu"></i>
+                                    </div>
+                                </div>
+                                <div class="app-tabs">
+                                    <div class="app-tab active" onclick="switchTab(0)">Chats</div>
+                                    <div class="app-tab" onclick="switchTab(1)">Status</div>
+                                    <div class="app-tab" onclick="switchTab(2)">Calls</div>
+                                    <div class="tab-indicator" id="tabIndicator"></div>
+                                </div>
+                            </div>
+
+                            <!-- Tabs Views -->
+                            <div class="views-container">
+                                <!-- TAB 0: CHATS -->
+                                <div class="app-view active" id="view-0">
+                                    <div class="chat-list-item" onclick="openChat()">
+                                        <div class="avatar-ring-wrap" title="Active Status">
+                                            <div class="avatar avatar-online bg-pink-500">P</div>
+                                        </div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Priya Sharma</span>
+                                                <span class="chat-time-list text-[#00E676]">Now</span>
+                                            </div>
+                                            <div class="flex justify-between items-center gap-2">
+                                                <span class="chat-preview" style="color: var(--p-text);" id="previewText">typing...</span>
+                                                <span class="unread-badge" id="unreadBadge" style="display:none;">1</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat-list-item" onclick="openChat()">
+                                        <div class="avatar-ring-wrap">
+                                            <div class="avatar bg-indigo-500">V</div>
+                                        </div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Vikram Malhotra</span>
+                                                <span class="chat-time-list">10:14 AM</span>
+                                            </div>
+                                            <span class="chat-preview"><i class="fas fa-check-double text-[#53BDEB] mr-1"></i> Video call 20 min chala, phone bilkul thanda tha!</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat-list-item" onclick="openChat()">
+                                        <div class="avatar-ring-wrap seen">
+                                            <div class="avatar bg-orange-500">A</div>
+                                        </div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Ananya Iyer</span>
+                                                <span class="chat-time-list">Yesterday</span>
+                                            </div>
+                                            <span class="chat-preview"><i class="fas fa-image text-[#00E676] mr-1"></i> Photo · Custom Wallpaper</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat-list-item" onclick="openChat()">
+                                        <div class="avatar-ring-wrap none">
+                                            <div class="avatar bg-emerald-600">R</div>
+                                        </div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Rohan Verma</span>
+                                                <span class="chat-time-list">Yesterday</span>
+                                            </div>
+                                            <span class="chat-preview"><i class="fas fa-poll text-teal-400 mr-1"></i> Weekend trip plan? (4 votes)</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat-list-item" onclick="openChat()">
+                                        <div class="avatar-ring-wrap none">
+                                            <div class="avatar bg-sky-600">S</div>
+                                        </div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Siddharth Joshi</span>
+                                                <span class="chat-time-list">Tue</span>
+                                            </div>
+                                            <span class="chat-preview"><i class="fas fa-microphone text-[#00E676] mr-1"></i> Voice message (0:24)</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3 text-center">
+                                        <button type="button" onclick="openChat()" class="text-[11px] font-semibold text-[#00E676] bg-[#00A859]/15 px-3 py-1.5 rounded-full border border-[#00E676]/25 hover:bg-[#00A859]/25 transition">
+                                            <i class="fas fa-hand-pointer mr-1"></i> Tap Priya to try live interactive chat
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- TAB 1: STATUS -->
+                                <div class="app-view left" id="view-1">
+                                    <div class="p-3.5 border-b border-white/10">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#8696A0] mb-3">Recent Updates</p>
+                                        <div class="flex gap-3.5 overflow-x-auto pb-1">
+                                            <div class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" onclick="openStatusPreview('My Status', 'Share photos, 60s videos, or styled gradient text statuses for 24 hours! ✨')">
+                                                <div class="w-14 h-14 rounded-full border-2 border-dashed border-[#00E676] flex items-center justify-center bg-white/5 text-[#00E676]">
+                                                    <i class="fas fa-plus"></i>
+                                                </div>
+                                                <span class="text-[11px] font-semibold">My Status</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" onclick="openStatusPreview('Priya Sharma', 'Haal Chaal ' + (window.__hcLatestTag || 'latest') + ' ka naya custom wallpaper & Face Glow filter kamal ka hai! 🌿✨')">
+                                                <div class="avatar-ring-wrap" style="width:56px;height:56px;"><div class="avatar bg-pink-500 w-full h-full">P</div></div>
+                                                <span class="text-[11px] font-semibold">Priya</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" onclick="openStatusPreview('Vikram', 'Just tried notification inline reply — instant delivery even when app is closed! ⚡')">
+                                                <div class="avatar-ring-wrap" style="width:56px;height:56px;"><div class="avatar bg-indigo-500 w-full h-full">V</div></div>
+                                                <span class="text-[11px] font-semibold">Vikram</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1.5 cursor-pointer shrink-0" onclick="openStatusPreview('Ananya', 'Shared 12 holiday photos straight from Android Gallery to Haal Chaal! 📸')">
+                                                <div class="avatar-ring-wrap" style="width:56px;height:56px;"><div class="avatar bg-orange-500 w-full h-full">A</div></div>
+                                                <span class="text-[11px] font-semibold">Ananya</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-3.5">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#8696A0] mb-3">Viewed Updates</p>
+                                        <div class="flex gap-3.5">
+                                            <div class="flex flex-col items-center gap-1.5 cursor-pointer" onclick="openStatusPreview('Rohan', 'Coffee & coding evening ☕💻')">
+                                                <div class="avatar-ring-wrap seen" style="width:54px;height:54px;"><div class="avatar bg-emerald-600 w-full h-full">R</div></div>
+                                                <span class="text-[11px] text-[#8696A0]">Rohan</span>
+                                            </div>
+                                            <div class="flex flex-col items-center gap-1.5 cursor-pointer" onclick="openStatusPreview('Meera', 'Good morning everyone ☀️')">
+                                                <div class="avatar-ring-wrap seen" style="width:54px;height:54px;"><div class="avatar bg-teal-600 w-full h-full">M</div></div>
+                                                <span class="text-[11px] text-[#8696A0]">Meera</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- TAB 2: CALLS -->
+                                <div class="app-view left" id="view-2">
+                                    <div class="chat-list-item" onclick="openVideoCallDemo('Priya Sharma')">
+                                        <div class="avatar bg-pink-500">P</div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Priya Sharma</span>
+                                                <span class="chat-time-list">11:20 AM</span>
+                                            </div>
+                                            <span class="chat-preview flex items-center gap-1"><i class="fas fa-arrow-up text-[#00E676]"></i> HD Video · 14:32</span>
+                                        </div>
+                                        <i class="fas fa-video text-[#00E676] text-base"></i>
+                                    </div>
+
+                                    <div class="chat-list-item" onclick="openVideoCallDemo('Meera Nair')">
+                                        <div class="avatar bg-teal-600">M</div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name text-red-400">Meera Nair</span>
+                                                <span class="chat-time-list">10:45 AM</span>
+                                            </div>
+                                            <span class="chat-preview flex items-center gap-1"><i class="fas fa-arrow-down text-red-400"></i> Missed voice call</span>
+                                        </div>
+                                        <i class="fas fa-phone text-[#00E676] text-base"></i>
+                                    </div>
+
+                                    <div class="chat-list-item" onclick="openVideoCallDemo('Aditya Rao')">
+                                        <div class="avatar bg-amber-600">A</div>
+                                        <div class="chat-list-info">
+                                            <div class="chat-list-top">
+                                                <span class="chat-name">Aditya Rao</span>
+                                                <span class="chat-time-list">Yesterday</span>
+                                            </div>
+                                            <span class="chat-preview flex items-center gap-1"><i class="fas fa-arrow-down text-[#53BDEB]"></i> Voice → Video · 08:15</span>
+                                        </div>
+                                        <i class="fas fa-video text-[#00E676] text-base"></i>
+                                    </div>
+
+                                    <div class="p-4 text-center">
+                                        <button type="button" onclick="openVideoCallDemo('Priya Sharma')" class="text-[11px] font-semibold text-white bg-[#00A859] px-3.5 py-2 rounded-full shadow-lg hover:opacity-90 transition">
+                                            <i class="fas fa-video mr-1.5"></i> Preview HD Video Call &amp; Glow Filter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- LIVE INTERACTIVE CHAT ROOM -->
+                            <div class="chat-room" id="chatRoom">
+                                <div class="chat-room-header">
+                                    <i class="fas fa-arrow-left text-[#8696A0] cursor-pointer p-1 hover:text-white" onclick="closeChat()"></i>
+                                    <div class="avatar avatar-online bg-pink-500" style="width:34px; height:34px; font-size:13px;">P</div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="font-bold text-[13.5px] leading-tight truncate">Priya Sharma</div>
+                                        <div class="text-[10.5px] text-[#00E676] font-medium" id="chatStatusText">online</div>
+                                    </div>
+                                    <button type="button" onclick="openVideoCallDemo('Priya Sharma')" class="text-[#8696A0] hover:text-[#00E676] p-1" aria-label="Video Call Preview"><i class="fas fa-video text-sm"></i></button>
+                                    <button type="button" onclick="openVideoCallDemo('Priya Sharma')" class="text-[#8696A0] hover:text-[#00E676] p-1" aria-label="Voice Call Preview"><i class="fas fa-phone text-sm"></i></button>
+                                </div>
+
+                                <div class="chat-room-body" id="chatRoomBody">
+                                    <div class="text-center w-full my-0.5">
+                                        <span class="bg-[#18242C] px-2.5 py-0.5 rounded-lg text-[9.5px] text-[#8696A0] border border-white/5 font-semibold">Today</span>
+                                    </div>
+                                    <div class="text-center w-full mb-1">
+                                        <span class="bg-[#18262F] text-amber-200/90 px-2.5 py-1.5 rounded-lg text-[9.5px] inline-flex items-center gap-1.5 leading-snug text-left border border-white/5">
+                                            <i class="fas fa-lock text-amber-300"></i> Messages and calls are end-to-end encrypted.
+                                        </span>
+                                    </div>
+
+                                    <!-- Interactive Mini Poll Bubble -->
+                                    <div class="bubble in" style="opacity:1; transform:none; width:84%;">
+                                        <div class="flex items-center gap-1.5 font-bold text-[12px] mb-1">
+                                            <i class="fas fa-poll text-[#00E676]"></i> Favourite <span class="live-version-tag">latest</span> feature?
+                                        </div>
+                                        <div class="space-y-1.5 mt-1.5" id="demoPoll">
+                                            <button type="button" onclick="voteDemoPoll(0)" class="w-full text-left bg-black/25 rounded-lg px-2 py-1.5 border border-white/10 hover:border-[#00E676]/60 transition">
+                                                <div class="flex justify-between text-[11px] font-semibold">
+                                                    <span>HD Video + Glow Filter</span><span id="poll-count-0" class="text-[#00E676]">3</span>
+                                                </div>
+                                                <div class="h-1 bg-white/10 rounded-full mt-1 overflow-hidden">
+                                                    <div id="poll-bar-0" class="h-full bg-[#00E676] rounded-full transition-all duration-300" style="width: 60%;"></div>
+                                                </div>
+                                            </button>
+                                            <button type="button" onclick="voteDemoPoll(1)" class="w-full text-left bg-black/25 rounded-lg px-2 py-1.5 border border-white/10 hover:border-[#00E676]/60 transition">
+                                                <div class="flex justify-between text-[11px] font-semibold">
+                                                    <span>Custom Photo Wallpapers</span><span id="poll-count-1" class="text-[#00E676]">2</span>
+                                                </div>
+                                                <div class="h-1 bg-white/10 rounded-full mt-1 overflow-hidden">
+                                                    <div id="poll-bar-1" class="h-full bg-[#00E676] rounded-full transition-all duration-300" style="width: 40%;"></div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                        <div class="msg-time">10:02 AM</div>
+                                    </div>
+
+                                    <div class="typing-indicator" id="typingIndicator">
+                                        <div class="loader-dots" style="margin:0; gap:3px;"><span></span><span></span><span></span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Interactive Input Bar -->
+                                <div class="chat-room-input">
+                                    <div class="emoji-popup" id="emojiPopup">
+                                        <span class="emoji-item" onclick="insertEmoji('😊')">😊</span>
+                                        <span class="emoji-item" onclick="insertEmoji('🔥')">🔥</span>
+                                        <span class="emoji-item" onclick="insertEmoji('❤️')">❤️</span>
+                                        <span class="emoji-item" onclick="insertEmoji('👍')">👍</span>
+                                        <span class="emoji-item" onclick="insertEmoji('🎉')">🎉</span>
+                                    </div>
+                                    <div class="input-pill">
+                                        <i class="far fa-smile text-[#8696A0] text-base cursor-pointer hover:text-[#00E676]" onclick="toggleEmoji()"></i>
+                                        <input type="text" id="chatInput" placeholder="Message" autocomplete="off">
+                                    </div>
+                                    <button type="button" class="send-circle" onclick="sendDemoMessage()" aria-label="Send Message">
+                                        <i class="fas fa-paper-plane text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- LIVE STATUS STORY VIEWER OVERLAY -->
+                            <div class="status-viewer-overlay" id="statusViewerOverlay">
+                                <div>
+                                    <div class="flex gap-1 mb-3">
+                                        <div class="h-0.5 flex-1 bg-white rounded-full"></div>
+                                        <div class="h-0.5 flex-1 bg-white/30 rounded-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs" id="svInitial">P</div>
+                                            <div>
+                                                <div class="text-xs font-bold text-white" id="svName">Priya Sharma</div>
+                                                <div class="text-[10px] text-white/75">Just now</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="closeStatusPreview()" class="text-white/80 hover:text-white p-1" aria-label="Close Status">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-center px-4">
+                                    <p class="text-lg font-extrabold text-white leading-snug drop-shadow" id="svText"></p>
+                                </div>
+                                <div class="text-center">
+                                    <span class="text-[10px] bg-black/30 px-3 py-1 rounded-full text-white/85 border border-white/15">
+                                        <i class="fas fa-eye mr-1"></i> 24-Hour Status · End-to-End Encrypted
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- LIVE HD VIDEO CALL & PORTRAIT GLOW PREVIEW OVERLAY -->
+                            <div class="video-call-overlay vc-filter-natural" id="videoCallOverlay">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <div class="text-[10px] text-white/70 flex items-center gap-1">
+                                            <i class="fas fa-lock text-[9px]"></i> End-to-end encrypted
+                                        </div>
+                                        <div class="text-lg font-bold text-white mt-0.5" id="vcName">Priya Sharma</div>
+                                        <div class="text-xs font-semibold text-[#8CEAD1]">00:42 · 24fps Cool Mode</div>
+                                    </div>
+                                    <button type="button" onclick="cycleDemoFilter()" id="vcFilterBtn" class="bg-[#00C882] text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full flex items-center gap-1 shadow">
+                                        <i class="fas fa-wand-magic-sparkles"></i> <span id="vcFilterLabel">Natural</span>
+                                    </button>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-center my-auto">
+                                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#00C86B] to-[#0E3A40] border-2 border-[#00E676]/60 flex items-center justify-center shadow-2xl">
+                                        <i class="fas fa-user text-4xl text-white/90"></i>
+                                    </div>
+                                    <p class="text-[11px] text-white/75 mt-3 bg-black/35 px-3 py-1 rounded-full border border-white/10">
+                                        Tap top-right filter to test Face Glow
+                                    </p>
+                                </div>
+
+                                <div class="bg-[#12202A]/90 border border-white/15 rounded-3xl px-3 py-3 flex items-center justify-around">
+                                    <span class="w-10 h-10 rounded-full bg-white text-[#070E13] flex items-center justify-center text-sm"><i class="fas fa-volume-up"></i></span>
+                                    <span class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center text-sm"><i class="fas fa-camera-rotate"></i></span>
+                                    <span class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center text-sm"><i class="fas fa-video"></i></span>
+                                    <span class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center text-sm"><i class="fas fa-microphone"></i></span>
+                                    <button type="button" onclick="closeVideoCallDemo()" class="w-11 h-11 rounded-full bg-[#FF3B30] text-white flex items-center justify-center text-base shadow-lg cursor-pointer" aria-label="End Preview Call">
+                                        <i class="fas fa-phone-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="views-container">
-                            <div class="app-view active" id="view-0">
-                                <div class="chat-list-item" onclick="openChat()"><div class="avatar avatar-online bg-pink-500">P</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Priya Chaudhary</span><span class="chat-time-list text-hc-green">12:30 PM</span></div><div class="flex justify-between items-center"><span class="chat-preview" style="color:var(--p-text);" id="previewText">Typing...</span><span class="unread-badge" id="unreadBadge" style="display:none;">1</span></div></div></div>
-                                <div class="chat-list-item"><div class="avatar bg-indigo-500">V</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Vikram Malhotra</span><span class="chat-time-list">Yesterday</span></div><span class="chat-preview"><i class="fas fa-check-double text-blue-400"></i> Seamless design bhaisahab!</span></div></div>
-                                <div class="chat-list-item"><div class="avatar bg-orange-400">A</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Ananya Iyer</span><span class="chat-time-list">Monday</span></div><span class="chat-preview"><i class="fas fa-image"></i> Glossy_UI.png</span></div></div>
-                                <div class="chat-list-item"><div class="avatar bg-green-500">R</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Rohan Bhandari</span><span class="chat-time-list">Tuesday</span></div><span class="chat-preview"><i class="fas fa-check-double text-blue-400"></i> Kal milte hain bhai.</span></div></div>
-                                <div class="chat-list-item"><div class="avatar bg-blue-500">S</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Siddharth Joshi</span><span class="chat-time-list">11/08</span></div><span class="chat-preview"><i class="fas fa-video"></i> Video message</span></div></div>
-                            </div>
-                            <div class="app-view left" id="view-1">
-                                <div class="status-section"><div class="status-title">Recent Updates</div><div class="status-row"><div class="status-item"><div class="s-ring-wrap" style="background:transparent; border: 2px dashed var(--hc-green);"><div class="s-inner-img bg-[rgba(255,255,255,0.1)] text-hc-green backdrop-blur-md"><i class="fas fa-plus"></i></div></div><span class="s-name">My Status</span></div><div class="status-item"><div class="s-ring-wrap"><div class="s-inner-img bg-indigo-500">V</div></div><span class="s-name">Vikram</span></div><div class="status-item"><div class="s-ring-wrap"><div class="s-inner-img bg-orange-400">A</div></div><span class="s-name">Ananya</span></div><div class="status-item"><div class="s-ring-wrap"><div class="s-inner-img bg-green-500">R</div></div><span class="s-name">Rohan</span></div></div></div>
-                                <div class="status-section"><div class="status-title">Viewed Updates</div><div class="status-row"><div class="status-item"><div class="s-ring-wrap viewed"><div class="s-inner-img bg-gray-500">M</div></div><span class="s-name text-[rgba(255,255,255,0.5)]">Manish</span></div><div class="status-item"><div class="s-ring-wrap viewed"><div class="s-inner-img bg-teal-500">I</div></div><span class="s-name text-[rgba(255,255,255,0.5)]">Ishita</span></div></div></div>
-                            </div>
-                            <div class="app-view left" id="view-2">
-                                <div class="chat-list-item"><div class="avatar bg-teal-500">M</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name text-red-400">Meera Nair</span><span class="chat-time-list">10:45 AM</span></div><span class="chat-preview flex items-center gap-1"><i class="fas fa-arrow-down text-red-400"></i> Missed video call</span></div><i class="fas fa-video text-hc-green flex items-center text-lg"></i></div>
-                                <div class="chat-list-item"><div class="avatar bg-red-400">A</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Aditya Rao</span><span class="chat-time-list">Yesterday</span></div><span class="chat-preview flex items-center gap-1"><i class="fas fa-arrow-up text-hc-green"></i> Outgoing call</span></div><i class="fas fa-phone text-hc-green flex items-center text-lg"></i></div>
-                                <div class="chat-list-item"><div class="avatar bg-purple-500">K</div><div class="chat-list-info"><div class="chat-list-top"><span class="chat-name">Kavya Reddy</span><span class="chat-time-list">Sunday</span></div><span class="chat-preview flex items-center gap-1"><i class="fas fa-arrow-down text-blue-400"></i> Incoming call</span></div><i class="fas fa-phone text-hc-green flex items-center text-lg"></i></div>
+                    </div>
+                </div>
+                <p class="text-xs text-text-secondary mt-5 font-medium text-center">
+                    <i class="fas fa-wand-magic-sparkles text-hc-green mr-1"></i>
+                    Interactive preview — switch tabs, vote on the poll, or send a test message!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         QUICK HIGHLIGHTS BAR
+         ========================================================================== -->
+    <section class="px-5 sm:px-6 pb-12 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-panel p-5 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-hc-green dark:text-hc-neon">&lt; 30ms</div>
+                <div class="text-xs sm:text-sm font-semibold text-text-secondary mt-1">Real-Time Socket Sync</div>
+            </div>
+            <div class="glass-panel p-5 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-hc-green dark:text-hc-neon">24fps</div>
+                <div class="text-xs sm:text-sm font-semibold text-text-secondary mt-1">Thermal-Cool HD Video</div>
+            </div>
+            <div class="glass-panel p-5 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-hc-green dark:text-hc-neon">0ms</div>
+                <div class="text-xs sm:text-sm font-semibold text-text-secondary mt-1">Offline Disk Media Cache</div>
+            </div>
+            <div class="glass-panel p-5 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-hc-green dark:text-hc-neon">100%</div>
+                <div class="text-xs sm:text-sm font-semibold text-text-secondary mt-1">Zero Third-Party Trackers</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 2: CORE FEATURES (Aligned 100% with Haal Chaal v1.0.11)
+         ========================================================================== -->
+    <section id="features" class="py-20 sm:py-24 px-5 sm:px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="section-tag mb-4">Core Capabilities</div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+                    Everything You Expect.<br>
+                    <span class="text-hc-green dark:text-hc-neon">Engineered Better.</span>
+                </h2>
+                <p class="text-text-secondary max-w-2xl mx-auto text-base sm:text-lg">
+                    Every feature in Haal Chaal is built from the ground up for Indian mobile networks — fast delivery, cool thermals on long video calls, and effortless customization.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-hc-green/12 text-hc-green dark:text-hc-neon flex items-center justify-center text-xl">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Offline-First Messaging</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Persistent FIFO offline outbox, automatic delta-sync on reconnect, swipe-to-reply, reactions, 15-min edit, disappearing messages, and interactive polls.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/12 text-emerald-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Thermal-Cool HD Calls</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Unified-Plan WebRTC voice &amp; video calls with mid-call Voice → Video upgrade, Bluetooth-safe audio routing, ear-proximity screen-off, and 24fps cool mode.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/12 text-amber-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Portrait Face Glow</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Real-time GPU lighting presets (Natural, Studio, Warm, Off) brighten indoor &amp; low-light video calls cleanly with zero CPU lag.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/12 text-sky-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-circle-notch"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">24-Hour Status Stories</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Share photos, 60s videos, or gradient text statuses with live segmented Green &amp; Grey avatar rings, privacy controls, reactions, and Viewed By lists.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/12 text-purple-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-crop-simple"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Built-In Media Editor</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Crop, rotate, freehand draw, add draggable text, trim video clips, send View Once media, and browse with 0ms local disk cache &amp; Gallery sync.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/12 text-rose-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Inline Reply &amp; Missed Calls</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Reply directly from notifications even when the app is closed, get missed call alerts with Call Back &amp; Message actions, and see real contact DPs.
+                    </p>
+                </div>
+
+                <!-- Feature 7 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-500/12 text-teal-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-share-nodes"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Android Share Sheet</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Share photos, videos, PDFs, links, or text straight into Haal Chaal from Gallery, Chrome, YouTube, or Files — with multi-chat selection.
+                    </p>
+                </div>
+
+                <!-- Feature 8 -->
+                <div class="glass-panel p-6 flex flex-col gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/12 text-indigo-500 flex items-center justify-center text-xl">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Custom Photo Wallpapers</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Set any photo from your Gallery as a chat background with a live dimming slider, apply per-chat or globally, and switch Light/Dark themes effortlessly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 3: LIVE AUTO-SYNCED CHANGELOG & INSTALL GUIDE
+         ========================================================================== -->
+    <section id="changelog" class="py-20 px-5 sm:px-6 relative z-10 border-t border-border-glass-subtle bg-hc-green/[0.03]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Latest Release Highlights (Auto-synced from GitHub Releases API) -->
+                <div class="lg:col-span-7 glass-panel p-7 sm:p-9">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div class="section-tag"><i class="fas fa-rocket"></i> Latest Release</div>
+                        <div class="flex items-center gap-2">
+                            <span id="changelogDateText" class="text-xs font-medium text-text-secondary hidden sm:inline">Synced with GitHub</span>
+                            <span id="changelogVersionText" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-hc-green/15 text-hc-green dark:text-hc-neon">Latest</span>
+                        </div>
+                    </div>
+                    <h2 id="changelogHeading" class="text-2xl sm:text-3xl font-extrabold mb-3">What's New in Haal Chaal</h2>
+                    <p id="changelogSubtitle" class="text-sm text-text-secondary mb-6">
+                        Automatically synced with our latest official GitHub release — always showing the newest improvements and fixes.
+                    </p>
+
+                    <div id="changelogList" class="space-y-4 text-sm">
+                        <div class="flex gap-3.5 items-start">
+                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-phone-volume text-xs"></i></span>
+                            <div>
+                                <p class="font-bold text-text-primary">Android 10–16 Direct Video Call Stability</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Eliminated direct video call crashes, stabilized Bluetooth SCO audio routing, added 20s reconnect grace, and capped encoding to thermal-cool 24fps.</p>
                             </div>
                         </div>
 
-                        <div class="chat-room" id="chatRoom">
-                            <div class="chat-room-header"><i class="fas fa-arrow-left back-btn" onclick="closeChat()"></i><div class="avatar avatar-online bg-pink-500" style="width:34px; height:34px; font-size:14px;">P</div><div class="flex-1"><div class="font-bold text-sm text-[var(--p-text)] leading-tight">Priya Chaudhary</div><div class="text-[11px] text-hc-green font-medium" id="chatStatusText">Online</div></div><i class="fas fa-video text-[var(--p-text-muted)] text-base"></i><i class="fas fa-phone text-[var(--p-text-muted)] text-base ml-2"></i></div>
-                            <div class="chat-room-body" id="chatRoomBody">
-                                <div class="text-center w-full my-1"><span class="bg-[rgba(255,255,255,0.1)] px-2 py-1 rounded-md text-[9px] text-[rgba(255,255,255,0.7)] shadow-sm border border-[var(--p-border)] uppercase backdrop-blur-md">Today</span></div>
-                                <div class="text-center w-full mb-2"><span class="bg-[rgba(255,223,107,0.15)] text-[#FFD54F] px-3 py-1.5 rounded-lg text-[10px] shadow-sm inline-flex items-center gap-2 max-w-[95%] leading-tight text-left border border-[rgba(255,223,107,0.2)] backdrop-blur-md"><i class="fas fa-lock"></i> Messages are Secure & Safe. Fully end-to-end encrypted.</span></div>
-                                <div class="typing-indicator" id="typingIndicator"><div class="loader-dots" style="margin:0; gap:3px;"><span></span><span></span><span></span></div></div>
+                        <div class="flex gap-3.5 items-start">
+                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-reply text-xs"></i></span>
+                            <div>
+                                <p class="font-bold text-text-primary">3-Tier Notification Inline Reply &amp; Missed Call Alerts</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Reply directly from the shade in foreground, background, or killed states with automatic token refresh — plus dedicated Missed Call notifications with Call Back.</p>
                             </div>
-                            <div class="chat-room-input">
-                                <div class="emoji-popup" id="emojiPopup"><span class="emoji-item" onclick="insertEmoji('😂')">😂</span><span class="emoji-item" onclick="insertEmoji('🔥')">🔥</span><span class="emoji-item" onclick="insertEmoji('😍')">😍</span><span class="emoji-item" onclick="insertEmoji('👍')">👍</span></div>
-                                <i class="far fa-smile emoji-btn" onclick="toggleEmoji()"></i><div class="input-bar" id="chatInput">Message</div><div class="mic-btn"><i class="fas fa-microphone"></i></div>
+                        </div>
+
+                        <div class="flex gap-3.5 items-start">
+                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-share-from-square text-xs"></i></span>
+                            <div>
+                                <p class="font-bold text-text-primary">Native Android System Share Sheet</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Haal Chaal now appears directly in your phone's Share menu to send photos, videos, PDFs, links, and text to multiple chats at once.</p>
                             </div>
+                        </div>
+
+                        <div class="flex gap-3.5 items-start">
+                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-image text-xs"></i></span>
+                            <div>
+                                <p class="font-bold text-text-primary">Custom Gallery Wallpapers &amp; Smooth Animations</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Pick your own photo background with dimming control, enjoy fluid message send/receive animations, balanced typography, and clean calibrated haptics.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-border-glass-subtle flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <span class="text-text-secondary flex items-center gap-1.5">
+                            <i class="fas fa-rotate text-hc-green"></i> Auto-updated from GitHub Releases
+                        </span>
+                        <a id="fullChangelogLink" href="https://github.com/ankitucr/haalchaal-apk/releases/latest" target="_blank" rel="noopener noreferrer" class="font-bold text-hc-green dark:text-hc-neon hover:underline">
+                            Read full release notes <i class="fas fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: 3-Step Installation Guide -->
+                <div class="lg:col-span-5 glass-panel p-7 sm:p-9">
+                    <div class="section-tag mb-5"><i class="fas fa-mobile-screen-button"></i> Quick Install</div>
+                    <h3 class="text-2xl font-extrabold mb-6">Ready in 30 Seconds</h3>
+
+                    <ol class="space-y-5 text-sm">
+                        <li class="flex gap-4 items-start">
+                            <div class="w-8 h-8 rounded-full bg-hc-green text-white font-extrabold flex items-center justify-center shrink-0 text-sm">1</div>
+                            <div>
+                                <p class="font-bold text-text-primary">Download the Official APK</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Tap the Download button below to get the signed <code class="font-mono text-hc-green dark:text-hc-neon">arm64-v8a</code> release straight from GitHub.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="w-8 h-8 rounded-full bg-hc-green text-white font-extrabold flex items-center justify-center shrink-0 text-sm">2</div>
+                            <div>
+                                <p class="font-bold text-text-primary">Allow &amp; Install Safely</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Open the downloaded file and allow <em>Install unknown apps</em> if Android asks. Existing users can update directly without losing chats.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="w-8 h-8 rounded-full bg-hc-green text-white font-extrabold flex items-center justify-center shrink-0 text-sm">3</div>
+                            <div>
+                                <p class="font-bold text-text-primary">Sign In &amp; Start Chatting</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Verify your mobile number, sync your contacts, and enjoy crystal-clear chats, statuses, and HD calls.</p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <div class="mt-7 pt-5 border-t border-border-glass-subtle flex items-center justify-between text-xs text-text-secondary">
+                        <span><i class="fab fa-android text-hc-green mr-1"></i> Android 8.0 – 16</span>
+                        <span><i class="fas fa-microchip text-hc-green mr-1"></i> arm64-v8a</span>
+                        <span><i class="fas fa-check-circle text-hc-green mr-1"></i> 100% Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 4: UPCOMING INNOVATIONS
+         ========================================================================== -->
+    <section id="upcoming" class="py-20 sm:py-24 px-5 sm:px-6 relative z-10 border-t border-border-glass-subtle">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="section-tag mb-4">What's Next</div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+                Upcoming <span class="text-hc-green dark:text-hc-neon">Innovations</span>
+            </h2>
+            <p class="text-text-secondary max-w-2xl mx-auto mb-12 text-base sm:text-lg">
+                We ship regular updates guided by real user feedback. Here is what is currently in active development for upcoming releases.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="glass-panel p-7 relative">
+                    <div class="coming-soon-badge"><div class="pulse-dot"></div> Coming Soon</div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/12 text-emerald-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-user-group"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Group Chats &amp; Group Calls</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Full-featured group conversations with admin controls, invite links, @mentions, pinned announcements, and multi-participant voice &amp; video calling.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-7 relative">
+                    <div class="coming-soon-badge"><div class="pulse-dot"></div> Coming Soon</div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/12 text-indigo-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Community Posts &amp; Channels</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Build and grow your local or creator community. Broadcast updates, interactive polls, and public announcements to thousands seamlessly.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-7 relative">
+                    <div class="coming-soon-badge"><div class="pulse-dot"></div> Coming Soon</div>
+                    <div class="w-12 h-12 rounded-2xl bg-orange-500/12 text-orange-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Local Ads &amp; Promotions</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Empower small businesses and local creators with respectful, opt-in discovery and promotional tools — while keeping personal chats 100% private.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 5: DOWNLOAD, ABOUT & FAQ (High-Value Content Density)
+         ========================================================================== -->
+    <section id="download" class="py-20 sm:py-24 px-5 sm:px-6 relative z-10 border-t border-border-glass-subtle bg-hc-green/[0.04]">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="section-tag mb-4"><i class="fas fa-download"></i> Official Android Release</div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-5">
+                Experience <span class="text-hc-green dark:text-hc-neon">Haal Chaal</span> Today
+            </h2>
+            <p class="text-base sm:text-lg text-text-secondary mb-9 max-w-xl mx-auto">
+                Download the latest verified Android APK directly from our official GitHub releases and start chatting in seconds.
+            </p>
+
+            <!-- Auto-Synced Primary Download Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a id="primaryDownloadBtn"
+                   href="https://github.com/ankitucr/haalchaal-apk/releases/latest"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-premium px-9 py-4 shadow-2xl w-full sm:w-auto">
+                    <i class="fab fa-android text-3xl"></i>
+                    <div class="text-left leading-tight">
+                        <div class="text-lg font-extrabold">Download APK</div>
+                        <div id="downloadSubLabel" class="text-[11.5px] opacity-90 font-medium tracking-wide">
+                            Latest Release · Android arm64 · Free
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://github.com/ankitucr/haalchaal-apk/releases"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-outline-glass w-full sm:w-auto text-sm">
+                    <i class="fab fa-github text-lg"></i>
+                    <span>View All Releases</span>
+                </a>
+            </div>
+
+            <!-- Live Auto-Synced Release Metadata Pill -->
+            <div id="releaseMetaStrip" class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-text-secondary">
+                <span><i class="fas fa-file-arrow-down text-hc-green mr-1"></i> <span id="releaseFileName">Official Signed APK</span></span>
+                <span><i class="far fa-calendar-check text-hc-green mr-1"></i> <span id="releaseDateBadge">Auto-synced</span></span>
+                <span id="releaseDownloadsWrap" class="hidden"><i class="fas fa-chart-simple text-hc-green mr-1"></i> <span id="releaseDownloadsCount"></span></span>
+            </div>
+
+            <!-- Detailed Editorial Content for Visitors & AdSense Quality -->
+            <div class="mt-16 text-left glass-panel p-7 sm:p-10">
+                <h3 class="text-2xl font-extrabold mb-4">Why Choose Haal Chaal?</h3>
+                <p class="text-sm sm:text-base text-text-secondary leading-relaxed mb-4">
+                    <strong class="text-text-primary">Haal Chaal</strong> is a modern, India-built Android messaging and calling application designed around speed, visual clarity, and everyday reliability. Unlike bloated messengers that drain battery or stall on patchy mobile data, Haal Chaal uses an offline-first local storage engine paired with real-time Socket.IO synchronization so your messages queue safely offline and deliver the instant connectivity returns.
+                </p>
+                <p class="text-sm sm:text-base text-text-secondary leading-relaxed mb-4">
+                    Privacy and comfort come standard. Conversations are protected with <strong class="text-text-primary">End-to-End Encryption</strong>, disappearing message timers, biometric app lock, and zero third-party ad trackers. Our calling engine runs on Unified-Plan WebRTC with adaptive 24fps thermal-cool video scaling, Portrait Face Glow filters for low-light rooms, and seamless Wi-Fi to 5G/4G network handovers.
+                </p>
+                <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+                    Whether you are editing a photo before sending, replying straight from the Android notification shade, sharing files from Chrome or Gallery via the native Share Sheet, or setting a personal photo as your chat wallpaper, Haal Chaal delivers a fast, thoughtful communication experience built for everyone.
+                </p>
+            </div>
+
+            <!-- Frequently Asked Questions -->
+            <div class="mt-10 text-left glass-panel p-7 sm:p-10">
+                <h3 class="text-2xl font-extrabold mb-6">Frequently Asked Questions</h3>
+                <div class="divide-y divide-border-glass-subtle">
+                    <div class="faq-item py-4">
+                        <button type="button" class="w-full flex items-center justify-between text-left font-bold text-sm sm:text-base text-text-primary gap-4" onclick="toggleFaq(this)">
+                            <span>Is Haal Chaal free to download and use?</span>
+                            <i class="fas fa-chevron-down faq-chevron text-xs text-hc-green transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer text-sm text-text-secondary leading-relaxed">
+                            <p class="pt-3">Yes, Haal Chaal is 100% free to download and use for messaging, HD voice and video calls, media sharing, and 24-hour status updates. Only your standard internet or mobile data connection is required.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item py-4">
+                        <button type="button" class="w-full flex items-center justify-between text-left font-bold text-sm sm:text-base text-text-primary gap-4" onclick="toggleFaq(this)">
+                            <span>Will updating the APK delete my existing chats?</span>
+                            <i class="fas fa-chevron-down faq-chevron text-xs text-hc-green transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer text-sm text-text-secondary leading-relaxed">
+                            <p class="pt-3">No. Installing a newer official release over your existing Haal Chaal app safely preserves your login session, local chat history, cached avatars, and custom wallpapers.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item py-4">
+                        <button type="button" class="w-full flex items-center justify-between text-left font-bold text-sm sm:text-base text-text-primary gap-4" onclick="toggleFaq(this)">
+                            <span>Which Android devices are supported?</span>
+                            <i class="fas fa-chevron-down faq-chevron text-xs text-hc-green transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer text-sm text-text-secondary leading-relaxed">
+                            <p class="pt-3">Haal Chaal supports Android 8.0 (API 26) through Android 16 on 64-bit (<code class="font-mono text-hc-green">arm64-v8a</code>) devices, including Samsung, OnePlus, Xiaomi, Realme, Vivo, Motorola, and Pixel smartphones.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item pt-4">
+                        <button type="button" class="w-full flex items-center justify-between text-left font-bold text-sm sm:text-base text-text-primary gap-4" onclick="toggleFaq(this)">
+                            <span>How does Haal Chaal handle slow 3G/4G networks during calls?</span>
+                            <i class="fas fa-chevron-down faq-chevron text-xs text-hc-green transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer text-sm text-text-secondary leading-relaxed">
+                            <p class="pt-3">Our adaptive media engine continuously monitors latency, jitter, and packet loss in the background, silently adjusting video bitrate while prioritizing Opus FEC voice clarity and automatically reconnecting across Wi-Fi and cellular switches.</p>
                         </div>
                     </div>
                 </div>
@@ -481,78 +1395,31 @@
         </div>
     </section>
 
-    <!-- SECTION 2: FEATURES -->
-    <section id="features" class="section-padding relative">
-        <div class="main-container">
-            <div class="text-center mb-10"><div class="section-tag">Core Capabilities</div><h2 class="section-heading">Designed for <br><span class="text-hc-green">Perfection.</span></h2><p class="text-text-secondary max-w-xl mx-auto">Experience a fully glassmorphic UI integrated with lightning-fast cloud delivery.</p></div>
-            <div class="feature-grid">
-                <div class="glass-panel feat-card"><div class="feat-icon"><i class="fas fa-bolt"></i></div><h3 class="font-bold text-xl relative z-10">Seamless Messaging</h3><p class="text-sm text-text-secondary relative z-10">Real-time socket connections se messages instant deliver hote hain. Zero lag, buttery smooth performance.</p></div>
-                <div class="glass-panel feat-card"><div class="feat-icon"><i class="fas fa-shield-alt"></i></div><h3 class="font-bold text-xl relative z-10">Fully End-to-End Encrypted</h3><p class="text-sm text-text-secondary relative z-10">Military-grade encryption algorithms. Tumhari baatein, sirf tumhare device tak limited hain.</p></div>
-                <div class="glass-panel feat-card"><div class="feat-icon"><i class="fas fa-circle-notch"></i></div><h3 class="font-bold text-xl relative z-10">Seamless Status</h3><p class="text-sm text-text-secondary relative z-10">Share moments flawlessly with high quality photo & video status that load in milliseconds.</p></div>
-                <div class="glass-panel feat-card"><div class="feat-icon"><i class="fas fa-lock"></i></div><h3 class="font-bold text-xl relative z-10">Secure and Safe</h3><p class="text-sm text-text-secondary relative z-10">No third party trackers. Tumhara data humara business nahi hai. Privacy is an absolute priority.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: UPCOMING -->
-    <section id="upcoming" class="section-padding relative bg-hc-green/5 border-t border-border-glass-subtle">
-        <div class="main-container text-center">
-            <div class="section-tag">What's Next</div><h2 class="section-heading">Upcoming <span class="text-hc-green">Innovations</span></h2><p class="text-text-secondary max-w-2xl mx-auto mb-12">We are constantly evolving. Here's a sneak peek at the exciting new features coming soon.</p>
-            <div class="feature-grid">
-                <div class="glass-panel feat-card bg-surface/40"><div class="coming-soon-badge"><div class="pulse-dot"></div> Coming Soon</div><div class="feat-icon bg-indigo-500/10 text-indigo-500"><i class="fas fa-users"></i></div><h3 class="font-bold text-xl relative z-10 mt-2">Community Post</h3><p class="text-sm text-text-secondary relative z-10">Build your audience. Share public updates, polls, and announcements with thousands locally.</p></div>
-                <div class="glass-panel feat-card bg-surface/40"><div class="coming-soon-badge"><div class="pulse-dot"></div> Coming Soon</div><div class="feat-icon bg-orange-500/10 text-orange-500"><i class="fas fa-bullhorn"></i></div><h3 class="font-bold text-xl relative z-10 mt-2">Ads and Promotion</h3><p class="text-sm text-text-secondary relative z-10">Grow your business with highly targeted, non-intrusive promotional tools within your network.</p></div>
-                <div class="glass-panel feat-card bg-surface/40"><div class="coming-soon-badge"><div class="pulse-dot"></div> Coming Soon</div><div class="feat-icon bg-pink-500/10 text-pink-500"><i class="fas fa-video"></i></div><h3 class="font-bold text-xl relative z-10 mt-2">High Quality Calls</h3><p class="text-sm text-text-secondary relative z-10">Crystal clear HD voice and 4K video calling. Connect face-to-face with zero interruptions.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: DOWNLOAD -->
-    <section id="download" class="py-20 bg-app-bg border-t border-border-glass-subtle">
-        <div class="main-container text-center">
-            <h2 class="section-heading mb-6">Experience <br>Haal Chaal Today</h2>
-            <p class="text-lg text-text-secondary mb-10 max-w-xl mx-auto">Join the premium, secure network today. Download the APK and start chatting instantly.</p>
-            <a href="https://github.com/ankitucr/haalchaal-apk/releases/latest/download/haalchaal.apk" class="btn-premium transform scale-110 shadow-2xl"><i class="fab fa-android text-3xl"></i><div class="text-left leading-tight"><div class="text-lg">Download APK</div><div class="text-[11px] opacity-90 font-normal tracking-wide">VERSION 2.0 • Free</div></div></a>
-            
-            <!-- NEW ADDITION: Detailed App Description for AdSense Text Density -->
-            <div class="mt-16 max-w-3xl mx-auto text-left bg-white/50 dark:bg-[#0E161C]/50 p-8 rounded-2xl border border-border-glass-subtle backdrop-blur-md shadow-lg prose prose-sm md:prose-base prose-green dark:prose-invert">
-                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Why Choose Haal Chaal?</h3>
-                <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                    <strong>Haal Chaal</strong> is a next-generation messaging application designed to provide a premium, seamless, and secure communication experience. Built with a stunning <em>glassmorphic user interface</em>, it offers a visually immersive environment that makes chatting not just functional, but delightful.
-                </p>
-                <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                    Your privacy is our utmost priority. Every message, call, and status update shared on Haal Chaal is protected by state-of-the-art <strong>End-to-End Encryption</strong>. This means only you and the person you're communicating with can read or listen to what is sent—nobody in between, not even us.
-                </p>
-                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-                    Powered by high-speed real-time socket connections, Haal Chaal ensures zero-lag message delivery. Whether you are sharing high-quality media, hopping on crystal-clear calls, or updating your daily moments, it performs flawlessly. Step into the future of digital communication with India's own secure messaging ecosystem.
-                </p>
-            </div>
-            
-        </div>
-    </section>
-
     <!-- ==========================================================================
-         FOOTER SECTION (Legal & Contact)
+         FOOTER SECTION (Legal, Developer & Contact)
          ========================================================================== -->
-    <footer class="relative z-50 border-t border-border-glass-subtle bg-white/40 dark:bg-[#060A0D]/60 backdrop-blur-lg">
-        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            
+    <footer class="relative z-20 border-t border-border-glass-subtle bg-white/60 dark:bg-[#060A0D]/80 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
             <!-- Left: Copyright & Founder -->
             <div class="text-center md:text-left text-sm text-text-secondary">
-                <p class="font-semibold text-text-primary mb-1 text-lg">
+                <p class="font-bold text-text-primary text-base">
                     &copy; 2026 Velqur. All rights reserved.
                 </p>
                 <p class="mt-1">
-                    Built with <i class="fa-solid fa-heart text-red-500"></i> by 
-                    <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span> 
-                    <span class="text-xs ml-1 opacity-80">(Founder & Developer)</span>
+                    Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                    <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span>
+                    <span class="text-xs ml-1 opacity-80">(Founder &amp; Developer)</span>
                 </p>
             </div>
 
-            <!-- Right: Legal Links & Contact -->
+            <!-- Right: Legal Links & Support -->
             <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-text-secondary">
-                <a href="about.html" class="hover:text-hc-green transition-colors duration-300">About Us</a>
-                <a href="privacy.html" class="hover:text-hc-green transition-colors duration-300">Privacy Policy</a>
-                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green transition-colors duration-300">
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition-colors">About Us</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition-colors">Privacy Policy</a>
+                <a href="https://github.com/ankitucr/haalchaal-apk/releases" target="_blank" rel="noopener noreferrer" class="hover:text-hc-green dark:hover:text-hc-neon transition-colors">
+                    <i class="fab fa-github mr-1"></i> Releases
+                </a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition-colors">
                     <i class="fa-solid fa-envelope mr-1"></i> customerservice@velqur.in
                 </a>
             </div>
@@ -560,153 +1427,597 @@
     </footer>
 
     <script>
-        // --- MOBILE MENU LOGIC ---
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinksContainer = document.getElementById('navLinks');
-        const allNavLinks = document.querySelectorAll('.nav-links a');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinksContainer.classList.toggle('mobile-active');
-            const icon = mobileMenuBtn.querySelector('i');
-            if(navLinksContainer.classList.contains('mobile-active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        // Close mobile menu when any link is clicked
-        allNavLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navLinksContainer.classList.remove('mobile-active');
-                mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
-            });
-        });
-
-        // --- 1. SPLASH SCREEN LOGIC ---
-        document.addEventListener("DOMContentLoaded", () => {
-            const splash = document.getElementById('splashScreen');
-            setTimeout(() => {
-                splash.style.opacity = '0';
-                setTimeout(() => { splash.style.display = 'none'; startChatSimulation(); }, 600);
-            }, 2500); 
-        });
-
-        // --- 2. THEME ENGINE ---
-        const html = document.documentElement;
+        /* ==========================================================================
+           1. THEME ENGINE (Light "HaalChaal Mode" & Deep Obsidian Dark Mode)
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const bodyEl = document.body;
         const themeBtn = document.getElementById('themeBtn');
         const themeIcon = document.getElementById('themeIcon');
         const themeLabel = document.getElementById('themeLabel');
 
-        let isDark = localStorage.getItem('hc_theme') === 'dark';
-        if(isDark) { html.setAttribute('data-theme', 'dark'); themeIcon.className = 'fas fa-moon'; themeLabel.innerText = "Dark Mode"; }
+        function applyTheme(dark) {
+            const mode = dark ? 'dark' : 'light';
+            htmlEl.setAttribute('data-theme', mode);
+            bodyEl.setAttribute('data-theme', mode);
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            themeLabel.textContent = dark ? 'Dark Mode' : 'HaalChaal Mode';
+            try { localStorage.setItem('hc_theme', mode); } catch (_) {}
+        }
+
+        let isDark = false;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (_) {}
+        applyTheme(isDark);
 
         themeBtn.addEventListener('click', () => {
             isDark = !isDark;
-            if(isDark) {
-                html.setAttribute('data-theme', 'dark'); themeIcon.className = 'fas fa-moon'; themeLabel.innerText = "Dark Mode"; localStorage.setItem('hc_theme', 'dark');
-            } else {
-                html.setAttribute('data-theme', 'light'); themeIcon.className = 'fas fa-sun'; themeLabel.innerText = "HaalChaal Mode"; localStorage.setItem('hc_theme', 'light');
-            }
+            applyTheme(isDark);
         });
 
-        // --- 3. SCROLL SPY & HEADER GLASS EFFECT ---
+        /* ==========================================================================
+           2. MOBILE MENU & HEADER SCROLL SPY
+           ========================================================================== */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinksContainer = document.getElementById('navLinks');
+        const allNavLinks = document.querySelectorAll('.nav-links a');
         const header = document.getElementById('mainHeader');
-        const sections = document.querySelectorAll('section');
+        const sections = document.querySelectorAll('section[id]');
 
-        window.addEventListener('scroll', () => {
-            if(window.scrollY > 50) header.classList.add('scrolled'); else header.classList.remove('scrolled');
-            let current = '';
-            sections.forEach(sec => { if(scrollY >= sec.offsetTop - 150) current = sec.getAttribute('id'); });
-            allNavLinks.forEach(link => {
-                link.classList.remove('active');
-                if(link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinksContainer.classList.toggle('mobile-active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        allNavLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinksContainer.classList.remove('mobile-active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
             });
         });
 
-        // --- 4. PHONE UI TAB NAVIGATION ---
-        const views = [document.getElementById('view-0'), document.getElementById('view-1'), document.getElementById('view-2')];
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 40);
+            let current = 'home';
+            sections.forEach((sec) => {
+                if (window.scrollY >= sec.offsetTop - 160) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            allNavLinks.forEach((link) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    link.classList.toggle('active', href === `#${current}`);
+                }
+            });
+        }, { passive: true });
+
+        /* ==========================================================================
+           3. FAST SPLASH SCREEN + ZERO-MAINTENANCE GITHUB RELEASE AUTO-SYNC
+           ========================================================================== */
+        const GITHUB_REPO = 'ankitucr/haalchaal-apk';
+        const RELEASE_CACHE_KEY = 'hc_github_latest_release_v2';
+        const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000; // 10 min cache to protect API quota
+        window.__hcLatestTag = '';
+
+        function initPageExperience() {
+            const splash = document.getElementById('splashScreen');
+            if (splash) {
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    setTimeout(() => {
+                        splash.style.display = 'none';
+                        startChatSimulation();
+                    }, 420);
+                }, 700);
+            } else {
+                startChatSimulation();
+            }
+
+            syncLatestGithubRelease();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPageExperience);
+        } else {
+            initPageExperience();
+        }
+
+        function pickIconForNote(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes('call') || lower.includes('video') || lower.includes('webrtc') || lower.includes('audio') || lower.includes('bluetooth')) {
+                return 'fa-phone-volume';
+            }
+            if (lower.includes('notif') || lower.includes('reply') || lower.includes('missed')) {
+                return 'fa-bell';
+            }
+            if (lower.includes('share') || lower.includes('forward')) {
+                return 'fa-share-from-square';
+            }
+            if (lower.includes('wallpaper') || lower.includes('theme') || lower.includes('dark') || lower.includes('ui') || lower.includes('font') || lower.includes('anim')) {
+                return 'fa-palette';
+            }
+            if (lower.includes('status') || lower.includes('story') || lower.includes('camera') || lower.includes('photo')) {
+                return 'fa-camera';
+            }
+            if (lower.includes('fix') || lower.includes('crash') || lower.includes('bug') || lower.includes('stability')) {
+                return 'fa-shield-halved';
+            }
+            return 'fa-sparkles';
+        }
+
+        function parseReleaseHighlights(markdownBody) {
+            if (!markdownBody) return [];
+            const lines = markdownBody.split(/\r?\n/);
+            const highlights = [];
+            let skipSection = false;
+
+            for (const rawLine of lines) {
+                const line = rawLine.trim();
+                if (!line) continue;
+
+                // Stop parsing technical installation/requirements sections
+                if (/^#{1,4}\s+/.test(line)) {
+                    const headingLower = line.toLowerCase();
+                    skipSection = headingLower.includes('install') || headingLower.includes('requirement');
+                    continue;
+                }
+                if (skipSection) continue;
+
+                // Capture markdown bullet items: "- **Title:** Description" or "- Description"
+                const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+                if (!bulletMatch) continue;
+
+                const content = bulletMatch[1].trim();
+                const boldSplit = content.match(/^\*\*([^*]+)\*\*\s*[:—–-]?\s*(.*)$/);
+
+                let title = '';
+                let desc = '';
+                if (boldSplit) {
+                    title = stripMarkdown(boldSplit[1]).replace(/:\s*$/, '');
+                    desc = stripMarkdown(boldSplit[2]);
+                } else {
+                    const clean = stripMarkdown(content);
+                    const colonIdx = clean.indexOf(':');
+                    if (colonIdx > 4 && colonIdx < 52) {
+                        title = clean.slice(0, colonIdx).trim();
+                        desc = clean.slice(colonIdx + 1).trim();
+                    } else {
+                        title = clean;
+                        desc = '';
+                    }
+                }
+
+                if (title.length >= 3) {
+                    highlights.push({ title, desc, icon: pickIconForNote(`${title} ${desc}`) });
+                }
+                if (highlights.length >= 5) break;
+            }
+            return highlights;
+        }
+
+        function applyReleaseToUI(release) {
+            if (!release || typeof release !== 'object') return;
+
+            const tag = (release.tag_name || '').trim();
+            if (tag) window.__hcLatestTag = tag;
+
+            // Prefer arm64 APK if multiple APKs are attached, else any .apk asset
+            const assets = Array.isArray(release.assets) ? release.assets : [];
+            const apkAsset =
+                assets.find((a) => a.name && /arm64.*\.apk$/i.test(a.name)) ||
+                assets.find((a) => a.name && /\.apk$/i.test(a.name)) ||
+                null;
+
+            const releaseDate = release.published_at
+                ? new Date(release.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                : '';
+
+            // 1. Update all version badges & mockup tags
+            const heroBadge = document.getElementById('heroVersionBadge');
+            const changelogTag = document.getElementById('changelogVersionText');
+            const changelogDate = document.getElementById('changelogDateText');
+            const changelogHeading = document.getElementById('changelogHeading');
+            const fullChangelogLink = document.getElementById('fullChangelogLink');
+
+            if (heroBadge && tag) heroBadge.textContent = `${tag} Deployed Live`;
+            if (changelogTag && tag) changelogTag.textContent = tag;
+            if (changelogDate && releaseDate) changelogDate.textContent = `Released ${releaseDate}`;
+            if (changelogHeading && tag) changelogHeading.textContent = `What's New in Haal Chaal ${tag}`;
+            if (fullChangelogLink && release.html_url) fullChangelogLink.href = release.html_url;
+
+            document.querySelectorAll('.live-version-tag').forEach((el) => {
+                if (tag) el.textContent = tag;
+            });
+
+            // 2. Update Download CTA button + live file metadata
+            const dlBtn = document.getElementById('primaryDownloadBtn');
+            const dlSub = document.getElementById('downloadSubLabel');
+            const fileNameEl = document.getElementById('releaseFileName');
+            const dateBadgeEl = document.getElementById('releaseDateBadge');
+            const dlCountWrap = document.getElementById('releaseDownloadsWrap');
+            const dlCountEl = document.getElementById('releaseDownloadsCount');
+
+            if (apkAsset && apkAsset.browser_download_url) {
+                const sizeMb = apkAsset.size ? `${(apkAsset.size / (1024 * 1024)).toFixed(1)} MB` : 'arm64';
+                if (dlBtn) dlBtn.href = apkAsset.browser_download_url;
+                if (dlSub) dlSub.textContent = `${tag || 'Latest'} · ${sizeMb} · Free`;
+                if (fileNameEl) fileNameEl.textContent = apkAsset.name;
+                if (typeof apkAsset.download_count === 'number' && apkAsset.download_count > 0 && dlCountWrap && dlCountEl) {
+                    dlCountEl.textContent = `${apkAsset.download_count.toLocaleString()} downloads`;
+                    dlCountWrap.classList.remove('hidden');
+                }
+            } else if (release.html_url && dlBtn) {
+                dlBtn.href = release.html_url;
+                if (dlSub && tag) dlSub.textContent = `${tag} · Android arm64 · Free`;
+            }
+            if (dateBadgeEl && releaseDate) dateBadgeEl.textContent = `Updated ${releaseDate}`;
+
+            // 3. Dynamically render real GitHub Release Notes (XSS-safe DOM nodes)
+            const highlights = parseReleaseHighlights(release.body);
+            const listEl = document.getElementById('changelogList');
+            if (listEl && highlights.length > 0) {
+                listEl.textContent = '';
+                highlights.forEach((item) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex gap-3.5 items-start';
+
+                    const iconWrap = document.createElement('span');
+                    iconWrap.className = 'w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5';
+                    const icon = document.createElement('i');
+                    icon.className = `fas ${item.icon} text-xs`;
+                    iconWrap.appendChild(icon);
+
+                    const textCol = document.createElement('div');
+                    const titleEl = document.createElement('p');
+                    titleEl.className = 'font-bold text-text-primary';
+                    titleEl.textContent = item.title;
+                    textCol.appendChild(titleEl);
+
+                    if (item.desc) {
+                        const descEl = document.createElement('p');
+                        descEl.className = 'text-text-secondary text-xs sm:text-sm mt-0.5';
+                        descEl.textContent = item.desc;
+                        textCol.appendChild(descEl);
+                    }
+
+                    row.appendChild(iconWrap);
+                    row.appendChild(textCol);
+                    listEl.appendChild(row);
+                });
+            }
+        }
+
+        async function syncLatestGithubRelease() {
+            // Paint immediately from fresh local cache if available (0ms UI + rate-limit safe)
+            let hasFreshCache = false;
+            try {
+                const raw = localStorage.getItem(RELEASE_CACHE_KEY);
+                if (raw) {
+                    const cached = JSON.parse(raw);
+                    if (cached && cached.data) {
+                        applyReleaseToUI(cached.data);
+                        if (Date.now() - (cached.savedAt || 0) < RELEASE_CACHE_TTL_MS) {
+                            hasFreshCache = true;
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            if (hasFreshCache) return;
+
+            try {
+                const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+                    headers: { 'Accept': 'application/vnd.github+json' }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                applyReleaseToUI(data);
+                try {
+                    localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({
+                        savedAt: Date.now(),
+                        data
+                    }));
+                } catch (_) {}
+            } catch (_) {
+                // Silent fallback keeps official GitHub latest releases link active
+            }
+        }
+
+        /* ==========================================================================
+           4. INTERACTIVE 3D PHONE MOCKUP (TABS, CHAT, POLL, STATUS & VIDEO CALL)
+           ========================================================================== */
+        const views = [
+            document.getElementById('view-0'),
+            document.getElementById('view-1'),
+            document.getElementById('view-2')
+        ];
         const tabs = document.querySelectorAll('.app-tab');
         const indicator = document.getElementById('tabIndicator');
 
         function switchTab(index) {
-            tabs.forEach((t, i) => { if(i === index) t.classList.add('active'); else t.classList.remove('active'); });
+            tabs.forEach((t, i) => t.classList.toggle('active', i === index));
             indicator.style.transform = `translateX(${index * 100}%)`;
             views.forEach((v, i) => {
                 v.classList.remove('active', 'left');
-                if(i < index) v.classList.add('left'); else if (i === index) v.classList.add('active');
+                if (i < index) v.classList.add('left');
+                else if (i === index) v.classList.add('active');
             });
         }
 
-        // --- 5. CASUAL INDIAN CHAT SIMULATOR ---
         const chatRoom = document.getElementById('chatRoom');
         const chatRoomBody = document.getElementById('chatRoomBody');
         const typingInd = document.getElementById('typingIndicator');
         const chatStatusText = document.getElementById('chatStatusText');
         const previewText = document.getElementById('previewText');
         const unreadBadge = document.getElementById('unreadBadge');
+        const chatInput = document.getElementById('chatInput');
         let chatOpen = false;
 
-        function openChat() { chatRoom.classList.add('active'); chatOpen = true; unreadBadge.style.display = 'none'; previewText.style.fontWeight = '500'; previewText.style.color = 'var(--p-text-muted)'; chatRoomBody.scrollTop = chatRoomBody.scrollHeight; }
-        function closeChat() { chatRoom.classList.remove('active'); chatOpen = false; document.getElementById('emojiPopup').classList.remove('active'); }
+        function openChat() {
+            chatRoom.classList.add('active');
+            chatOpen = true;
+            unreadBadge.style.display = 'none';
+            previewText.style.fontWeight = '500';
+            previewText.style.color = 'var(--p-text-muted)';
+            chatRoomBody.scrollTop = chatRoomBody.scrollHeight;
+        }
 
-        const chatScript = [
-            { text: "Kaisi hai Priya? Kya haal chaal hai? 🔥", type: "in", delay: 1500 },
-            { text: "Main theek hu! Tune ye naya Haal Chaal app try kiya?", type: "out", delay: 3000 },
-            { text: "Haan, abhi install kiya. Ekdam makhan chal raha hai! 😍", type: "in", delay: 2500 },
-            { text: "Sahi me yaar, ye glossy dark glass screen kitni mast lag rahi hai na?", type: "out", delay: 3500 },
-            { text: "Haa transparent effect bahut sexy hai! 🚀", type: "in", delay: 2000 }
-        ];
+        function closeChat() {
+            chatRoom.classList.remove('active');
+            chatOpen = false;
+            const popup = document.getElementById('emojiPopup');
+            if (popup) popup.classList.remove('active');
+        }
+
+        function buildChatScript() {
+            const ver = window.__hcLatestTag ? ` ${window.__hcLatestTag}` : '';
+            return [
+                { text: `Hey! Naya Haal Chaal${ver} try kiya kya? 🔥`, type: 'in', delay: 1400 },
+                { text: 'Haan! Direct video call aur Portrait Glow filter ekdum crisp chal raha hai ✨', type: 'out', delay: 2600 },
+                { text: 'Aur notification se direct reply bhi 1 second me chala jata hai! ⚡', type: 'in', delay: 2500 },
+                { text: 'Custom photo wallpaper + Dark mode look bhi bilkul makhan hai 💚', type: 'out', delay: 3000 }
+            ];
+        }
         let sIdx = 0;
 
         function startChatSimulation() {
-            if(sIdx >= chatScript.length) { setTimeout(() => { document.querySelectorAll('.sim-msg').forEach(e => e.remove()); sIdx = 0; startChatSimulation(); }, 10000); return; }
+            const chatScript = buildChatScript();
+            if (sIdx >= chatScript.length) {
+                setTimeout(() => {
+                    document.querySelectorAll('.sim-msg').forEach((e) => e.remove());
+                    sIdx = 0;
+                    startChatSimulation();
+                }, 14000);
+                return;
+            }
             const msg = chatScript[sIdx];
-            if(msg.type === 'in') {
-                chatStatusText.innerText = 'typing...'; previewText.innerText = 'typing...'; previewText.style.color = 'var(--hc-green)'; typingInd.style.display = 'flex'; chatRoomBody.appendChild(typingInd); chatRoomBody.scrollTop = chatRoomBody.scrollHeight;
-                setTimeout(() => { typingInd.style.display = 'none'; chatStatusText.innerText = 'Online'; appendMsg(msg.text, 'in'); if(!chatOpen) { unreadBadge.style.display = 'inline-block'; previewText.style.fontWeight = '700'; previewText.style.color = 'var(--p-text)'; } sIdx++; startChatSimulation(); }, msg.delay);
-            } else { setTimeout(() => { appendMsg(msg.text, 'out'); sIdx++; startChatSimulation(); }, msg.delay); }
+            if (msg.type === 'in') {
+                chatStatusText.textContent = 'typing...';
+                previewText.textContent = 'typing...';
+                previewText.style.color = '#00E676';
+                typingInd.style.display = 'flex';
+                chatRoomBody.appendChild(typingInd);
+                chatRoomBody.scrollTop = chatRoomBody.scrollHeight;
+                setTimeout(() => {
+                    typingInd.style.display = 'none';
+                    chatStatusText.textContent = 'online';
+                    appendMsg(msg.text, 'in', true);
+                    if (!chatOpen) {
+                        unreadBadge.style.display = 'inline-block';
+                        previewText.style.fontWeight = '700';
+                        previewText.style.color = 'var(--p-text)';
+                    }
+                    sIdx++;
+                    startChatSimulation();
+                }, msg.delay);
+            } else {
+                setTimeout(() => {
+                    appendMsg(msg.text, 'out', true);
+                    sIdx++;
+                    startChatSimulation();
+                }, msg.delay);
+            }
         }
 
-        function appendMsg(text, type) {
+        function appendMsg(text, type, isSimulated = false) {
             const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const ticks = type === 'out' ? '<i class="fas fa-check-double read-tick"></i>' : '';
-            const div = document.createElement('div'); div.className = `bubble ${type} sim-msg`; div.innerHTML = `${text} <div class="msg-time">${time} ${ticks}</div>`;
-            chatRoomBody.insertBefore(div, typingInd); chatRoomBody.scrollTop = chatRoomBody.scrollHeight; previewText.innerText = text;
-            if(type==='in') previewText.style.color = 'var(--p-text-muted)';
+            const div = document.createElement('div');
+            div.className = `bubble ${type}${isSimulated ? ' sim-msg' : ''}`;
+            const textNode = document.createTextNode(text + ' ');
+            const meta = document.createElement('span');
+            meta.className = 'msg-time';
+            meta.innerHTML = `${time} ${ticks}`;
+            div.appendChild(textNode);
+            div.appendChild(meta);
+            chatRoomBody.insertBefore(div, typingInd);
+            chatRoomBody.scrollTop = chatRoomBody.scrollHeight;
+            previewText.textContent = text;
+            if (type === 'in') previewText.style.color = 'var(--p-text-muted)';
         }
 
-        function toggleEmoji() { document.getElementById('emojiPopup').classList.toggle('active'); }
-        function insertEmoji(emoji) { const input = document.getElementById('chatInput'); if(input.innerText === 'Message') input.innerText = ''; input.innerText += emoji; toggleEmoji(); }
+        function sendDemoMessage() {
+            const val = chatInput.value.trim();
+            if (!val) return;
+            appendMsg(val, 'out', false);
+            chatInput.value = '';
+            document.getElementById('emojiPopup').classList.remove('active');
 
-        // --- 6. 3D PARALLAX EFFECT FOR PHONE ---
+            // Friendly live reply
+            chatStatusText.textContent = 'typing...';
+            typingInd.style.display = 'flex';
+            chatRoomBody.appendChild(typingInd);
+            chatRoomBody.scrollTop = chatRoomBody.scrollHeight;
+            setTimeout(() => {
+                typingInd.style.display = 'none';
+                chatStatusText.textContent = 'online';
+                appendMsg('Awesome! Download Haal Chaal APK to try full real-time messaging & HD calling 🚀', 'in', false);
+            }, 1100);
+        }
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendDemoMessage();
+        });
+
+        function toggleEmoji() {
+            document.getElementById('emojiPopup').classList.toggle('active');
+        }
+
+        function insertEmoji(emoji) {
+            chatInput.value += emoji;
+            chatInput.focus();
+            document.getElementById('emojiPopup').classList.remove('active');
+        }
+
+        // Interactive Demo Poll inside Phone
+        const pollVotes = [3, 2];
+        let userVotedOption = -1;
+        function voteDemoPoll(idx) {
+            if (userVotedOption === idx) {
+                pollVotes[idx]--;
+                userVotedOption = -1;
+            } else {
+                if (userVotedOption !== -1) pollVotes[userVotedOption]--;
+                pollVotes[idx]++;
+                userVotedOption = idx;
+            }
+            const total = Math.max(1, pollVotes[0] + pollVotes[1]);
+            [0, 1].forEach((i) => {
+                document.getElementById(`poll-count-${i}`).textContent = pollVotes[i];
+                document.getElementById(`poll-bar-${i}`).style.width = `${Math.round((pollVotes[i] / total) * 100)}%`;
+            });
+        }
+
+        // In-Phone Status Preview
+        function openStatusPreview(name, text) {
+            document.getElementById('svName').textContent = name;
+            document.getElementById('svInitial').textContent = name.charAt(0).toUpperCase();
+            document.getElementById('svText').textContent = text;
+            document.getElementById('statusViewerOverlay').classList.add('active');
+        }
+        function closeStatusPreview() {
+            document.getElementById('statusViewerOverlay').classList.remove('active');
+        }
+
+        // In-Phone HD Video Call & Glow Filter Preview
+        const vcFilters = [
+            { label: 'Natural', cls: 'vc-filter-natural' },
+            { label: 'Studio', cls: 'vc-filter-studio' },
+            { label: 'Warm', cls: 'vc-filter-warm' },
+            { label: 'Off', cls: '' }
+        ];
+        let vcFilterIdx = 0;
+
+        function openVideoCallDemo(name) {
+            document.getElementById('vcName').textContent = name;
+            document.getElementById('videoCallOverlay').classList.add('active');
+        }
+        function closeVideoCallDemo() {
+            document.getElementById('videoCallOverlay').classList.remove('active');
+        }
+        function cycleDemoFilter() {
+            const overlay = document.getElementById('videoCallOverlay');
+            vcFilters.forEach((f) => { if (f.cls) overlay.classList.remove(f.cls); });
+            vcFilterIdx = (vcFilterIdx + 1) % vcFilters.length;
+            const current = vcFilters[vcFilterIdx];
+            if (current.cls) overlay.classList.add(current.cls);
+            document.getElementById('vcFilterLabel').textContent = current.label;
+        }
+
+        /* ==========================================================================
+           5. FAQ ACCORDION
+           ========================================================================== */
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach((el) => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        /* ==========================================================================
+           6. 3D PARALLAX EFFECT FOR PHONE (Desktop Only)
+           ========================================================================== */
         const scene3D = document.getElementById('scene3D');
         const phone = document.getElementById('phoneMockup');
-        if (window.innerWidth > 968) {
-            scene3D.addEventListener('mousemove', (e) => { const rect = scene3D.getBoundingClientRect(); const x = (e.clientX - rect.left - rect.width / 2) / 30; const y = -(e.clientY - rect.top - rect.height / 2) / 30; phone.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`; });
-            scene3D.addEventListener('mouseleave', () => { phone.style.transform = `rotateY(0deg) rotateX(0deg)`; });
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+            scene3D.addEventListener('mousemove', (e) => {
+                const rect = scene3D.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) / 34;
+                const y = -(e.clientY - rect.top - rect.height / 2) / 34;
+                phone.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            });
+            scene3D.addEventListener('mouseleave', () => {
+                phone.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            });
         }
 
-        // --- 7. CANVAS PARTICLE ENGINE ---
+        /* ==========================================================================
+           7. CANVAS PARTICLE ENGINE (Responsive & Lightweight)
+           ========================================================================== */
         const particleCanvas = document.getElementById('particleCanvas');
         const ctx = particleCanvas.getContext('2d');
         let particles = [];
 
-        function resizeCanvas() { particleCanvas.width = window.innerWidth; particleCanvas.height = window.innerHeight; }
-        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        function resizeCanvas() {
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+        resizeCanvas();
 
         class Particle {
-            constructor() { this.x = Math.random() * particleCanvas.width; this.y = Math.random() * particleCanvas.height; this.size = Math.random() * 2 + 0.5; this.speedX = Math.random() * 0.8 - 0.4; this.speedY = Math.random() * 0.8 - 0.4; }
-            update() { this.x += this.speedX; this.y += this.speedY; if(this.x > particleCanvas.width) this.x = 0; else if(this.x < 0) this.x = particleCanvas.width; if(this.y > particleCanvas.height) this.y = 0; else if(this.y < 0) this.y = particleCanvas.height; }
-            draw() { ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--hc-green'); ctx.globalAlpha = 0.4; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+            constructor() {
+                this.x = Math.random() * particleCanvas.width;
+                this.y = Math.random() * particleCanvas.height;
+                this.size = Math.random() * 2 + 0.6;
+                this.speedX = Math.random() * 0.65 - 0.325;
+                this.speedY = Math.random() * 0.65 - 0.325;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > particleCanvas.width) this.x = 0;
+                else if (this.x < 0) this.x = particleCanvas.width;
+                if (this.y > particleCanvas.height) this.y = 0;
+                else if (this.y < 0) this.y = particleCanvas.height;
+            }
+            draw(color) {
+                ctx.fillStyle = color;
+                ctx.globalAlpha = 0.36;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
         }
 
-        function initParticles() { particles = []; let count = window.innerWidth < 768 ? 20 : 60; for(let i=0; i<count; i++) particles.push(new Particle()); }
-        function animateParticles() { ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); }
+        function initParticles() {
+            particles = [];
+            const count = window.innerWidth < 768 ? 22 : 55;
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
 
-        initParticles(); animateParticles();
+        function animateParticles() {
+            ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+            const color = getComputedStyle(document.documentElement).getPropertyValue('--hc-green').trim() || '#00A859';
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw(color);
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
     </script>
 </body>
 </html>
