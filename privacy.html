@@ -1,197 +1,672 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | Velqur</title>
-    <!-- Tailwind CSS with Typography Plugin for auto-styling long text -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+    <!-- Primary SEO Meta Tags (Canonical matched with velqur.in/sitemap.xml) -->
+    <title>Privacy Policy &amp; Trust Center — Velqur &amp; Haal Chaal</title>
+    <meta name="description" content="Read the official Privacy Policy for Velqur (velqur.in), Haal Chaal Android messaging app, and Velqur Web Tools. Transparent details on End-to-End Encryption, client-side tools, Android permissions, cookies, Google AdSense, and your data deletion rights.">
+    <meta name="keywords" content="Velqur Privacy Policy, Haal Chaal Privacy Policy, Haal Chaal data safety, Velqur cookies AdSense disclosure, Ankit Shrivastav Velqur">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#00A859">
+    <link rel="canonical" href="https://velqur.in/privacy.html">
+
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Velqur">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://velqur.in/privacy.html">
+    <meta property="og:title" content="Privacy Policy &amp; Trust Center | Velqur &amp; Haal Chaal">
+    <meta property="og:description" content="How Velqur and Haal Chaal protect your privacy across encrypted messaging, client-side web tools, and velqur.in.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy | Velqur &amp; Haal Chaal">
+    <meta name="twitter:description" content="Transparent privacy commitments for Haal Chaal Android app and Velqur browser-native web utilities.">
+    <meta name="twitter:image" content="https://velqur.in/icon.png">
+
+    <!-- Structured Data (JSON-LD: BreadcrumbList + WebPage + Organization) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Velqur Home", "item": "https://velqur.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://velqur.in/privacy.html" }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "name": "Privacy Policy & Trust Center — Velqur & Haal Chaal",
+          "url": "https://velqur.in/privacy.html",
+          "dateModified": "2026-11-28",
+          "description": "Official privacy policy covering Velqur (velqur.in), Haal Chaal Android application, client-side web utilities, cookies, and Google AdSense.",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Velqur",
+            "url": "https://velqur.in/",
+            "logo": "https://velqur.in/icon.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "customerservice@velqur.in",
+              "contactType": "privacy and support"
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google AdSense Verification Code -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        'hc-green': 'var(--hc-green)',
+                        'hc-neon': 'var(--hc-neon)',
+                        'text-primary': 'var(--text-primary)',
+                        'text-secondary': 'var(--text-secondary)',
+                        'border-glass-subtle': 'var(--border-glass-subtle)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ==========================================================================
+           DUAL THEME ARCHITECTURE (Synced with Velqur `hc_theme`)
+           ========================================================================== */
+        :root {
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+            --bg-page: #F3F8F5;
+            --bg-surface: #FFFFFF;
+            --bg-elevated: #EAF2EE;
+            --bg-glass: rgba(255, 255, 255, 0.86);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.94);
+            --border-glass: rgba(255, 255, 255, 0.95);
+            --border-glass-subtle: rgba(17, 27, 33, 0.09);
+            --text-primary: #0F1A20;
+            --text-secondary: #52636D;
+            --shadow-glass: 0 22px 46px -16px rgba(0, 168, 89, 0.13);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #05090D;
+            --bg-surface: #0C141B;
+            --bg-elevated: #111C25;
+            --bg-glass: rgba(12, 20, 27, 0.84);
+            --bg-glass-heavy: rgba(6, 10, 14, 0.94);
+            --border-glass: rgba(0, 230, 118, 0.14);
+            --border-glass-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --shadow-glass: 0 28px 58px -18px rgba(0, 0, 0, 0.90);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(125px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+        .orb-1 { width: 42vw; height: 42vw; background: rgba(0, 168, 89, 0.22); top: -14%; left: -10%; }
+        .orb-2 { width: 38vw; height: 38vw; background: rgba(6, 182, 212, 0.16); bottom: -10%; right: -8%; }
+
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-glass), inset 0 1px 0 var(--border-glass);
+            border-radius: 24px;
+        }
+
+        .policy-section {
+            scroll-margin-top: 94px;
+        }
+
+        .toc-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            transition: all 0.18s ease;
+        }
+        .toc-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-elevated);
+        }
+        .toc-link.active {
+            color: var(--hc-green);
+            background: rgba(0, 168, 89, 0.12);
+            border-color: rgba(0, 168, 89, 0.28);
+            font-weight: 700;
+        }
+        [data-theme="dark"] .toc-link.active {
+            color: var(--hc-neon);
+            background: rgba(0, 230, 118, 0.10);
+            border-color: rgba(0, 230, 118, 0.28);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00A859, #06B6D4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, #00E676, #38BDF8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .theme-switch {
+            width: 56px; height: 30px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 3px; cursor: pointer;
+        }
+        .theme-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px);
+            background: #1B2831;
+            color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
+
+        @media print {
+            header, footer, aside, .no-print { display: none !important; }
+            body { background: #FFFFFF !important; color: #000000 !important; }
+            .glass-panel { box-shadow: none !important; border: 1px solid #DDD !important; background: #FFF !important; }
+        }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-800 p-4 md:p-10">
+<body class="antialiased">
 
-    <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-lg">
-        <a href="/" class="text-blue-600 font-bold mb-6 inline-block hover:underline">&larr; Back to Home</a>
-        
-        <!-- Auto-styled content container -->
-        <div class="prose prose-blue max-w-none">
-            
-            <h1>Privacy Policy</h1>
-            <p>Last updated: August 23, 2026</p>
-            <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
-            <p>We use Your Personal Data to provide and improve the Service. We collect, use, and disclose Your information as described in this Privacy Policy and, where required by applicable law, only where We have a valid legal basis to do so, including Your consent (where consent is required). This Privacy Policy has been created with the help of the <a href="https://www.termsfeed.com/privacy-policy-generator/" target="_blank">Privacy Policy Generator</a>.</p>
-            
-            <h2>Interpretation and Definitions</h2>
-            <h3>Interpretation</h3>
-            <p>The words whose initial letters are capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
-            
-            <h3>Definitions</h3>
-            <p>For the purposes of this Privacy Policy:</p>
-            <ul>
-                <li><strong>Account</strong> means a unique account created for You to access Our Service or parts of Our Service.</li>
-                <li><strong>Affiliate</strong> means an entity that controls, is controlled by, or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.</li>
-                <li><strong>Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Privacy Policy) refers to Velqur.</li>
-                <li><strong>Cookies</strong> are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website, among its many uses.</li>
-                <li><strong>Country/State</strong> refers to: Uttar Pradesh, India.</li>
-                <li><strong>Device</strong> means any device that can access the Service, such as a computer, a cell phone or a digital tablet.</li>
-                <li><strong>Personal Data</strong> (or "Personal Information") is any information that relates to an identified or identifiable individual. We use "Personal Data" and "Personal Information" interchangeably unless a law uses a specific term.</li>
-                <li><strong>Service</strong> refers to the Website.</li>
-                <li><strong>Service Provider</strong> means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used.</li>
-                <li><strong>Usage Data</strong> refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).</li>
-                <li><strong>User</strong> means any individual who accesses or uses the Service.</li>
-                <li><strong>Website</strong> refers to Velqur, accessible from <a href="https://velqur.in/" rel="external nofollow noopener" target="_blank">https://velqur.in/</a>.</li>
-                <li><strong>You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.</li>
-            </ul>
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
 
-            <h2>Collecting and Using Your Personal Information</h2>
-            <h3>Types of Data Collected</h3>
-            
-            <h4>Personal Data</h4>
-            <p>While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:</p>
-            
-            <h4>Usage Data</h4>
-            <p>Usage Data is collected automatically when using the Service.</p>
-            <p>Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of Our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
-            <p>When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device's unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.</p>
-            <p>We may also collect information that Your browser sends whenever You visit Our Service or when You access the Service by or through a mobile device.</p>
-            
-            <h4>Tracking Technologies and Cookies</h4>
-            <p>We use tracking technologies (such as cookies) to track the activity and to improve Our Service. The technologies We use may include:</p>
-            <ul>
-                <li><strong>Cookies or Browser Cookies.</strong> A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of Our Service.</li>
-                <li><strong>Web Beacons.</strong> Certain sections of Our Service may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit the Company, for example, to count users who have visited those pages and for other related website statistics (for example, recording the popularity of a certain section and verifying system and server integrity).</li>
-            </ul>
-            <p>Cookies can be "Persistent" or "Session" Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser.</p>
-            <p>Where required by law, We use non-essential cookies (that is, Cookies other than the Necessary / Essential Cookies described below) only with Your consent. You can withdraw or change Your consent at any time using Our cookie preferences tool (if available) or through Your browser/device settings. Withdrawing consent does not affect the lawfulness of processing based on consent before its withdrawal.</p>
-            <p>We use both Session and Persistent Cookies for the purposes set out below:</p>
-            <ul>
-                <li>
-                    <strong>Necessary / Essential Cookies</strong><br>
-                    Type: Session Cookies<br>
-                    Administered by: Us<br>
-                    Purpose: These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided, and We only use these Cookies to provide You with those services.
-                </li>
-                <li>
-                    <strong>Cookies Policy / Notice Acceptance Cookies</strong><br>
-                    Type: Persistent Cookies<br>
-                    Administered by: Us<br>
-                    Purpose: These Cookies identify whether users have accepted the use of cookies on the Website and record the consent choices You have made, so that We can honor those choices on future visits.
-                </li>
-                <li>
-                    <strong>Functionality Cookies</strong><br>
-                    Type: Persistent Cookies<br>
-                    Administered by: Us<br>
-                    Purpose: These Cookies allow Us to remember choices You make when You use the Website, such as remembering Your Account login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter Your preferences every time You use the Website.
-                </li>
-            </ul>
+    <!-- ================= UNIFIED VELQUR HEADER ================= -->
+    <header class="sticky top-0 z-50 border-b border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqPrivNav" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqPrivNav)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-xl tracking-tight block">Velqur</span>
+                    <span class="text-[9.5px] font-bold tracking-[0.24em] uppercase text-hc-green dark:text-hc-neon">Trust Center</span>
+                </div>
+            </a>
 
-            <!-- GOOGLE ADSENSE CODE ADDED HERE -->
-            <h3>Google AdSense and DoubleClick DART Cookie</h3>
-            <p>Google is one of a third-party vendor on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to our site and other sites on the internet. However, visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at the following URL – <a href="https://policies.google.com/technologies/ads" target="_blank" rel="nofollow">https://policies.google.com/technologies/ads</a></p>
-            <!-- END OF GOOGLE ADSENSE CODE -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Haal Chaal</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="privacy.html" class="text-hc-green dark:text-hc-neon font-bold">Privacy Policy</a>
+            </nav>
 
-            <h3>Use of Your Personal Data</h3>
-            <p>The Company may use Personal Data for the following purposes:</p>
-            <ul>
-                <li><strong>To provide and maintain Our Service</strong>, including to monitor the usage of Our Service.</li>
-                <li><strong>To manage Your Account:</strong> to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.</li>
-                <li><strong>For the performance of a contract:</strong> the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.</li>
-                <li><strong>To contact You:</strong> To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication, such as a mobile application's push notifications regarding updates or informative communications related to the functionalities, products or contracted services, including the security updates, when necessary or reasonable for their implementation.</li>
-                <li><strong>To provide You</strong> with news, special offers, and general information about other goods, services and events which We offer that are similar to those that You have already purchased or inquired about. We send such marketing communications only where permitted by applicable law: where prior consent is required (for example, under the laws applicable in the EEA and the UK), We will send them only with Your consent; otherwise, We may send them until You opt out. You may opt out or withdraw Your consent at any time by using the unsubscribe link in any marketing email We send or by contacting Us.</li>
-                <li><strong>To manage Your requests:</strong> To attend and manage Your requests to Us.</li>
-                <li><strong>For business transfers:</strong> We may use Your Personal Data to evaluate or conduct a merger, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of Our assets, whether as a going concern or as part of bankruptcy, liquidation, or similar proceeding, in which Personal Data held by Us about Our Service users is among the assets transferred.</li>
-                <li><strong>For other purposes:</strong> We may use Your information for other purposes, such as data analysis, identifying usage trends, determining the effectiveness of Our promotional campaigns, and evaluating and improving Our Service, products, services, marketing and Your experience.</li>
-            </ul>
-            <p>We may share Your Personal Data in the following situations:</p>
-            <ul>
-                <li><strong>With Service Providers:</strong> We may share Your Personal Data with Service Providers to monitor and analyze the use of Our Service, and to contact You.</li>
-                <li><strong>For business transfers:</strong> We may share or transfer Your Personal Data in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of Our business to another company.</li>
-                <li><strong>With Affiliates:</strong> We may share Your Personal Data with Our affiliates, in which case We will require those affiliates to honor this Privacy Policy. Affiliates include Our parent company and any other subsidiaries, joint venture partners or other companies that We control or that are under common control with Us.</li>
-                <li><strong>With other users:</strong> If Our Service offers public areas, when You share Personal Data or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside the Service.</li>
-                <li><strong>With Your consent:</strong> We may disclose Your Personal Data for any other purpose with Your consent.</li>
-            </ul>
-
-            <h3>Retention of Your Personal Data</h3>
-            <p>The Company will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with Our legal obligations (for example, if We are required to retain Your data to comply with applicable laws), resolve disputes, and enforce Our legal agreements and policies.</p>
-            <p>Where possible, We apply shorter retention periods and/or reduce identifiability by deleting, aggregating, or anonymizing data. Unless otherwise stated, the retention periods below are maximum periods ("up to") and We may delete or anonymize data sooner when it is no longer needed for the relevant purpose. We apply different retention periods to different categories of Personal Data based on the purpose of processing and legal obligations:</p>
-            <ul>
-                <li>Account Information
-                    <ul>
-                        <li>User Accounts: retained for the duration of Your Account relationship plus up to 24 months after account closure to handle any post-termination issues or resolve disputes.</li>
-                    </ul>
-                </li>
-                <li>Usage Data
-                    <ul>
-                        <li>Website analytics data (cookies, IP addresses, device identifiers): up to 24 months from the date of collection, which allows us to analyze trends while respecting privacy principles.</li>
-                        <li>Server logs (IP addresses, access times): up to 24 months for security monitoring and troubleshooting purposes.</li>
-                    </ul>
-                </li>
-            </ul>
-            <p>Usage Data is retained in accordance with the retention periods described above, and may be retained longer only where necessary for security, fraud prevention, or legal compliance.</p>
-            <p>We may retain Personal Data beyond the periods stated above for different reasons:</p>
-            <ul>
-                <li>Legal obligation: We are required by law to retain specific data (e.g., financial records for tax authorities).</li>
-                <li>Legal claims: Data is necessary to establish, exercise, or defend legal claims.</li>
-                <li>Your explicit request: You ask Us to retain specific information.</li>
-                <li>Technical limitations: Data exists in backup systems that are scheduled for routine deletion.</li>
-            </ul>
-            <p>You may request information about how long We will retain Your Personal Data by contacting Us.</p>
-            <p>When retention periods expire, We securely delete or anonymize Personal Data according to the following procedures:</p>
-            <ul>
-                <li>Deletion: Personal Data is removed from Our systems and no longer actively processed.</li>
-                <li>Backup retention: Residual copies may remain in encrypted backups for a limited period consistent with Our backup retention schedule and are not restored except where necessary for security, disaster recovery, or legal compliance.</li>
-                <li>Anonymization: In some cases, We convert Personal Data into anonymous statistical data that cannot be linked back to You. This anonymized data may be retained indefinitely for research and analytics.</li>
-            </ul>
-
-            <h3>Transfer of Your Personal Data</h3>
-            <p>Your information, including Personal Data, is processed at the Company's operating offices and in any other places where the parties involved in the processing are located. This means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ from those of Your jurisdiction.</p>
-            <p>Where required by applicable law, We will ensure that international transfers of Your Personal Data are subject to appropriate safeguards and, where relevant, supplementary measures. The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place, including the security of Your data and other personal information.</p>
-
-            <h3>Delete Your Personal Data</h3>
-            <p>You have the right to delete or request that We assist in deleting the Personal Data that We have collected about You.</p>
-            <p>Our Service may give You the ability to delete certain information about You from within the Service.</p>
-            <p>You may update, amend, or delete Your information at any time by signing in to Your Account, if You have one, and visiting the account settings section that allows You to manage Your personal information. You may also contact Us to request access to, correct, or delete any Personal Data that You have provided to Us.</p>
-            <p>Please note, however, that We may need to retain certain information when We have a legal obligation or lawful basis to do so.</p>
-
-            <h3>Disclosure of Your Personal Data</h3>
-            <h4>Business Transactions</h4>
-            <p>If the Company is involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. We will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.</p>
-            
-            <h4>Law Enforcement</h4>
-            <p>Under certain circumstances, the Company may disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).</p>
-            
-            <h4>Other Legal Requirements</h4>
-            <p>The Company may disclose Your Personal Data in the good-faith belief that such action is necessary to:</p>
-            <ul>
-                <li>Comply with a legal obligation</li>
-                <li>Protect and defend the rights or property of the Company</li>
-                <li>Prevent or investigate possible wrongdoing in connection with the Service</li>
-                <li>Protect the personal safety of Users of the Service or the public</li>
-                <li>Protect against legal liability</li>
-            </ul>
-
-            <h3>Security of Your Personal Data</h3>
-            <p>The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While We strive to use commercially reasonable means to protect Your Personal Data, We cannot guarantee its absolute security.</p>
-
-            <h2>Children's and Minors' Privacy</h2>
-            <p>The Service is not directed to, and We do not knowingly collect Personal Information from, anyone under the age of 16.</p>
-            <p>If You are a parent or guardian and You believe Your child has provided Us with Personal Information, please contact Us. If We become aware that We have collected Personal Information from anyone under the age of 16, We will take steps to remove that information from Our servers as soon as reasonably possible.</p>
-            <p>Some countries and states set a higher age at which an individual can consent to the processing of their own Personal Information. Where We rely on consent as a legal basis and the law applicable to a User sets an age higher than 16, We may require the consent of that User's parent or guardian before We collect and use their Personal Information.</p>
-
-            <h2>Links to Other Websites</h2>
-            <p>Our Service may contain links to other websites that are not operated by Us. If You click on a third-party link, You will be directed to that third party's site. We strongly advise You to review the Privacy Policy of every site You visit.</p>
-            <p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third-party sites or services.</p>
-
-            <h2>Changes to this Privacy Policy</h2>
-            <p>We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page.</p>
-            <p>We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the "Last updated" date at the top of this Privacy Policy.</p>
-            <p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
-
-            <h2>Contact Us</h2>
-            <p>If You have any questions about this Privacy Policy, You can contact Us:</p>
-            <ul>
-                <li>By email: customerservice@velqur.in</li>
-            </ul>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-border-glass-subtle hover:border-hc-green text-text-secondary hover:text-text-primary transition">
+                    <i class="fas fa-print"></i> Print / PDF
+                </button>
+                <button type="button" id="themeBtn" class="theme-switch" aria-label="Toggle Light and Dark Theme">
+                    <div class="theme-thumb"><i class="fas fa-moon" id="themeIcon"></i></div>
+                </button>
+            </div>
         </div>
-    </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+        <!-- ================= HERO & PRIVACY AT A GLANCE ================= -->
+        <header class="max-w-4xl mx-auto text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hc-green/12 border border-hc-green/25 text-hc-green dark:text-hc-neon text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+                <i class="fas fa-shield-halved"></i> EFFECTIVE &amp; UPDATED: NOVEMBER 28, 2026
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                Privacy Policy &amp; <span class="text-gradient">Trust Center</span>
+            </h1>
+
+            <p class="text-text-secondary text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Plain, honest transparency on how <strong class="text-text-primary">Velqur</strong> (<code class="font-mono text-hc-green dark:text-hc-neon">velqur.in</code>), the <strong class="text-text-primary">Haal Chaal</strong> Android application, and the <strong class="text-text-primary">Velqur Tools Hub</strong> collect, protect, and respect your data.
+            </p>
+        </header>
+
+        <!-- 4 Plain-English TL;DR Trust Pillars -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10" aria-label="Privacy highlights summary">
+            <div class="glass-panel p-5">
+                <div class="w-10 h-10 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center text-lg mb-3">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2 class="font-display font-bold text-base mb-1">Private Messaging</h2>
+                <p class="text-xs text-text-secondary leading-relaxed">Haal Chaal protects personal conversations with End-to-End Encryption and includes zero third-party ad trackers inside the app.</p>
+            </div>
+
+            <div class="glass-panel p-5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg mb-3">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h2 class="font-display font-bold text-base mb-1">Client-Side Web Tools</h2>
+                <p class="text-xs text-text-secondary leading-relaxed">Passwords, JSON, SIP/Crypto inputs, UPI QRs, and 3D Cube camera frames run 100% locally in your browser — never sent to our servers.</p>
+            </div>
+
+            <div class="glass-panel p-5">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg mb-3">
+                    <i class="fas fa-rectangle-ad"></i>
+                </div>
+                <h2 class="font-display font-bold text-base mb-1">Transparent Web Ads</h2>
+                <p class="text-xs text-text-secondary leading-relaxed">Free tools on velqur.in are supported by Google AdSense. You can opt out of personalized ads anytime via Google Ad Settings.</p>
+            </div>
+
+            <div class="glass-panel p-5">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-lg mb-3">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h2 class="font-display font-bold text-base mb-1">Full Deletion Control</h2>
+                <p class="text-xs text-text-secondary leading-relaxed">Clear local caches or chats anytime in-app, or email us directly for full account and personal data erasure.</p>
+            </div>
+        </section>
+
+        <!-- Mobile Quick-Jump Pills -->
+        <nav class="lg:hidden flex flex-wrap gap-2 justify-center mb-8 no-print" aria-label="Quick section links">
+            <a href="#scope" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">1. Scope</a>
+            <a href="#haalchaal-app" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">2. Haal Chaal App</a>
+            <a href="#web-tools" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">3. Web Tools</a>
+            <a href="#cookies-adsense" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">4. Cookies &amp; AdSense</a>
+            <a href="#retention-security" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">5. Retention &amp; Security</a>
+            <a href="#your-rights" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">6. Your Rights</a>
+            <a href="#contact" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-border-glass-subtle text-text-secondary">7. Contact</a>
+        </nav>
+
+        <!-- ================= TWO-COLUMN STICKY TOC + POLICY BODY ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Sticky Navigation (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+                <div class="glass-panel p-4 space-y-1">
+                    <div class="px-3 py-2 text-[10.5px] font-mono font-bold uppercase tracking-widest text-text-secondary">
+                        Policy Contents
+                    </div>
+                    <a href="#scope" class="toc-link active"><span class="font-mono text-[10px]">01</span> Scope &amp; Definitions</a>
+                    <a href="#haalchaal-app" class="toc-link"><span class="font-mono text-[10px]">02</span> Haal Chaal Android App</a>
+                    <a href="#web-tools" class="toc-link"><span class="font-mono text-[10px]">03</span> Velqur Web Tools</a>
+                    <a href="#cookies-adsense" class="toc-link"><span class="font-mono text-[10px]">04</span> Cookies &amp; Google AdSense</a>
+                    <a href="#use-sharing" class="toc-link"><span class="font-mono text-[10px]">05</span> How We Use &amp; Share Data</a>
+                    <a href="#retention-security" class="toc-link"><span class="font-mono text-[10px]">06</span> Retention &amp; Security</a>
+                    <a href="#your-rights" class="toc-link"><span class="font-mono text-[10px]">07</span> Rights &amp; Data Deletion</a>
+                    <a href="#children-links" class="toc-link"><span class="font-mono text-[10px]">08</span> Minors, Links &amp; Updates</a>
+                    <a href="#contact" class="toc-link"><span class="font-mono text-[10px]">09</span> Contact &amp; Grievance</a>
+                </div>
+            </aside>
+
+            <!-- Right Complete Policy Document -->
+            <article class="lg:col-span-9 glass-panel p-6 sm:p-10 md:p-12 space-y-10 text-sm sm:text-[15px] leading-relaxed text-text-secondary">
+
+                <!-- SECTION 1 -->
+                <section id="scope" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">01</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Scope, Interpretation &amp; Definitions</h2>
+                    </div>
+                    <p>
+                        This Privacy Policy explains how <strong class="text-text-primary">Velqur</strong> ("Company", "We", "Us", or "Our"), founded and operated by <strong class="text-text-primary">Ankit Shrivastav</strong> in Unchahar, Raebareli, Uttar Pradesh, India, collects, uses, safeguards, and discloses information when you access our website at <a href="https://velqur.in/" class="text-hc-green dark:text-hc-neon font-semibold hover:underline">https://velqur.in/</a>, our browser-based utilities (<strong class="text-text-primary">Velqur Tools Hub</strong>), or our Android messaging application (<strong class="text-text-primary">Haal Chaal</strong>).
+                    </p>
+                    <p>
+                        We process personal data transparently and strictly where a valid legal basis exists — including delivering the service you requested, honoring your consent, fulfilling legal obligations, or protecting service security under applicable Indian privacy laws (including the Digital Personal Data Protection principles) and global standards.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div class="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle text-xs sm:text-sm">
+                            <strong class="text-text-primary block mb-1">Service &amp; Ecosystem</strong>
+                            Refers collectively to the Velqur website (<code class="font-mono">velqur.in</code>), its client-side web tools, and the Haal Chaal Android app.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle text-xs sm:text-sm">
+                            <strong class="text-text-primary block mb-1">Personal Data</strong>
+                            Any information that identifies or can reasonably be linked to an individual (such as your phone number, profile name, or email when contacting support).
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle text-xs sm:text-sm">
+                            <strong class="text-text-primary block mb-1">Usage Data</strong>
+                            Standard technical diagnostics collected automatically when visiting web pages (e.g., IP address, browser type, page URL, timestamps).
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle text-xs sm:text-sm">
+                            <strong class="text-text-primary block mb-1">Device &amp; Local Storage</strong>
+                            Your phone, tablet, or computer — including local browser storage (<code class="font-mono">localStorage</code>) and on-device media caches.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2 -->
+                <section id="haalchaal-app" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">02</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Haal Chaal Android App Privacy &amp; Permissions</h2>
+                    </div>
+                    <p>
+                        <strong class="text-text-primary">Haal Chaal</strong> is engineered to minimize data exposure and contains <strong class="text-text-primary">zero third-party advertising SDKs or cross-app behavioral trackers</strong>.
+                    </p>
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong class="text-text-primary">Account Information:</strong> To register and connect you with contacts, Haal Chaal uses your mobile phone number, optional display name, About text, and optional profile photo.</li>
+                        <li><strong class="text-text-primary">Messages, Calls &amp; Media:</strong> Personal chats, voice/video calls (via Unified-Plan WebRTC + Coturn relay), and 24-hour statuses are designed for private delivery between participants. Downloaded media and contact avatars are cached locally on your device for instant 0ms offline access.</li>
+                        <li><strong class="text-text-primary">Push Notifications (Firebase FCM):</strong> We store your device's Firebase Cloud Messaging token solely to deliver real-time message notifications, inline reply synchronization, and incoming/missed call alerts.</li>
+                    </ul>
+
+                    <!-- Clear Android Permissions Table -->
+                    <div class="overflow-x-auto rounded-2xl border border-border-glass-subtle mt-4">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-[var(--bg-elevated)] text-text-primary font-bold">
+                                <tr>
+                                    <th class="px-4 py-3">Android Permission</th>
+                                    <th class="px-4 py-3">Why Haal Chaal Requests It</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border-glass-subtle">
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-text-primary">Contacts</td>
+                                    <td class="px-4 py-3">Displays your saved phonebook names on chats, calls, and notifications, and identifies which contacts are already on Haal Chaal. We never sell or spam your address book.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-text-primary">Camera &amp; Microphone</td>
+                                    <td class="px-4 py-3">Used strictly when you place/accept HD voice or video calls, record voice notes, capture photos/videos, or post status updates.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-text-primary">Photos, Media &amp; Files</td>
+                                    <td class="px-4 py-3">Allows selecting photos, videos, documents, and custom chat wallpapers from your device, and saving received media to <code class="font-mono">Pictures/Haal Chaal</code> or <code class="font-mono">Movies/Haal Chaal</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-text-primary">Notifications</td>
+                                    <td class="px-4 py-3">Delivers new message alerts, inline reply actions, and incoming/missed call notifications.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-text-primary">Location (Optional)</td>
+                                    <td class="px-4 py-3">Accessed only when you explicitly tap <em>Share Location</em> inside a chat. We never track your background location.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECTION 3 -->
+                <section id="web-tools" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">03</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Velqur Web Tools (100% Client-Side Privacy)</h2>
+                    </div>
+                    <p>
+                        All utilities hosted in the <strong class="text-text-primary">Velqur Tools Hub</strong> — including the <strong class="text-text-primary">3D Rubik's Cube Solver</strong>, <strong class="text-text-primary">Crypto Futures &amp; Indian SIP Calculator</strong>, <strong class="text-text-primary">AI Prompt Dispenser</strong>, <strong class="text-text-primary">Terminal &amp; SSH Cheat Sheet</strong>, <strong class="text-text-primary">UPI &amp; Branded QR Studio</strong>, and <strong class="text-text-primary">Dev &amp; Security Studio</strong> — execute directly inside your browser:
+                    </p>
+                    <ul class="space-y-2 list-disc pl-5">
+                        <li><strong class="text-text-primary">Camera Scanner (3D Cube Solver):</strong> When you enable the 3×3 camera scanner, video frames are analyzed strictly in your browser's temporary memory to detect sticker colors. No photos or video streams are ever uploaded or recorded.</li>
+                        <li><strong class="text-text-primary">Sensitive Inputs Stay Local:</strong> Passwords, JSON payloads, JWT tokens, UPI IDs, Wi-Fi passwords, financial amounts, and custom AI prompts never leave your device.</li>
+                        <li><strong class="text-text-primary">Browser Preferences (`localStorage`):</strong> We use local browser storage solely to remember your Light/Dark theme choice (<code class="font-mono">hc_theme</code>), bookmarked SSH commands, and saved AI prompt favorites. Clearing site data removes these immediately.</li>
+                        <li><strong class="text-text-primary">Public Read-Only APIs:</strong> Our pages fetch non-personal public data directly from Binance (live crypto spot prices), ExchangeRate-API (USD/INR reference rate), and GitHub Releases (latest Haal Chaal APK version metadata).</li>
+                    </ul>
+                </section>
+
+                <!-- SECTION 4 -->
+                <section id="cookies-adsense" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">04</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Cookies, Tracking Technologies &amp; Google AdSense</h2>
+                    </div>
+                    <p>
+                        When you browse <code class="font-mono text-hc-green dark:text-hc-neon">velqur.in</code>, cookies and similar browser storage technologies may be used to remember interface preferences, maintain basic site functionality, and display advertisements that keep our web utilities free.
+                    </p>
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong class="text-text-primary">Essential &amp; Functional Storage:</strong> Session and persistent browser storage required for core page delivery, theme persistence, and user-saved tool bookmarks.</li>
+                        <li><strong class="text-text-primary">Third-Party Advertising Cookies (Google AdSense &amp; DoubleClick DART Cookie):</strong> Google is a third-party advertising vendor on <code class="font-mono">velqur.in</code>. Google uses cookies (including the DART cookie) to serve ads to visitors based on their visits to this website and other websites across the Internet.</li>
+                    </ul>
+
+                    <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2 text-xs sm:text-sm">
+                        <div class="font-bold text-text-primary flex items-center gap-2">
+                            <i class="fas fa-sliders text-amber-500"></i> Manage Your Ad &amp; Cookie Preferences
+                        </div>
+                        <p>
+                            You may opt out of personalized advertising or decline DART cookies at any time by visiting Google's Ad Settings at
+                            <a href="https://adssettings.google.com/" target="_blank" rel="nofollow noopener noreferrer" class="text-hc-green dark:text-hc-neon font-semibold hover:underline">adssettings.google.com</a>
+                            or reviewing the Google Advertising &amp; Content Network Privacy Policy at
+                            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="nofollow noopener noreferrer" class="text-hc-green dark:text-hc-neon font-semibold hover:underline">policies.google.com/technologies/ads</a>.
+                            You can also configure your browser to block or alert you about cookies.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- SECTION 5 -->
+                <section id="use-sharing" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">05</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">How We Use &amp; Share Information</h2>
+                    </div>
+                    <p>We use information strictly for legitimate operational purposes:</p>
+                    <ul class="space-y-2 list-disc pl-5">
+                        <li><strong class="text-text-primary">Deliver &amp; Maintain Services:</strong> Authenticate Haal Chaal sessions, route real-time chats and WebRTC signaling, deliver push notifications, and keep <code class="font-mono">velqur.in</code> fast and reliable.</li>
+                        <li><strong class="text-text-primary">Support &amp; Safety:</strong> Respond to your customer support inquiries, investigate abuse/spam reports, enforce user blocks, and prevent unauthorized access.</li>
+                        <li><strong class="text-text-primary">Infrastructure Providers:</strong> We rely on trusted cloud infrastructure providers (such as cloud hosting, media delivery, and Firebase Cloud Messaging) strictly to operate our services under confidentiality and security obligations.</li>
+                        <li><strong class="text-text-primary">Legal Compliance &amp; Business Continuity:</strong> We may disclose information only if required by applicable law, court order, or valid governmental request, or with prior notice in the event of a business merger or asset transfer.</li>
+                    </ul>
+                    <p class="font-semibold text-text-primary">
+                        We never sell, rent, or trade your personal phone number, contacts, or private messages to data brokers.
+                    </p>
+                </section>
+
+                <!-- SECTION 6 -->
+                <section id="retention-security" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">06</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Data Retention, International Transfers &amp; Security</h2>
+                    </div>
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong class="text-text-primary">Retention Periods:</strong> Account records are kept only while your account remains active and are removed or anonymized within a reasonable period after account closure (and up to 24 months for security audit/dispute logs where legally required). Standard server diagnostic logs are rotated automatically.</li>
+                        <li><strong class="text-text-primary">24-Hour Statuses &amp; Disappearing Messages:</strong> Haal Chaal status updates expire automatically after 24 hours, and chats configured with disappearing timers (`24h / 7d / 90d`) remove expired content automatically.</li>
+                        <li><strong class="text-text-primary">Security Safeguards:</strong> We employ HTTPS/TLS transport encryption, secure JWT token rotation with refresh-token protection, encrypted client token storage, and WebRTC DTLS-SRTP media encryption. While no electronic transmission is 100% immune from risk, we continuously harden our infrastructure against emerging threats.</li>
+                        <li><strong class="text-text-primary">Cross-Border Processing:</strong> Because cloud infrastructure and content delivery networks operate globally, diagnostic or service data may be processed on secure servers outside your state or country under appropriate safeguards.</li>
+                    </ul>
+                </section>
+
+                <!-- SECTION 7 -->
+                <section id="your-rights" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">07</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Your Privacy Rights &amp; Data Deletion</h2>
+                    </div>
+                    <p>You remain in full control of your information across the Velqur ecosystem:</p>
+                    <ul class="space-y-2 list-disc pl-5">
+                        <li><strong class="text-text-primary">In-App Controls:</strong> Update or remove your profile photo, name, and About status; clear local media caches; delete individual messages (<em>Delete for Me</em> or <em>Delete for Everyone</em>); block users; or log out at any time inside Haal Chaal.</li>
+                        <li><strong class="text-text-primary">Request Account &amp; Data Erasure:</strong> To request access, correction, or permanent deletion of your Haal Chaal account and associated server data, email <a href="mailto:customerservice@velqur.in?subject=Account%20%26%20Data%20Deletion%20Request" class="text-hc-green dark:text-hc-neon font-semibold hover:underline">customerservice@velqur.in</a> with your registered phone number. We process verified deletion requests promptly (typically within 7 business days), subject only to mandatory legal retention obligations.</li>
+                        <li><strong class="text-text-primary">Withdraw Consent:</strong> You may revoke Android app permissions anytime via Android Settings or clear website cookies/storage via your browser settings.</li>
+                    </ul>
+                </section>
+
+                <!-- SECTION 8 -->
+                <section id="children-links" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">08</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Children's Privacy, External Links &amp; Policy Updates</h2>
+                    </div>
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li><strong class="text-text-primary">Children &amp; Minors:</strong> Our Service is not directed to children under the age of 16 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal data from minors without verifiable parental consent. If you believe a minor has submitted personal information to us, contact us immediately for prompt removal.</li>
+                        <li><strong class="text-text-primary">Links to Third-Party Websites:</strong> Our pages include links to external platforms (such as GitHub Releases, Google Ads policies, or developer documentation). We are not responsible for the privacy practices of external websites and encourage you to review their respective policies.</li>
+                        <li><strong class="text-text-primary">Changes to This Policy:</strong> As Velqur and Haal Chaal introduce new features, we may update this Privacy Policy. Revisions become effective upon posting on this page with an updated effective date at the top.</li>
+                    </ul>
+                </section>
+
+                <!-- SECTION 9 -->
+                <section id="contact" class="policy-section space-y-4">
+                    <div class="flex items-center gap-3 pb-3 border-b border-border-glass-subtle">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-hc-green/12 text-hc-green dark:text-hc-neon">09</span>
+                        <h2 class="font-display text-2xl font-bold text-text-primary">Contact &amp; Privacy Grievance Officer</h2>
+                    </div>
+                    <p>
+                        If you have any questions about this Privacy Policy, wish to exercise your data deletion rights, or have a security concern to report, please reach out directly:
+                    </p>
+                    <div class="p-6 rounded-2xl bg-hc-green/10 border border-hc-green/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1 text-xs sm:text-sm">
+                            <div class="font-display font-bold text-base text-text-primary">Velqur Privacy &amp; Support Desk</div>
+                            <div><strong class="text-text-primary">Contact Person:</strong> Ankit Shrivastav (Founder &amp; Developer)</div>
+                            <div><strong class="text-text-primary">Location:</strong> Unchahar, Raebareli, Uttar Pradesh, India</div>
+                            <div>
+                                <strong class="text-text-primary">Email:</strong>
+                                <a href="mailto:customerservice@velqur.in" class="text-hc-green dark:text-hc-neon font-bold hover:underline">customerservice@velqur.in</a>
+                            </div>
+                        </div>
+                        <a href="mailto:customerservice@velqur.in" class="shrink-0 px-5 py-3 rounded-full bg-gradient-to-r from-[#00A859] to-[#007A40] text-white font-bold text-xs sm:text-sm shadow-lg hover:scale-[1.02] transition text-center">
+                            <i class="fas fa-envelope mr-1.5"></i> Email Support
+                        </a>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+
+        <!-- Clean AdSense Display Slot -->
+        <div class="mt-10 text-center p-4 border border-dashed border-border-glass-subtle rounded-2xl text-text-secondary font-mono text-xs no-print">
+            <span class="block mb-2 opacity-70">SPONSORED ADVERTISEMENT</span>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-6277909939753506"
+                 data-ad-slot="auto"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+    </main>
+
+    <!-- ================= UNIFIED VELQUR FOOTER ================= -->
+    <footer class="mt-10 border-t border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-text-secondary">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqPrivFoot" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqPrivFoot)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div>
+                    <p class="font-bold text-text-primary text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                    <p class="text-xs mt-0.5">
+                        Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                        <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Home</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition">
+                    <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. UNIFIED DUAL THEME SYNC (`hc_theme`)
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(dark) {
+            htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            try { localStorage.setItem('hc_theme', dark ? 'dark' : 'light'); } catch (_) {}
+        }
+
+        let isDark = true;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : true;
+        } catch (_) {}
+        applyTheme(isDark);
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme(isDark);
+        });
+
+        /* ==========================================================================
+           2. STICKY TABLE-OF-CONTENTS SCROLL SPY
+           ========================================================================== */
+        const policySections = document.querySelectorAll('.policy-section');
+        const tocLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            let currentId = 'scope';
+            policySections.forEach((sec) => {
+                if (window.scrollY >= sec.offsetTop - 135) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+            tocLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+            });
+        }, { passive: true });
+    </script>
 </body>
 </html>
