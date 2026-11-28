@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Free Dev &amp; Security Studio — Password Generator, JSON, JWT, SHA-256 &amp; Word Counter | Velqur</title>
+    <meta name="description" content="All-in-one 100% browser-native developer and security toolkit by Velqur: CSPRNG Password &amp; Passphrase Vault, JSON Beautifier &amp; Validator, Offline JWT Decoder, Base64/URL/SHA-256 Hash Generator, and Live Word Counter.">
+    <meta name="keywords" content="secure password generator CSPRNG, JSON formatter validator online, offline JWT decoder, Base64 encode decode UTF8, SHA-256 hash generator online, word counter case converter, developer tools free private, Velqur Tools">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#00A859">
+    <link rel="canonical" href="https://velqur.in/dev-utils">
+
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Velqur Tools">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://velqur.in/dev-utils">
+    <meta property="og:title" content="Dev &amp; Security Utility Studio — Zero-Server Privacy | Velqur">
+    <meta property="og:description" content="CSPRNG Password Generator, JSON Beautifier, Offline JWT Inspector, Base64/SHA-256 Codec, and Live Text Analyzer — running 100% locally in your browser.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Velqur Dev &amp; Security Studio | 5 Browser-Native Tools">
+    <meta name="twitter:description" content="Generate cryptographic passwords, validate JSON, decode JWTs offline, hash SHA-256, and analyze text with zero server uploads.">
+    <meta name="twitter:image" content="https://velqur.in/icon.png">
+
+    <!-- Structured Data (JSON-LD: BreadcrumbList + WebApplication + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Velqur Home", "item": "https://velqur.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools Hub", "item": "https://velqur.in/tools" },
+            { "@type": "ListItem", "position": 3, "name": "Dev & Security Studio", "item": "https://velqur.in/dev-utils" }
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Velqur Dev & Security Utility Studio",
+          "url": "https://velqur.in/dev-utils",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "description": "Zero-server browser utility suite combining a Web Crypto CSPRNG password generator, JSON beautifier and validator, offline JWT decoder, Base64/URL/SHA-256 codec, and live word counter.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "author": { "@type": "Organization", "name": "Velqur", "url": "https://velqur.in/" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is it safe to paste my JWT token or JSON payload here?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Velqur Dev & Security Studio runs 100% locally inside your browser using native JavaScript and Web Crypto APIs — zero tokens, passwords, or JSON data are ever transmitted to any server." }
+            },
+            {
+              "@type": "Question",
+              "name": "How are passwords generated in the Vault tab?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Passwords use window.crypto.getRandomValues (CSPRNG) with unbiased modulo rejection sampling, ensuring cryptographically secure entropy rather than predictable Math.random() sequences." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the JWT Decoder verify the secret signature?",
+              "acceptedAnswer": { "@type": "Answer", "text": "It decodes the Base64URL Header and Payload locally and checks token expiration (exp) and issued-at (iat) timestamps cleanly in your timezone without ever asking for your server signing secret." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google AdSense Code -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        'hc-green': 'var(--hc-green)',
+                        'hc-neon': 'var(--hc-neon)',
+                        'text-primary': 'var(--text-primary)',
+                        'text-secondary': 'var(--text-secondary)',
+                        'border-glass-subtle': 'var(--border-glass-subtle)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ==========================================================================
+           DUAL THEME TOKENS (Synced with Velqur `hc_theme`)
+           ========================================================================== */
+        :root {
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+            --bg-page: #F4F9F6;
+            --bg-surface: #FFFFFF;
+            --bg-input: #EEF4F1;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.94);
+            --border-glass: rgba(255, 255, 255, 0.95);
+            --border-glass-subtle: rgba(17, 27, 33, 0.09);
+            --text-primary: #101A20;
+            --text-secondary: #53646E;
+            --shadow-glass: 0 22px 46px -14px rgba(17, 27, 33, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #05080D;
+            --bg-surface: #0C131B;
+            --bg-input: #080D13;
+            --bg-glass: rgba(12, 19, 27, 0.86);
+            --bg-glass-heavy: rgba(6, 10, 15, 0.94);
+            --border-glass: rgba(244, 63, 94, 0.12);
+            --border-glass-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --shadow-glass: 0 28px 58px -18px rgba(0, 0, 0, 0.92);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(125px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+        .orb-1 { width: 42vw; height: 42vw; background: rgba(244, 63, 94, 0.16); top: -14%; left: -10%; }
+        .orb-2 { width: 40vw; height: 40vw; background: rgba(0, 168, 89, 0.18); bottom: -10%; right: -8%; }
+
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-glass), inset 0 1px 0 var(--border-glass);
+            border-radius: 24px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #F43F5E, #00A859);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, #FB7185, #00E676);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tool-tab {
+            padding: 10px 15px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid var(--border-glass-subtle);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tool-tab:hover:not(.active) {
+            border-color: #F43F5E;
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+        .tool-tab.active {
+            background: linear-gradient(135deg, #E11D48, #BE123C);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 10px 24px -8px rgba(225, 29, 72, 0.55);
+        }
+
+        .code-area {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass-subtle);
+            border-radius: 16px;
+            padding: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--text-primary);
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+        .code-area:focus {
+            outline: none;
+            border-color: var(--hc-green);
+            box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.14);
+        }
+
+        .action-chip {
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .action-chip:hover { border-color: var(--hc-green); color: var(--text-primary); }
+
+        .theme-switch {
+            width: 56px; height: 30px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 3px; cursor: pointer;
+        }
+        .theme-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px);
+            background: #1B2831;
+            color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
+
+        input[type="range"] { accent-color: #E11D48; cursor: pointer; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- ================= UNIFIED VELQUR HEADER ================= -->
+    <header class="sticky top-0 z-50 border-b border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg viewBox="0 0 64 64" class="w-9 h-9 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqDevNav" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqDevNav)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight block">Velqur</span>
+                    <span class="text-[9.5px] font-bold tracking-[0.22em] uppercase text-rose-500">Dev &amp; Security</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Haal Chaal</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="#studio" class="text-rose-500 font-bold">Dev Studio</a>
+                <a href="#faq" class="hover:text-hc-green dark:hover:text-hc-neon transition">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="tools.html" class="text-xs font-bold px-3 py-2 rounded-xl bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/25 hover:bg-hc-green hover:text-white transition">
+                    <i class="fas fa-arrow-left mr-1"></i>Tools
+                </a>
+                <button type="button" id="themeBtn" class="theme-switch" aria-label="Toggle Light and Dark Theme">
+                    <div class="theme-thumb"><i class="fas fa-moon" id="themeIcon"></i></div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- ================= HERO ================= -->
+        <header class="text-center max-w-3xl mx-auto mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/12 border border-rose-500/30 text-rose-500 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+                <i class="fas fa-shield-halved"></i> ZERO SERVER UPLOADS · WEB CRYPTO API · 5 UTILITIES IN 1
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                Dev &amp; <span class="text-gradient">Security Studio</span>
+            </h1>
+            <p class="text-text-secondary text-sm sm:text-base">
+                Generate cryptographic passwords, validate JSON, inspect JWT tokens offline, encode Base64/URL/SHA-256 hashes, and analyze text — 100% privately inside your browser.
+            </p>
+        </header>
+
+        <!-- ================= 5 UTILITY TABS ================= -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-8" id="studioTabs" role="tablist" aria-label="Developer Utilities">
+            <button type="button" class="tool-tab active" data-tab="password"><i class="fas fa-key"></i>Password Vault</button>
+            <button type="button" class="tool-tab" data-tab="json"><i class="fas fa-brackets-curly"></i>JSON Formatter</button>
+            <button type="button" class="tool-tab" data-tab="jwt"><i class="fas fa-id-badge"></i>JWT Decoder</button>
+            <button type="button" class="tool-tab" data-tab="codec"><i class="fas fa-fingerprint"></i>Base64 &amp; SHA-256</button>
+            <button type="button" class="tool-tab" data-tab="text"><i class="fas fa-align-left"></i>Word &amp; Case Studio</button>
+        </div>
+
+        <!-- Inline Toast -->
+        <div id="devToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold shadow-2xl"></div>
+
+        <!-- ================= STUDIO PANELS ================= -->
+        <div id="studio">
+
+            <!-- ═══ TAB 1: CSPRNG PASSWORD & PASSPHRASE VAULT ═══ -->
+            <section id="panel-password" class="studio-panel glass-panel p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-shield-halved text-rose-500"></i> CSPRNG Password &amp; Key Vault
+                        </h2>
+                        <p class="text-xs text-text-secondary mt-0.5">Backed by <code class="font-mono text-hc-green dark:text-hc-neon">window.crypto.getRandomValues()</code></p>
+                    </div>
+                    <div class="flex gap-1.5 bg-[var(--bg-input)] p-1 rounded-xl border border-border-glass-subtle">
+                        <button type="button" id="pwModeRandom" onclick="setPwMode('random')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition">Random Key</button>
+                        <button type="button" id="pwModePhrase" onclick="setPwMode('phrase')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-text-secondary transition">Passphrase</button>
+                    </div>
+                </div>
+
+                <!-- Primary Generated Password Display -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <code id="pwOutput" class="font-mono text-lg sm:text-2xl font-bold text-text-primary break-all select-all tracking-wide flex-1"></code>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="generatePassword()" class="px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-border-glass-subtle hover:border-rose-500 text-xs font-bold transition">
+                            <i class="fas fa-rotate mr-1.5 text-rose-500"></i>New
+                        </button>
+                        <button type="button" onclick="copyTextValue(document.getElementById('pwOutput').textContent, 'Password copied!')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#00A859] to-[#007A40] text-white text-xs font-bold shadow-md transition">
+                            <i class="fas fa-copy mr-1.5"></i>Copy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Strength Meter & Entropy Telemetry -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <span id="pwStrengthBadge" class="font-bold text-emerald-500">VERY STRONG · 104 bits entropy</span>
+                        <span id="pwCrackTime" class="text-text-secondary">Est. brute-force: Centuries</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5" id="pwBars">
+                        <span class="h-2 rounded-full bg-emerald-500 transition-all"></span>
+                        <span class="h-2 rounded-full bg-emerald-500 transition-all"></span>
+                        <span class="h-2 rounded-full bg-emerald-500 transition-all"></span>
+                        <span class="h-2 rounded-full bg-emerald-500 transition-all"></span>
+                    </div>
+                </div>
+
+                <!-- Random Mode Options -->
+                <div id="pwRandomOpts" class="space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="pwLen" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Length</label>
+                            <span id="pwLenVal" class="font-mono text-sm font-extrabold text-rose-500">20 chars</span>
+                        </div>
+                        <input type="range" id="pwLen" min="8" max="64" value="20" class="w-full" oninput="generatePassword()">
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs font-semibold">
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pwUpper" checked class="accent-[#E11D48]" onchange="generatePassword()"> A–Z
+                        </label>
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pwLower" checked class="accent-[#E11D48]" onchange="generatePassword()"> a–z
+                        </label>
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pwNum" checked class="accent-[#E11D48]" onchange="generatePassword()"> 0–9
+                        </label>
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pwSym" checked class="accent-[#E11D48]" onchange="generatePassword()"> !@#$%
+                        </label>
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer col-span-2 sm:col-span-1">
+                            <input type="checkbox" id="pwNoAmb" checked class="accent-[#E11D48]" onchange="generatePassword()"> No l/1/O/0
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Passphrase Mode Options -->
+                <div id="pwPhraseOpts" class="hidden space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="phraseWords" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Word Count</label>
+                            <span id="phraseWordsVal" class="font-mono text-sm font-extrabold text-rose-500">4 words</span>
+                        </div>
+                        <input type="range" id="phraseWords" min="3" max="8" value="4" class="w-full" oninput="generatePassword()">
+                    </div>
+                    <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="phraseCaps" checked class="accent-[#E11D48]" onchange="generatePassword()"> Capitalize Words
+                        </label>
+                        <label class="p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="phraseNum" checked class="accent-[#E11D48]" onchange="generatePassword()"> Append Number
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Batch Generate 5 -->
+                <div class="pt-4 border-t border-border-glass-subtle">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-text-secondary">Quick Batch (5 Fresh Keys)</span>
+                        <button type="button" onclick="generateBatchPasswords()" class="text-xs font-bold text-hc-green dark:text-hc-neon hover:underline">
+                            <i class="fas fa-sync mr-1"></i>Refresh Batch
+                        </button>
+                    </div>
+                    <div id="pwBatchList" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ═══ TAB 2: JSON FORMATTER, MINIFIER & VALIDATOR ═══ -->
+            <section id="panel-json" class="studio-panel hidden glass-panel p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-code text-hc-green"></i> JSON Beautifier, Minifier &amp; Validator
+                        </h2>
+                        <p class="text-xs text-text-secondary mt-0.5">Instant syntax validation, key sorting, minification &amp; .json download</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="formatJson(2)" class="px-3.5 py-2 rounded-xl bg-hc-green text-white text-xs font-bold shadow">Beautify (2sp)</button>
+                        <button type="button" onclick="formatJson(4)" class="action-chip">4 Spaces</button>
+                        <button type="button" onclick="formatJson(0)" class="action-chip">Minify</button>
+                        <button type="button" onclick="sortJsonKeys()" class="action-chip">Sort Keys</button>
+                        <button type="button" onclick="loadSampleJson()" class="action-chip">Sample</button>
+                    </div>
+                </div>
+
+                <!-- Status Banner -->
+                <div id="jsonStatus" class="text-xs font-mono font-bold px-4 py-2.5 rounded-xl bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/30 flex flex-wrap justify-between gap-2">
+                    <span><i class="fas fa-check-circle mr-1.5"></i>Valid JSON</span>
+                    <span id="jsonMetrics">0 keys · 0 B</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5 text-xs font-bold text-text-secondary">
+                            <span>INPUT JSON</span>
+                            <button type="button" onclick="document.getElementById('jsonInput').value=''; validateJsonLive();" class="hover:text-red-500">Clear</button>
+                        </div>
+                        <textarea id="jsonInput" rows="13" class="code-area" placeholder="Paste raw JSON here..." oninput="validateJsonLive()"></textarea>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5 text-xs font-bold text-text-secondary">
+                            <span>FORMATTED OUTPUT</span>
+                            <div class="flex gap-3">
+                                <button type="button" onclick="copyTextValue(document.getElementById('jsonOutput').value, 'JSON copied!')" class="text-hc-green dark:text-hc-neon hover:underline"><i class="fas fa-copy mr-1"></i>Copy</button>
+                                <button type="button" onclick="downloadJsonFile()" class="text-sky-500 hover:underline"><i class="fas fa-download mr-1"></i>.json</button>
+                            </div>
+                        </div>
+                        <textarea id="jsonOutput" rows="13" class="code-area" readonly placeholder="Formatted JSON appears here..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══ TAB 3: OFFLINE JWT TOKEN INSPECTOR ═══ -->
+            <section id="panel-jwt" class="studio-panel hidden glass-panel p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-id-badge text-cyan-500"></i> Offline JWT Token Inspector
+                        </h2>
+                        <p class="text-xs text-text-secondary mt-0.5">Decoded 100% in browser memory — your tokens never touch any network</p>
+                    </div>
+                    <button type="button" onclick="loadSampleJwt()" class="action-chip">Load Sample JWT</button>
+                </div>
+
+                <div>
+                    <label for="jwtInput" class="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5">Encoded JWT (`header.payload.signature`)</label>
+                    <textarea id="jwtInput" rows="4" class="code-area break-all" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." oninput="decodeJwt()"></textarea>
+                </div>
+
+                <!-- Expiry / Validity Summary Bar -->
+                <div id="jwtMetaBar" class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                    <span id="jwtStateBadge" class="font-bold text-hc-green dark:text-hc-neon">Ready to inspect</span>
+                    <span id="jwtTimeSummary" class="text-text-secondary"></span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5 text-xs font-bold text-rose-500">
+                            <span>DECODED HEADER (ALGORITHM &amp; TYPE)</span>
+                            <button type="button" onclick="copyTextValue(document.getElementById('jwtHeaderOut').textContent, 'Header copied!')" class="text-text-secondary hover:text-text-primary"><i class="fas fa-copy mr-1"></i>Copy</button>
+                        </div>
+                        <pre id="jwtHeaderOut" class="code-area min-h-[160px] overflow-x-auto whitespace-pre-wrap"></pre>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5 text-xs font-bold text-purple-500">
+                            <span>DECODED PAYLOAD (CLAIMS &amp; DATA)</span>
+                            <button type="button" onclick="copyTextValue(document.getElementById('jwtPayloadOut').textContent, 'Payload copied!')" class="text-text-secondary hover:text-text-primary"><i class="fas fa-copy mr-1"></i>Copy</button>
+                        </div>
+                        <pre id="jwtPayloadOut" class="code-area min-h-[160px] overflow-x-auto whitespace-pre-wrap"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══ TAB 4: BASE64, URL & SHA-256 / SHA-512 HASH CODEC ═══ -->
+            <section id="panel-codec" class="studio-panel hidden glass-panel p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                        <i class="fas fa-fingerprint text-purple-500"></i> Base64, URL &amp; SHA-256 / SHA-512 Codec
+                    </h2>
+                    <p class="text-xs text-text-secondary mt-0.5">UTF-8 safe Base64 &amp; URL encoding plus Web Crypto cryptographic SHA hashes</p>
+                </div>
+
+                <div>
+                    <label for="codecInput" class="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5">Input Text / Encoded String</label>
+                    <textarea id="codecInput" rows="4" class="code-area" placeholder="Enter text, emoji, URL, or Base64 string..." oninput="updateLiveHashes()">Velqur — Built in India 🚀 https://velqur.in/</textarea>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="runCodec('b64enc')" class="px-3.5 py-2 rounded-xl bg-hc-green text-white text-xs font-bold">Base64 Encode</button>
+                    <button type="button" onclick="runCodec('b64dec')" class="action-chip">Base64 Decode</button>
+                    <button type="button" onclick="runCodec('urlenc')" class="action-chip">URL Encode</button>
+                    <button type="button" onclick="runCodec('urldec')" class="action-chip">URL Decode</button>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-1.5 text-xs font-bold text-text-secondary">
+                        <span>CODEC OUTPUT</span>
+                        <button type="button" onclick="copyTextValue(document.getElementById('codecOutput').value, 'Output copied!')" class="text-hc-green dark:text-hc-neon hover:underline"><i class="fas fa-copy mr-1"></i>Copy</button>
+                    </div>
+                    <textarea id="codecOutput" rows="4" class="code-area" readonly placeholder="Encoded or decoded output appears here..."></textarea>
+                </div>
+
+                <!-- Live SHA-256 & SHA-512 Digests -->
+                <div class="pt-4 border-t border-border-glass-subtle space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-text-secondary">Live Cryptographic Hashes (Web Crypto)</div>
+                    <div class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-mono font-bold text-hc-green dark:text-hc-neon block">SHA-256</span>
+                            <code id="sha256Out" class="font-mono text-xs break-all text-text-primary"></code>
+                        </div>
+                        <button type="button" onclick="copyTextValue(document.getElementById('sha256Out').textContent, 'SHA-256 copied!')" class="action-chip shrink-0"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-mono font-bold text-cyan-500 block">SHA-512</span>
+                            <code id="sha512Out" class="font-mono text-xs break-all text-text-primary"></code>
+                        </div>
+                        <button type="button" onclick="copyTextValue(document.getElementById('sha512Out').textContent, 'SHA-512 copied!')" class="action-chip shrink-0"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══ TAB 5: LIVE WORD COUNTER & CASE CONVERTER ═══ -->
+            <section id="panel-text" class="studio-panel hidden glass-panel p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-align-left text-amber-500"></i> Live Word Counter &amp; Case Studio
+                        </h2>
+                        <p class="text-xs text-text-secondary mt-0.5">Real-time writing analytics, reading time &amp; instant developer case converters</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="copyTextValue(document.getElementById('textAreaBox').value, 'Text copied!')" class="px-3.5 py-2 rounded-xl bg-hc-green text-white text-xs font-bold"><i class="fas fa-copy mr-1"></i>Copy Text</button>
+                        <button type="button" onclick="document.getElementById('textAreaBox').value=''; analyzeText();" class="action-chip">Clear</button>
+                    </div>
+                </div>
+
+                <!-- 6 Live Metrics Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-center">
+                    <div class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div id="stWords" class="text-xl font-extrabold text-hc-green dark:text-hc-neon">0</div>
+                        <div class="text-[10px] uppercase text-text-secondary mt-0.5">Words</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div id="stChars" class="text-xl font-extrabold text-text-primary">0</div>
+                        <div class="text-[10px] uppercase text-text-secondary mt-0.5">Characters</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div id="stNoSpace" class="text-xl font-extrabold text-text-primary">0</div>
+                        <div class="text-[10px] uppercase text-text-secondary mt-0.5">No Spaces</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div id="stSentences" class="text-xl font-extrabold text-cyan-500">0</div>
+                        <div class="text-[10px] uppercase text-text-secondary mt-0.5">Sentences</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div id="stParas" class="text-xl font-extrabold text-purple-500">0</div>
+                        <div class="text-[10px] uppercase text-text-secondary mt-0.5">Paragraphs</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div id="stRead" class="text-xl font-extrabold text-amber-500">0s</div>
+                        <div class="text-[10px] uppercase text-text-secondary mt-0.5">Read Time</div>
+                    </div>
+                </div>
+
+                <!-- Case Converter Toolbar -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="transformCase('upper')" class="action-chip">UPPERCASE</button>
+                    <button type="button" onclick="transformCase('lower')" class="action-chip">lowercase</button>
+                    <button type="button" onclick="transformCase('title')" class="action-chip">Title Case</button>
+                    <button type="button" onclick="transformCase('camel')" class="action-chip">camelCase</button>
+                    <button type="button" onclick="transformCase('snake')" class="action-chip">snake_case</button>
+                    <button type="button" onclick="transformCase('kebab')" class="action-chip">kebab-case</button>
+                    <button type="button" onclick="transformCase('trim')" class="action-chip">Clean Extra Spaces</button>
+                </div>
+
+                <textarea id="textAreaBox" rows="9" class="code-area !font-sans !text-sm" placeholder="Start typing or paste your article, code comments, or social post here..." oninput="analyzeText()">Velqur builds fast, private, and beautifully engineered software from India. Every developer utility here executes 100% locally in your browser with zero server tracking.</textarea>
+            </section>
+        </div>
+
+        <!-- ================= GUIDE & FAQ (SEO & AdSense Content) ================= -->
+        <section id="faq" class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div class="lg:col-span-7 glass-panel p-6 sm:p-8">
+                <h2 class="font-display text-2xl font-bold mb-4">Privacy-First Developer Utilities Without Server Risk</h2>
+                <p class="text-sm text-text-secondary leading-relaxed mb-4">
+                    Developers paste sensitive API JSON responses, staging JWT tokens, and production passwords into random online tools every day — often without realizing those sites log requests on remote servers. The <strong class="text-text-primary">Velqur Dev &amp; Security Studio</strong> solves this permanently by running every operation locally using native JavaScript and your browser's built-in <strong class="text-text-primary">Web Crypto API</strong>.
+                </p>
+                <p class="text-sm text-text-secondary leading-relaxed">
+                    Switch effortlessly between generating high-entropy CSPRNG keys, beautifying nested JSON, checking JWT expiration times in IST, computing SHA-256 checksums, or converting strings between camelCase and snake_case — all inside one fast, dark-mode-ready workspace.
+                </p>
+            </div>
+
+            <div class="lg:col-span-5 glass-panel p-6 sm:p-8">
+                <h3 class="font-display text-xl font-bold mb-4">Quick FAQ</h3>
+                <div class="space-y-3 text-sm">
+                    <details class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <summary class="font-bold cursor-pointer">Why is CSPRNG better than Math.random()?</summary>
+                        <p class="text-xs text-text-secondary mt-2 leading-relaxed"><code class="font-mono">Math.random()</code> is a predictable pseudo-random generator. <code class="font-mono">crypto.getRandomValues()</code> draws cryptographically secure entropy directly from your OS hardware RNG.</p>
+                    </details>
+                    <details class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <summary class="font-bold cursor-pointer">Does Base64 handle Hindi &amp; Emoji characters?</summary>
+                        <p class="text-xs text-text-secondary mt-2 leading-relaxed">Yes! Unlike basic <code class="font-mono">btoa()</code> which crashes on Unicode, our encoder uses <code class="font-mono">TextEncoder</code> / <code class="font-mono">TextDecoder</code> so Hindi text and emojis encode/decode losslessly.</p>
+                    </details>
+                    <details class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <summary class="font-bold cursor-pointer">Does this tool work offline?</summary>
+                        <p class="text-xs text-text-secondary mt-2 leading-relaxed">Once loaded, all five utilities run completely offline inside your browser tab with zero backend calls.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- AdSense Display Ad Slot -->
+        <div class="mt-10 text-center p-4 border border-dashed border-border-glass-subtle rounded-2xl text-text-secondary font-mono text-xs">
+            <span class="block mb-2 opacity-70">SPONSORED ADVERTISEMENT</span>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-6277909939753506"
+                 data-ad-slot="auto"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+    </main>
+
+    <!-- ================= UNIFIED VELQUR FOOTER ================= -->
+    <footer class="mt-10 border-t border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-text-secondary">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqDevFoot" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqDevFoot)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div>
+                    <p class="font-bold text-text-primary text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                    <p class="text-xs mt-0.5">
+                        Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                        <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Home</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Privacy Policy</a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition">
+                    <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. UNIFIED DUAL THEME SYNC + SAFE CLIPBOARD + TOAST
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(dark) {
+            htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            try { localStorage.setItem('hc_theme', dark ? 'dark' : 'light'); } catch (_) {}
+        }
+
+        let isDark = true;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : true;
+        } catch (_) {}
+        applyTheme(isDark);
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme(isDark);
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('devToast');
+            el.innerHTML = `<i class="fas fa-check mr-1.5"></i>${msg}`;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+        }
+
+        function copyTextValue(text, message = 'Copied to clipboard!') {
+            if (!text) return;
+            const done = () => showToast(message);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => legacyCopy(text, done));
+            } else {
+                legacyCopy(text, done);
+            }
+        }
+        function legacyCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            cb();
+        }
+
+        /* ==========================================================================
+           2. TAB NAVIGATION
+           ========================================================================== */
+        document.getElementById('studioTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.tool-tab');
+            if (!btn) return;
+            const tab = btn.dataset.tab;
+            document.querySelectorAll('#studioTabs .tool-tab').forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.studio-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${tab}`));
+        });
+
+        /* ==========================================================================
+           3. TAB 1 — CSPRNG PASSWORD & PASSPHRASE VAULT
+           ========================================================================== */
+        let pwMode = 'random';
+        const WORDLIST = [
+            'amber','atlas','banyan','cipher','cobalt','comet','coral','delta','ember','falcon',
+            'fjord','frost','galaxy','garnet','harbor','indigo','ivory','jasper','karma','lotus',
+            'mango','matrix','monsoon','nebula','nexus','obsidian','olive','onyx','orbit','prism',
+            'pulse','quartz','radar','river','saffron','shadow','signal','silver','solar','spark',
+            'summit','tempo','tiger','timber','velvet','vertex','vortex','zenith','zephyr','zircon'
+        ];
+
+        function secureRandInt(max) {
+            if (!window.crypto || !window.crypto.getRandomValues) return Math.floor(Math.random() * max);
+            const limit = Math.floor(0xFFFFFFFF / max) * max;
+            const buf = new Uint32Array(1);
+            let n;
+            do {
+                window.crypto.getRandomValues(buf);
+                n = buf[0];
+            } while (n >= limit);
+            return n % max;
+        }
+
+        function setPwMode(mode) {
+            pwMode = mode;
+            const isRand = mode === 'random';
+            document.getElementById('pwModeRandom').className = isRand ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-text-secondary transition';
+            document.getElementById('pwModePhrase').className = !isRand ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-text-secondary transition';
+            document.getElementById('pwRandomOpts').classList.toggle('hidden', !isRand);
+            document.getElementById('pwPhraseOpts').classList.toggle('hidden', isRand);
+            generatePassword();
+            generateBatchPasswords();
+        }
+
+        function buildOnePassword() {
+            if (pwMode === 'phrase') {
+                const count = parseInt(document.getElementById('phraseWords').value, 10) || 4;
+                const caps = document.getElementById('phraseCaps').checked;
+                const addNum = document.getElementById('phraseNum').checked;
+                document.getElementById('phraseWordsVal').textContent = `${count} words`;
+
+                const chosen = [];
+                for (let i = 0; i < count; i++) {
+                    let w = WORDLIST[secureRandInt(WORDLIST.length)];
+                    if (caps) w = w[0].toUpperCase() + w.slice(1);
+                    chosen.push(w);
+                }
+                const out = chosen.join('-') + (addNum ? '-' + (10 + secureRandInt(90)) : '');
+                const entropy = Math.round(count * Math.log2(WORDLIST.length) + (addNum ? Math.log2(90) : 0));
+                return { value: out, entropy };
+            }
+
+            const len = parseInt(document.getElementById('pwLen').value, 10) || 20;
+            document.getElementById('pwLenVal').textContent = `${len} chars`;
+
+            const noAmb = document.getElementById('pwNoAmb').checked;
+            let upper = noAmb ? 'ABCDEFGHJKLMNPQRSTUVWXYZ' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let lower = noAmb ? 'abcdefghijkmnpqrstuvwxyz' : 'abcdefghijklmnopqrstuvwxyz';
+            let nums  = noAmb ? '23456789' : '0123456789';
+            let syms  = '!@#$%^&*()-_=+[]{}';
+
+            let pool = '';
+            const guaranteed = [];
+            if (document.getElementById('pwUpper').checked) { pool += upper; guaranteed.push(upper[secureRandInt(upper.length)]); }
+            if (document.getElementById('pwLower').checked) { pool += lower; guaranteed.push(lower[secureRandInt(lower.length)]); }
+            if (document.getElementById('pwNum').checked)   { pool += nums;  guaranteed.push(nums[secureRandInt(nums.length)]); }
+            if (document.getElementById('pwSym').checked)   { pool += syms;  guaranteed.push(syms[secureRandInt(syms.length)]); }
+
+            if (!pool) { pool = lower; guaranteed.push(lower[secureRandInt(lower.length)]); }
+
+            const chars = [...guaranteed];
+            while (chars.length < len) chars.push(pool[secureRandInt(pool.length)]);
+            // Fisher-Yates CSPRNG shuffle
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = secureRandInt(i + 1);
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+            const entropy = Math.round(len * Math.log2(pool.length));
+            return { value: chars.join(''), entropy };
+        }
+
+        function updateStrengthUI(entropy) {
+            const badge = document.getElementById('pwStrengthBadge');
+            const crack = document.getElementById('pwCrackTime');
+            const bars = document.querySelectorAll('#pwBars span');
+
+            let level = 4, label = 'ULTRA STRONG', color = 'text-emerald-500', barColor = 'bg-emerald-500', time = 'Millions of years';
+            if (entropy < 45) {
+                level = 1; label = 'WEAK'; color = 'text-red-500'; barColor = 'bg-red-500'; time = 'Minutes – Hours';
+            } else if (entropy < 65) {
+                level = 2; label = 'FAIR'; color = 'text-amber-500'; barColor = 'bg-amber-500'; time = 'Months – Years';
+            } else if (entropy < 85) {
+                level = 3; label = 'STRONG'; color = 'text-sky-500'; barColor = 'bg-sky-500'; time = 'Centuries';
+            }
+
+            badge.textContent = `${label} · ${entropy} bits entropy`;
+            badge.className = `font-bold ${color}`;
+            crack.textContent = `Est. brute-force: ${time}`;
+
+            bars.forEach((b, i) => {
+                b.className = `h-2 rounded-full transition-all ${i < level ? barColor : 'bg-gray-500/25'}`;
+            });
+        }
+
+        function generatePassword() {
+            const res = buildOnePassword();
+            document.getElementById('pwOutput').textContent = res.value;
+            updateStrengthUI(res.entropy);
+        }
+
+        function generateBatchPasswords() {
+            const list = document.getElementById('pwBatchList');
+            list.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const item = buildOnePassword();
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle flex items-center justify-between gap-3';
+                const code = document.createElement('code');
+                code.className = 'font-mono text-xs sm:text-sm text-text-primary truncate select-all';
+                code.textContent = item.value;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'action-chip shrink-0';
+                btn.innerHTML = '<i class="fas fa-copy"></i>';
+                btn.addEventListener('click', () => copyTextValue(item.value, 'Batch key copied!'));
+                row.append(code, btn);
+                list.appendChild(row);
+            }
+        }
+
+        /* ==========================================================================
+           4. TAB 2 — JSON FORMATTER, MINIFIER & VALIDATOR
+           ========================================================================== */
+        let lastJsonIndent = 2;
+
+        function countJsonKeys(obj) {
+            if (!obj || typeof obj !== 'object') return 0;
+            if (Array.isArray(obj)) return obj.reduce((acc, v) => acc + countJsonKeys(v), 0);
+            return Object.keys(obj).length + Object.values(obj).reduce((acc, v) => acc + countJsonKeys(v), 0);
+        }
+
+        function sortObjectRecursive(val) {
+            if (Array.isArray(val)) return val.map(sortObjectRecursive);
+            if (val && typeof val === 'object') {
+                return Object.keys(val).sort().reduce((acc, k) => {
+                    acc[k] = sortObjectRecursive(val[k]);
+                    return acc;
+                }, {});
+            }
+            return val;
+        }
+
+        function validateJsonLive() {
+            const raw = document.getElementById('jsonInput').value;
+            const out = document.getElementById('jsonOutput');
+            const status = document.getElementById('jsonStatus');
+
+            if (!raw.trim()) {
+                out.value = '';
+                status.className = 'text-xs font-mono font-bold px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-text-secondary border border-border-glass-subtle flex justify-between';
+                status.innerHTML = '<span>Paste JSON above to validate and format</span><span>0 B</span>';
+                return null;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                const formatted = lastJsonIndent === 0 ? JSON.stringify(parsed) : JSON.stringify(parsed, null, lastJsonIndent);
+                out.value = formatted;
+                const bytes = new Blob([formatted]).size;
+                const keys = countJsonKeys(parsed);
+                status.className = 'text-xs font-mono font-bold px-4 py-2.5 rounded-xl bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/30 flex flex-wrap justify-between gap-2';
+                status.innerHTML = `<span><i class="fas fa-check-circle mr-1.5"></i>Valid JSON</span><span>${keys} keys · ${bytes} B</span>`;
+                return parsed;
+            } catch (err) {
+                status.className = 'text-xs font-mono font-bold px-4 py-2.5 rounded-xl bg-red-500/12 text-red-500 border border-red-500/35 flex flex-wrap justify-between gap-2';
+                status.innerHTML = `<span><i class="fas fa-circle-xmark mr-1.5"></i>Syntax Error: ${err.message}</span>`;
+                return null;
+            }
+        }
+
+        function formatJson(spaces) {
+            lastJsonIndent = spaces;
+            const parsed = validateJsonLive();
+            if (parsed !== null) {
+                showToast(spaces === 0 ? 'JSON minified!' : `Formatted with ${spaces} spaces!`);
+            }
+        }
+
+        function sortJsonKeys() {
+            const parsed = validateJsonLive();
+            if (parsed === null) return;
+            const sorted = sortObjectRecursive(parsed);
+            const str = JSON.stringify(sorted, null, lastJsonIndent || 2);
+            document.getElementById('jsonInput').value = str;
+            document.getElementById('jsonOutput').value = str;
+            showToast('JSON keys sorted A → Z!');
+        }
+
+        function loadSampleJson() {
+            const sample = {
+                brand: 'Velqur',
+                flagshipApp: 'Haal Chaal',
+                location: 'Unchahar, India',
+                features: ['End-to-End Encrypted', '24fps Cool WebRTC', '0ms Local Disk Cache'],
+                metrics: { uptime: 99.98, trackers: 0, freeTools: 6 }
+            };
+            document.getElementById('jsonInput').value = JSON.stringify(sample);
+            lastJsonIndent = 2;
+            validateJsonLive();
+        }
+
+        function downloadJsonFile() {
+            const content = document.getElementById('jsonOutput').value;
+            if (!content) return;
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'velqur-formatted.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 800);
+            showToast('Downloaded velqur-formatted.json!');
+        }
+
+        /* ==========================================================================
+           5. TAB 3 — OFFLINE JWT DECODER
+           ========================================================================== */
+        function b64UrlDecode(str) {
+            let s = str.replace(/-/g, '+').replace(/_/g, '/');
+            while (s.length % 4) s += '=';
+            const bytes = Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+
+        function decodeJwt() {
+            const raw = document.getElementById('jwtInput').value.trim();
+            const hOut = document.getElementById('jwtHeaderOut');
+            const pOut = document.getElementById('jwtPayloadOut');
+            const badge = document.getElementById('jwtStateBadge');
+            const timeSum = document.getElementById('jwtTimeSummary');
+
+            if (!raw) {
+                hOut.textContent = '';
+                pOut.textContent = '';
+                badge.textContent = 'Paste a JWT token above';
+                badge.className = 'font-bold text-text-secondary';
+                timeSum.textContent = '';
+                return;
+            }
+
+            const parts = raw.split('.');
+            if (parts.length < 2) {
+                badge.textContent = 'Invalid JWT format (expected header.payload.signature)';
+                badge.className = 'font-bold text-red-500';
+                hOut.textContent = '';
+                pOut.textContent = '';
+                timeSum.textContent = '';
+                return;
+            }
+
+            try {
+                const header = JSON.parse(b64UrlDecode(parts[0]));
+                const payload = JSON.parse(b64UrlDecode(parts[1]));
+
+                hOut.textContent = JSON.stringify(header, null, 2);
+                pOut.textContent = JSON.stringify(payload, null, 2);
+
+                const nowSec = Math.floor(Date.now() / 1000);
+                if (typeof payload.exp === 'number') {
+                    const expDate = new Date(payload.exp * 1000).toLocaleString('en-IN');
+                    const expired = payload.exp < nowSec;
+                    badge.textContent = expired ? 'TOKEN EXPIRED' : 'TOKEN ACTIVE (NOT EXPIRED)';
+                    badge.className = `font-bold ${expired ? 'text-red-500' : 'text-hc-green dark:text-hc-neon'}`;
+                    timeSum.textContent = `Expires: ${expDate}`;
+                } else {
+                    badge.textContent = 'DECODED SUCCESSFULLY (NO EXP CLAIM)';
+                    badge.className = 'font-bold text-cyan-500';
+                    timeSum.textContent = payload.iat ? `Issued: ${new Date(payload.iat * 1000).toLocaleString('en-IN')}` : '';
+                }
+            } catch (e) {
+                badge.textContent = 'Could not decode Base64URL JSON — check token syntax';
+                badge.className = 'font-bold text-red-500';
+                hOut.textContent = '';
+                pOut.textContent = '';
+                timeSum.textContent = '';
+            }
+        }
+
+        function loadSampleJwt() {
+            const b64Url = (obj) => {
+                const bytes = new TextEncoder().encode(JSON.stringify(obj));
+                let bin = '';
+                bytes.forEach((b) => { bin += String.fromCharCode(b); });
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            };
+            const now = Math.floor(Date.now() / 1000);
+            const h = b64Url({ alg: 'HS256', typ: 'JWT' });
+            const p = b64Url({
+                sub: 'velqur_demo_user',
+                name: 'Ankit Shrivastav',
+                app: 'Haal Chaal',
+                role: 'architect',
+                iat: now,
+                exp: now + 3600
+            });
+            document.getElementById('jwtInput').value = `${h}.${p}.velqur_offline_demo_signature`;
+            decodeJwt();
+        }
+
+        /* ==========================================================================
+           6. TAB 4 — UTF-8 BASE64, URL & WEB CRYPTO SHA-256 / SHA-512
+           ========================================================================== */
+        function runCodec(mode) {
+            const input = document.getElementById('codecInput').value;
+            const out = document.getElementById('codecOutput');
+            try {
+                if (mode === 'b64enc') {
+                    const bytes = new TextEncoder().encode(input);
+                    let bin = '';
+                    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+                    out.value = btoa(bin);
+                } else if (mode === 'b64dec') {
+                    const bin = atob(input.trim());
+                    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+                    out.value = new TextDecoder().decode(bytes);
+                } else if (mode === 'urlenc') {
+                    out.value = encodeURIComponent(input);
+                } else if (mode === 'urldec') {
+                    out.value = decodeURIComponent(input);
+                }
+            } catch (_) {
+                out.value = 'Error: Input is not valid for this decode operation.';
+            }
+        }
+
+        async function digestHex(algo, text) {
+            if (!window.crypto || !window.crypto.subtle) return 'Web Crypto requires HTTPS';
+            const data = new TextEncoder().encode(text);
+            const buf = await window.crypto.subtle.digest(algo, data);
+            return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function updateLiveHashes() {
+            const text = document.getElementById('codecInput').value;
+            document.getElementById('sha256Out').textContent = await digestHex('SHA-256', text);
+            document.getElementById('sha512Out').textContent = await digestHex('SHA-512', text);
+        }
+
+        /* ==========================================================================
+           7. TAB 5 — LIVE WORD COUNTER & CASE STUDIO
+           ========================================================================== */
+        function analyzeText() {
+            const text = document.getElementById('textAreaBox').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const chars = text.length;
+            const noSpace = text.replace(/\s/g, '').length;
+            const sentences = text.trim() ? text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length : 0;
+            const paras = text.trim() ? text.split(/\n+/).filter((p) => p.trim().length > 0).length : 0;
+            const secs = Math.ceil((words / 220) * 60);
+            const readStr = secs < 60 ? `${secs}s` : `${Math.floor(secs / 60)}m ${secs % 60}s`;
+
+            document.getElementById('stWords').textContent = words;
+            document.getElementById('stChars').textContent = chars;
+            document.getElementById('stNoSpace').textContent = noSpace;
+            document.getElementById('stSentences').textContent = sentences;
+            document.getElementById('stParas').textContent = paras;
+            document.getElementById('stRead').textContent = readStr;
+        }
+
+        function transformCase(kind) {
+            const el = document.getElementById('textAreaBox');
+            const v = el.value;
+            if (!v) return;
+            if (kind === 'upper') el.value = v.toUpperCase();
+            else if (kind === 'lower') el.value = v.toLowerCase();
+            else if (kind === 'title') el.value = v.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+            else if (kind === 'camel') {
+                el.value = v.trim().toLowerCase().replace(/[^a-z0-9]+(.)/g, (_, c) => c.toUpperCase());
+            } else if (kind === 'snake') {
+                el.value = v.trim().replace(/([a-z])([A-Z])/g, '$1_$2').replace(/[\s\-]+/g, '_').toLowerCase();
+            } else if (kind === 'kebab') {
+                el.value = v.trim().replace(/([a-z])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').toLowerCase();
+            } else if (kind === 'trim') {
+                el.value = v.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+            }
+            analyzeText();
+            showToast('Text transformed!');
+        }
+
+        // Initialize all panels on load
+        window.addEventListener('DOMContentLoaded', () => {
+            generatePassword();
+            generateBatchPasswords();
+            loadSampleJson();
+            loadSampleJwt();
+            runCodec('b64enc');
+            updateLiveHashes();
+            analyzeText();
+        });
+    </script>
+</body>
+</html>
