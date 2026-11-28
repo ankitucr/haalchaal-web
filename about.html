@@ -1,69 +1,1127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Velqur</title>
-    <!-- Tailwind CSS with Typography Plugin for beautiful text layout -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+    <!-- Primary SEO Meta Tags (Canonical matched with velqur.in/sitemap.xml) -->
+    <title>About Velqur — The Manifesto, Engineering &amp; Founder Ankit Shrivastav | Home of Haal Chaal</title>
+    <meta name="description" content="Not born in Silicon Valley — engineered from Unchahar, India to outrun it. Discover Velqur's manifesto, the real-time engineering behind Haal Chaal, our 6 browser-native tools, and founder Ankit Shrivastav's vision.">
+    <meta name="keywords" content="Velqur, About Velqur, Ankit Shrivastav, Haal Chaal founder, Indian tech founder, Unchahar Raebareli software engineer, secure messaging app India, WebRTC engineering, Velqur Tools Hub">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#00A859">
+    <link rel="canonical" href="https://velqur.in/about.html">
+
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Velqur">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://velqur.in/about.html">
+    <meta property="og:title" content="About Velqur — Sovereign Software Built From the Heart of India">
+    <meta property="og:description" content="Meet Ankit Shrivastav and the engineering manifesto behind Velqur, Haal Chaal, and our zero-tracker browser-native tool ecosystem.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Velqur &amp; Haal Chaal — Founded by Ankit Shrivastav">
+    <meta name="twitter:description" content="Not born in Silicon Valley. Engineered from India to outrun it. Explore Velqur's architecture, products, and manifesto.">
+    <meta name="twitter:image" content="https://velqur.in/icon.png">
+
+    <!-- Structured Data (JSON-LD E-E-A-T: AboutPage + Organization + Person + BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Velqur Home", "item": "https://velqur.in/" },
+            { "@type": "ListItem", "position": 2, "name": "About Velqur", "item": "https://velqur.in/about.html" }
+          ]
+        },
+        {
+          "@type": "AboutPage",
+          "name": "About Velqur — Manifesto, Architecture & Founder",
+          "url": "https://velqur.in/about.html",
+          "description": "The manifesto, real-time systems architecture, product universe, and founder story of Velqur and Haal Chaal.",
+          "mainEntity": { "@id": "https://velqur.in/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://velqur.in/#organization",
+          "name": "Velqur",
+          "url": "https://velqur.in/",
+          "logo": "https://velqur.in/icon.png",
+          "foundingLocation": {
+            "@type": "Place",
+            "name": "Unchahar, Raebareli, Uttar Pradesh, India"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Ankit Shrivastav",
+            "jobTitle": "Founder, Systems Architect & Lead Developer",
+            "url": "https://github.com/ankitucr",
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Unchahar, Raebareli, Uttar Pradesh, India"
+            }
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "customerservice@velqur.in",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "hi"]
+          },
+          "sameAs": [
+            "https://github.com/ankitucr/haalchaal-apk",
+            "https://github.com/ankitucr/haalchaal-web",
+            "https://github.com/ankitucr"
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google AdSense Code -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        'hc-green': 'var(--hc-green)',
+                        'hc-neon': 'var(--hc-neon)',
+                        'text-primary': 'var(--text-primary)',
+                        'text-secondary': 'var(--text-secondary)',
+                        'border-glass-subtle': 'var(--border-glass-subtle)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ==========================================================================
+           1. DUAL THEME ARCHITECTURE (Synced with velqur.in `hc_theme`)
+           ========================================================================== */
+        :root {
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+            --bg-page: #F3F8F5;
+            --bg-surface: #FFFFFF;
+            --bg-elevated: #EAF2EE;
+            --bg-glass: rgba(255, 255, 255, 0.82);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.94);
+            --border-glass: rgba(255, 255, 255, 0.95);
+            --border-glass-subtle: rgba(17, 27, 33, 0.09);
+            --text-primary: #0D171C;
+            --text-secondary: #52636D;
+            --shadow-glass: 0 24px 48px -16px rgba(0, 168, 89, 0.14);
+            --grid-line: rgba(0, 168, 89, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #04070A;
+            --bg-surface: #0B1218;
+            --bg-elevated: #0F1922;
+            --bg-glass: rgba(11, 18, 24, 0.78);
+            --bg-glass-heavy: rgba(5, 9, 13, 0.92);
+            --border-glass: rgba(0, 230, 118, 0.16);
+            --border-glass-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --shadow-glass: 0 30px 64px -18px rgba(0, 0, 0, 0.92);
+            --grid-line: rgba(0, 230, 118, 0.045);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Architectural Engineering Blueprint Grid */
+        .blueprint-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        #signalCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.48;
+        }
+        .orb-1 { width: 46vw; height: 46vw; background: rgba(0, 168, 89, 0.24); top: -16%; left: -10%; }
+        .orb-2 { width: 42vw; height: 42vw; background: rgba(6, 182, 212, 0.18); bottom: -12%; right: -8%; }
+
+        /* Glass & Bento Surfaces */
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-glass), inset 0 1px 0 var(--border-glass);
+            border-radius: 26px;
+            transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(0, 230, 118, 0.42);
+            transform: translateY(-4px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00A859 0%, #06B6D4 60%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, #00E676 0%, #22D3EE 58%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Holographic 3D Velqur Emblem Stage */
+        .holo-stage {
+            perspective: 1200px;
+        }
+        .holo-card {
+            transform-style: preserve-3d;
+            transition: transform 0.14s ease-out, box-shadow 0.3s ease;
+            background: radial-gradient(circle at 25% 20%, rgba(0, 230, 118, 0.20), transparent 55%),
+                        radial-gradient(circle at 80% 85%, rgba(6, 182, 212, 0.18), transparent 55%),
+                        linear-gradient(155deg, #0C1720, #060B10);
+            border: 1px solid rgba(0, 230, 118, 0.28);
+            box-shadow: 0 34px 70px -18px rgba(0, 0, 0, 0.85), 0 0 42px -12px rgba(0, 230, 118, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            inset: -60%;
+            background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 230, 118, 0.14) 40deg, transparent 85deg, rgba(6, 182, 212, 0.12) 200deg, transparent 250deg);
+            animation: holo-spin 12s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes holo-spin { 100% { transform: rotate(360deg); } }
+
+        /* Architecture Layer Interactive Pills */
+        .arch-tab {
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glass-subtle);
+            background: var(--bg-elevated);
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        .arch-tab:hover:not(.active) {
+            border-color: rgba(0, 230, 118, 0.40);
+            transform: translateX(3px);
+        }
+        .arch-tab.active {
+            background: linear-gradient(135deg, rgba(0, 168, 89, 0.18), rgba(6, 182, 212, 0.12));
+            border-color: #00E676;
+            box-shadow: 0 10px 26px -10px rgba(0, 230, 118, 0.35);
+        }
+
+        /* Infinite Marquee Telemetry Strip */
+        .marquee-wrap {
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+        .marquee-track {
+            display: flex;
+            gap: 28px;
+            width: max-content;
+            animation: marquee 32s linear infinite;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Theme Switch */
+        .theme-switch {
+            width: 56px; height: 30px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 3px; cursor: pointer;
+        }
+        .theme-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px);
+            background: #1B2831;
+            color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #00A859, #007A40);
+            color: #FFFFFF;
+            box-shadow: 0 14px 32px -8px rgba(0, 168, 89, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 0 20px 40px -10px rgba(0, 230, 118, 0.58);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .holo-card::before, .marquee-track { animation: none !important; }
+        }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-800 p-4 md:p-10 font-sans">
+<body class="antialiased">
 
-    <div class="max-w-4xl mx-auto bg-white p-8 md:p-14 rounded-3xl shadow-xl border border-gray-100">
-        
-        <!-- Top Navigation (Back Button) -->
-        <a href="/" class="group flex items-center text-blue-600 font-semibold mb-8 hover:text-blue-800 transition-colors">
-            <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-            Back to Home
-        </a>
-        
-        <!-- Main Content (Prose automatically styles everything inside beautifully) -->
-        <div class="prose prose-lg prose-blue max-w-none">
-            
-            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">About Us</h1>
-            
-            <p class="text-xl text-gray-600 mb-10 leading-relaxed">
-                Welcome to <strong>Velqur</strong> (home of Haal Chaal). We are a modern technology initiative dedicated to redefining digital communication and creating seamless, high-performance web utilities for users worldwide.
-            </p>
+    <!-- Background Layers -->
+    <div class="blueprint-bg"></div>
+    <canvas id="signalCanvas"></canvas>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
 
-            <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-4 border-b pb-2">Our Vision</h2>
-            <p>
-                In a digital landscape cluttered with intrusive tracking and heavy interfaces, our vision is simple: <strong>Speed, Privacy, and Elegance</strong>. We believe that technology should empower users without compromising their data. Whether it's through our fully encrypted messaging architecture (Haal Chaal) or our suite of client-side web tools, we focus on delivering a buttery-smooth, glassmorphic user experience that operates instantly.
-            </p>
+    <!-- ================= UNIFIED VELQUR HEADER ================= -->
+    <header class="sticky top-0 z-50 border-b border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqAboutNav" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqAboutNav)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-xl tracking-tight block">Velqur</span>
+                    <span class="text-[9.5px] font-bold tracking-[0.26em] uppercase text-hc-green dark:text-hc-neon">Manifesto</span>
+                </div>
+            </a>
 
-            <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-4 border-b pb-2">What We Build</h2>
-            <p>Our ecosystem is expanding rapidly, focusing on two core pillars:</p>
-            <ul>
-                <li><strong>Secure Communication:</strong> Developing 'Haal Chaal', India's own premium, end-to-end encrypted messaging platform featuring a unique transparent UI and zero-lag performance.</li>
-                <li><strong>Developer & Finance Utilities (Tools Hub):</strong> Providing instant, browser-based tools—from complex crypto calculations and AI prompt generators to 3D interactive visualizations (like our Speedcube tool)—all running securely on your local device without storing sensitive data on our servers.</li>
-            </ul>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-text-secondary" aria-label="About Page Navigation">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Haal Chaal</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="#manifesto" class="hover:text-hc-green dark:hover:text-hc-neon transition">Manifesto</a>
+                <a href="#architecture" class="hover:text-hc-green dark:hover:text-hc-neon transition">Architecture</a>
+                <a href="#founder" class="hover:text-hc-green dark:hover:text-hc-neon transition">Founder</a>
+            </nav>
 
-            <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-4 border-b pb-2">Our Story & Founder</h2>
-            <p>
-                Velqur was established in Unchahar, Raebareli, Uttar Pradesh, India, with the mission of building world-class software directly from the heart of the country. 
-            </p>
-            <p>
-                The platform is founded and independently developed by <strong>Ankit Shrivastav</strong>. Driven by a passion for clean code and exceptional UI/UX design, Ankit leads the architecture, frontend design, and server-side logic of the entire Velqur ecosystem. From integrating advanced cloud deployments to crafting pixel-perfect responsive layouts, the focus remains on pushing the boundaries of modern web development.
-            </p>
-
-            <h2 class="text-2xl font-bold text-gray-800 mt-10 mb-4 border-b pb-2">Connect With Us</h2>
-            <p>
-                We are constantly innovating and love hearing from our users. Whether you have a suggestion, require support, or just want to say hello, our inbox is always open.
-            </p>
-            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-6 shadow-sm">
-                <p class="m-0 font-semibold text-blue-900">
-                    <span class="block text-sm text-blue-700 uppercase tracking-wider mb-1">Customer Service & Support:</span>
-                    <a href="mailto:customerservice@velqur.in" class="text-blue-600 hover:underline">customerservice@velqur.in</a>
-                </p>
+            <div class="flex items-center gap-3">
+                <a href="index.html#download" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/30 hover:bg-hc-green hover:text-white transition">
+                    <i class="fab fa-android"></i> Get Haal Chaal
+                </a>
+                <button type="button" id="themeBtn" class="theme-switch" aria-label="Toggle Light and Dark Theme">
+                    <div class="theme-thumb"><i class="fas fa-moon" id="themeIcon"></i></div>
+                </button>
             </div>
-            
         </div>
-    </div>
+    </header>
 
-    <!-- Small Footer specifically for the About page -->
-    <div class="text-center mt-10 mb-6 text-gray-500 text-sm">
-        <p>&copy; 2026 Velqur. Built with passion by Ankit Shrivastav in India.</p>
-    </div>
+    <main>
+        <!-- ==========================================================================
+             1. CINEMATIC HERO — "NOT BORN IN SILICON VALLEY. ENGINEERED TO OUTRUN IT."
+             ========================================================================== -->
+        <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 relative">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
+                <!-- Left: Massive Editorial Statement -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-hc-green/12 border border-hc-green/30 text-hc-green dark:text-hc-neon text-[11px] font-mono font-bold uppercase tracking-widest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-[#00E676] animate-ping"></span>
+                        25.90° N, 81.30° E · UNCHAHAR, INDIA → GLOBAL
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl xl:text-[4.35rem] font-bold tracking-tight leading-[1.03] mb-6">
+                        Not Born in Silicon Valley.<br>
+                        <span class="text-gradient">Engineered to Outrun It.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-text-secondary leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        <strong class="text-text-primary">Velqur</strong> is a fearless, independent Indian technology studio proving that world-class real-time communication and zero-latency web software don't require a billion-dollar campus — just relentless craft, deep systems engineering, and zero compromise on user privacy.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#founder" class="btn-glow px-7 py-3.5 rounded-full font-bold text-sm sm:text-base inline-flex items-center gap-2.5 w-full sm:w-auto justify-center">
+                            <span>Meet the Founder</span>
+                            <i class="fas fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="index.html#download" class="px-6 py-3.5 rounded-full border border-border-glass-subtle bg-[var(--bg-glass)] hover:border-hc-green font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition w-full sm:w-auto justify-center">
+                            <i class="fab fa-android text-hc-green dark:text-hc-neon text-lg"></i>
+                            <span>Experience Haal Chaal</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive 3D Holographic Velqur Core Card -->
+                <div class="lg:col-span-5 holo-stage flex justify-center">
+                    <div id="holoCard" class="holo-card w-full max-w-md rounded-[30px] p-7 sm:p-8 text-white">
+                        <div class="relative z-10 flex items-center justify-between mb-8">
+                            <span class="font-mono text-[10.5px] font-bold tracking-[0.24em] text-[#00E676] uppercase flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#00E676]"></span> VELQUR CORE // 2026
+                            </span>
+                            <span id="liveReleasePill" class="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-300">
+                                HAAL CHAAL LIVE
+                            </span>
+                        </div>
+
+                        <!-- Giant Center Velqur V-Prism Emblem -->
+                        <div class="relative z-10 flex flex-col items-center text-center my-4">
+                            <div class="w-28 h-28 rounded-[28px] p-1 bg-gradient-to-br from-[#00E676] via-[#00A859] to-[#06B6D4] shadow-2xl mb-5">
+                                <div class="w-full h-full rounded-[24px] bg-[#060E14] flex items-center justify-center">
+                                    <svg viewBox="0 0 64 64" class="w-20 h-20" aria-label="Velqur V-Prism Emblem">
+                                        <defs>
+                                            <linearGradient id="vqHeroCore" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0%" stop-color="#00E676"/>
+                                                <stop offset="55%" stop-color="#00A859"/>
+                                                <stop offset="100%" stop-color="#06B6D4"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M12 16h12l8 22 8-22h12L36.2 52h-8.4L12 16z" fill="url(#vqHeroCore)"/>
+                                        <circle cx="32" cy="12" r="3.6" fill="#00E676"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h2 class="font-display text-2xl font-bold tracking-tight">VELQUR ECOSYSTEM</h2>
+                            <p class="font-mono text-xs text-slate-400 mt-1">Encrypted Messaging · WebRTC · Client-Side Lab</p>
+                        </div>
+
+                        <!-- Live Telemetry Grid inside Holo Card -->
+                        <div class="relative z-10 grid grid-cols-3 gap-2.5 mt-7 pt-5 border-t border-white/10 font-mono text-center">
+                            <div class="bg-white/[0.04] rounded-xl py-2.5 px-2 border border-white/5">
+                                <div class="text-base font-extrabold text-[#00E676]">0ms</div>
+                                <div class="text-[9.5px] text-slate-400 uppercase mt-0.5">Disk Cache</div>
+                            </div>
+                            <div class="bg-white/[0.04] rounded-xl py-2.5 px-2 border border-white/5">
+                                <div class="text-base font-extrabold text-cyan-400">24fps</div>
+                                <div class="text-[9.5px] text-slate-400 uppercase mt-0.5">Cool Video</div>
+                            </div>
+                            <div class="bg-white/[0.04] rounded-xl py-2.5 px-2 border border-white/5">
+                                <div class="text-base font-extrabold text-white">6+1</div>
+                                <div class="text-[9.5px] text-slate-400 uppercase mt-0.5">Live Apps</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             2. LIVE ENGINEERING TELEMETRY MARQUEE STRIP
+             ========================================================================== -->
+        <section class="py-4 border-y border-border-glass-subtle bg-[var(--bg-glass)] backdrop-blur-md">
+            <div class="marquee-wrap max-w-7xl mx-auto">
+                <div class="marquee-track font-mono text-xs font-bold uppercase tracking-widest text-text-secondary">
+                    <span class="flex items-center gap-2"><i class="fas fa-shield-halved text-hc-green"></i> End-to-End Encrypted Messaging</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-video text-cyan-500"></i> Unified-Plan WebRTC + Coturn Relay</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-bolt text-amber-500"></i> Offline-First FIFO Outbox</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-cube text-purple-500"></i> WebGL 3D Kociemba Solver</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-wand-magic-sparkles text-hc-green"></i> Real-Time GPU Portrait Face Glow</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-lock text-rose-500"></i> Zero Third-Party Trackers</span>
+                    <span>•</span>
+                    <!-- Duplicate set for seamless infinite scroll -->
+                    <span class="flex items-center gap-2"><i class="fas fa-shield-halved text-hc-green"></i> End-to-End Encrypted Messaging</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-video text-cyan-500"></i> Unified-Plan WebRTC + Coturn Relay</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-bolt text-amber-500"></i> Offline-First FIFO Outbox</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-cube text-purple-500"></i> WebGL 3D Kociemba Solver</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-wand-magic-sparkles text-hc-green"></i> Real-Time GPU Portrait Face Glow</span>
+                    <span>•</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-lock text-rose-500"></i> Zero Third-Party Trackers</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             3. THE VELQUR MANIFESTO — WHY WE EXIST
+             ========================================================================== -->
+        <section id="manifesto" class="py-20 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-panel p-8 sm:p-12 md:p-14 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-hc-green/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="font-mono text-xs font-bold uppercase tracking-[0.26em] text-hc-green dark:text-hc-neon mb-4">
+                        01 // THE VELQUR MANIFESTO
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-7">
+                        Modern software got bloated, intrusive, and slow. <span class="text-gradient">We're rewriting the rules.</span>
+                    </h2>
+
+                    <div class="space-y-5 text-base sm:text-lg text-text-secondary leading-relaxed">
+                        <p>
+                            Look at the apps sitting on your phone today: messengers that burn through battery on video calls, break the moment your 5G drops to 4G indoors, bury your conversations under clutter, and treat your personal data as their business model. Look at everyday web utilities: simple calculators and QR tools wrapped in popups, forced logins, and server-side data harvesting.
+                        </p>
+                        <p class="text-text-primary font-semibold text-lg sm:text-xl border-l-4 border-hc-green pl-5 py-1">
+                            "Velqur was born from a simple refusal to accept mediocre software — and an ambition to build an Indian technology brand whose engineering speaks louder than marketing."
+                        </p>
+                        <p>
+                            We build software that respects your hardware, your network, and your privacy. When you tap a chat in <strong class="text-text-primary">Haal Chaal</strong>, avatars load in <strong class="text-hc-green dark:text-hc-neon">0 milliseconds</strong> from permanent local disk cache. When you stay on a 30-minute video call, our thermal-cool 24fps engine keeps your phone comfortable while balancing video bitrate silently in the background. And when you open any tool in <strong class="text-text-primary">Velqur Tools Hub</strong>, every calculation, password, QR code, and 3D cube solve executes right inside your browser — zero servers spying on your inputs.
+                        </p>
+                    </div>
+
+                    <!-- 4 Non-Negotiable Engineering Principles -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 pt-8 border-t border-border-glass-subtle">
+                        <div class="p-5 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle">
+                            <div class="font-mono text-xs font-bold text-hc-green dark:text-hc-neon mb-1">PRINCIPLE 01</div>
+                            <h3 class="font-display font-bold text-lg mb-1">Built for Real Indian Networks</h3>
+                            <p class="text-xs sm:text-sm text-text-secondary">Engineered for Wi-Fi ↔ 5G ↔ 4G handoffs, offline queues, delta-syncs, and Coturn relays — not just fiber gigabit demos.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle">
+                            <div class="font-mono text-xs font-bold text-cyan-500 mb-1">PRINCIPLE 02</div>
+                            <h3 class="font-display font-bold text-lg mb-1">Privacy Is Architecture, Not a Checkbox</h3>
+                            <p class="text-xs sm:text-sm text-text-secondary">End-to-end encrypted messaging, zero third-party ad trackers inside Haal Chaal, and 100% client-side execution in web tools.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle">
+                            <div class="font-mono text-xs font-bold text-purple-500 mb-1">PRINCIPLE 03</div>
+                            <h3 class="font-display font-bold text-lg mb-1">Obsessive Craft &amp; Fluid Feel</h3>
+                            <p class="text-xs sm:text-sm text-text-secondary">Adaptive Light &amp; Deep Obsidian Dark themes, spring physics, custom photo wallpapers, and clean typography on every screen.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle">
+                            <div class="font-mono text-xs font-bold text-amber-500 mb-1">PRINCIPLE 04</div>
+                            <h3 class="font-display font-bold text-lg mb-1">Ship Real Engineering, Not Hype</h3>
+                            <p class="text-xs sm:text-sm text-text-secondary">From custom Android Kotlin audio bridges to Web Worker Kociemba solvers — every single feature is battle-tested in production.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             4. INTERACTIVE SYSTEM ARCHITECTURE BLUEPRINT ("SHOW BIG")
+             ========================================================================== -->
+        <section id="architecture" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-border-glass-subtle bg-hc-green/[0.025]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="font-mono text-xs font-bold uppercase tracking-[0.26em] text-hc-green dark:text-hc-neon mb-3">
+                        02 // UNDER THE HOOD
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                        Real Systems. <span class="text-gradient">Zero Shortcuts.</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-text-secondary">
+                        Click any layer of the Velqur technology stack below to inspect the real production engineering powering Haal Chaal and our web universe.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Left: Clickable Layer Tabs -->
+                    <div class="lg:col-span-5 flex flex-col gap-3" id="archTabs">
+                        <button type="button" class="arch-tab active" data-layer="mobile">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10.5px] font-bold text-hc-green dark:text-hc-neon">LAYER 01 · MOBILE &amp; NATIVE</span>
+                                <i class="fab fa-android text-hc-green"></i>
+                            </div>
+                            <div class="font-display font-bold text-lg mt-1">Flutter + Android Kotlin Bridges</div>
+                            <p class="text-xs text-text-secondary mt-0.5">0ms local disk cache, Bluetooth SCO routing, Share Sheet &amp; proximity wake-lock.</p>
+                        </button>
+
+                        <button type="button" class="arch-tab" data-layer="webrtc">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10.5px] font-bold text-cyan-500">LAYER 02 · CALLING ENGINE</span>
+                                <i class="fas fa-video text-cyan-500"></i>
+                            </div>
+                            <div class="font-display font-bold text-lg mt-1">Unified-Plan WebRTC + Coturn</div>
+                            <p class="text-xs text-text-secondary mt-0.5">Thermal-cool 24fps adaptive video, GPU Portrait Face Glow &amp; 20s reconnect grace.</p>
+                        </button>
+
+                        <button type="button" class="arch-tab" data-layer="cloud">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10.5px] font-bold text-purple-500">LAYER 03 · REAL-TIME CLOUD</span>
+                                <i class="fas fa-server text-purple-500"></i>
+                            </div>
+                            <div class="font-display font-bold text-lg mt-1">Node.js, Socket.IO &amp; MongoDB</div>
+                            <p class="text-xs text-text-secondary mt-0.5">Idempotent FIFO outbox, delta-sync (`afterId`), FCM data pushes &amp; 3-tier inline reply.</p>
+                        </button>
+
+                        <button type="button" class="arch-tab" data-layer="weblab">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10.5px] font-bold text-amber-500">LAYER 04 · BROWSER WEB LAB</span>
+                                <i class="fas fa-globe text-amber-500"></i>
+                            </div>
+                            <div class="font-display font-bold text-lg mt-1">Zero-Server Client-Side Suite</div>
+                            <p class="text-xs text-text-secondary mt-0.5">WebGL Three.js, Web Workers, getUserMedia camera scanning &amp; live Binance APIs.</p>
+                        </button>
+                    </div>
+
+                    <!-- Right: Dynamic Architecture Blueprint Inspector -->
+                    <div class="lg:col-span-7 glass-panel p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border-glass-subtle">
+                                <span id="archLayerTag" class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-hc-green/15 text-hc-green dark:text-hc-neon">
+                                    LAYER 01 · MOBILE &amp; NATIVE
+                                </span>
+                                <span class="font-mono text-[11px] text-text-secondary flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#00E676]"></span> PRODUCTION VERIFIED
+                                </span>
+                            </div>
+
+                            <h3 id="archTitle" class="font-display text-2xl sm:text-3xl font-bold mb-3">
+                                Native-Grade Android Craftsmanship
+                            </h3>
+                            <p id="archDesc" class="text-sm sm:text-base text-text-secondary leading-relaxed mb-6">
+                                Haal Chaal pairs Flutter's 120Hz rendering pipeline with hand-written Android Kotlin platform bridges for hardware-level reliability across Android 8.0 through Android 16.
+                            </p>
+
+                            <!-- Bullet Capabilities -->
+                            <div id="archBullets" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6"></div>
+                        </div>
+
+                        <!-- Tech Tags Strip -->
+                        <div class="pt-4 border-t border-border-glass-subtle flex flex-wrap gap-2" id="archTags"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             5. THE VELQUR UNIVERSE (FLAGSHIP APP + 6 WEB TOOLS BENTO)
+             ========================================================================== -->
+        <section class="py-20 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <div class="font-mono text-xs font-bold uppercase tracking-[0.26em] text-hc-green dark:text-hc-neon mb-2">
+                            03 // WHAT WE'VE SHIPPED
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">
+                            The Velqur <span class="text-gradient">Product Universe</span>
+                        </h2>
+                    </div>
+                    <a href="tools.html" class="text-sm font-bold text-hc-green dark:text-hc-neon hover:underline inline-flex items-center gap-2">
+                        Launch Global Tools Hub <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Flagship Haal Chaal Hero Bento -->
+                <div class="glass-panel glass-panel-hover p-7 sm:p-9 mb-6 border border-hc-green/30">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-hc-green flex items-center justify-center shrink-0">
+                                <img src="icon.png" alt="Haal Chaal Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="text-white font-black text-2xl hidden">HA</span>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="font-mono text-[10.5px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-hc-green/15 text-hc-green dark:text-hc-neon">Flagship Product</span>
+                                    <span id="universeVersionTag" class="font-mono text-[10.5px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-500">Latest APK Live</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold">Haal Chaal — Premium Secure Messaging</h3>
+                                <p class="text-sm text-text-secondary mt-1.5 max-w-2xl leading-relaxed">
+                                    End-to-end encrypted real-time chats, thermal-cool HD voice &amp; video calls with Portrait Face Glow, 24-hour status stories, in-app media editor, 3-tier notification inline reply, Android Share Sheet integration, and custom Gallery wallpapers.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="index.html#download" class="btn-glow px-6 py-3.5 rounded-full font-bold text-sm shrink-0 inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-download"></i> Download APK
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6 Client-Side Web Utilities Compact Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a href="speedcube.html" class="glass-panel glass-panel-hover p-5 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg shrink-0"><i class="fas fa-cube"></i></div>
+                        <div>
+                            <h4 class="font-display font-bold text-base">3D Rubik's Cube Solver</h4>
+                            <p class="text-xs text-text-secondary mt-1">Camera 3×3 color scanner, spin-locked 3D painting &amp; Kociemba ~20-move solver.</p>
+                        </div>
+                    </a>
+                    <a href="crypto-calculator.html" class="glass-panel glass-panel-hover p-5 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg shrink-0"><i class="fas fa-chart-line"></i></div>
+                        <div>
+                            <h4 class="font-display font-bold text-base">Crypto Futures &amp; SIP ROI</h4>
+                            <p class="text-xs text-text-secondary mt-1">Live Binance 24h prices, leverage liquidation, R:R &amp; Indian Step-Up SIP charts.</p>
+                        </div>
+                    </a>
+                    <a href="ai-prompts.html" class="glass-panel glass-panel-hover p-5 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center text-lg shrink-0"><i class="fas fa-wand-magic-sparkles"></i></div>
+                        <div>
+                            <h4 class="font-display font-bold text-base">AI Prompt Dispenser</h4>
+                            <p class="text-xs text-text-secondary mt-1">5 specialized engines (DaVinci, Fliki, Canva, ChatGPT, Code) + local bookmarks.</p>
+                        </div>
+                    </a>
+                    <a href="ssh-tools.html" class="glass-panel glass-panel-hover p-5 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-lg shrink-0"><i class="fas fa-terminal"></i></div>
+                        <div>
+                            <h4 class="font-display font-bold text-base">230+ Terminal &amp; SSH Guide</h4>
+                            <p class="text-xs text-text-secondary mt-1">Searchable Linux, Docker, Git, Kubernetes, SQL &amp; Redis command reference.</p>
+                        </div>
+                    </a>
+                    <a href="qr-studio.html" class="glass-panel glass-panel-hover p-5 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg shrink-0"><i class="fas fa-qrcode"></i></div>
+                        <div>
+                            <h4 class="font-display font-bold text-base">UPI &amp; Branded QR Studio</h4>
+                            <p class="text-xs text-text-secondary mt-1">Custom-colored Indian UPI payment, Wi-Fi, WhatsApp &amp; URL QR generator.</p>
+                        </div>
+                    </a>
+                    <a href="dev-utils.html" class="glass-panel glass-panel-hover p-5 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-lg shrink-0"><i class="fas fa-shield-halved"></i></div>
+                        <div>
+                            <h4 class="font-display font-bold text-base">Dev &amp; Security Studio</h4>
+                            <p class="text-xs text-text-secondary mt-1">CSPRNG Password Vault, JSON Formatter, JWT Decoder, Base64 &amp; Word Counter.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             6. FOUNDER SPOTLIGHT — WHO IS ANKIT SHRIVASTAV?
+             ========================================================================== -->
+        <section id="founder" class="py-20 px-4 sm:px-6 border-t border-border-glass-subtle bg-hc-green/[0.03]">
+            <div class="max-w-6xl mx-auto">
+                <div class="glass-panel p-8 sm:p-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                        <!-- Left: Founder Identity Dossier -->
+                        <div class="lg:col-span-5 flex flex-col items-center text-center">
+                            <div class="relative mb-6">
+                                <div class="w-36 h-36 rounded-[34px] bg-gradient-to-br from-[#00E676] via-[#00A859] to-[#06B6D4] p-1.5 shadow-2xl">
+                                    <div class="w-full h-full rounded-[28px] bg-[#071118] flex flex-col items-center justify-center">
+                                        <span class="font-display font-black text-5xl text-transparent bg-clip-text bg-gradient-to-br from-[#00E676] to-[#38BDF8]">AS</span>
+                                        <span class="font-mono text-[9px] tracking-[0.28em] text-slate-400 mt-1 uppercase">ARCHITECT</span>
+                                    </div>
+                                </div>
+                                <span class="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-[#00A859] text-white font-mono text-[10px] font-bold shadow-lg border-2 border-[var(--bg-surface)]">
+                                    FOUNDER
+                                </span>
+                            </div>
+
+                            <h2 class="font-display text-3xl font-bold tracking-tight">Ankit Shrivastav</h2>
+                            <p class="text-xs font-mono font-bold uppercase tracking-widest text-hc-green dark:text-hc-neon mt-1.5">
+                                Founder · Systems Architect · Full-Stack Builder
+                            </p>
+
+                            <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-elevated)] border border-border-glass-subtle text-xs font-semibold text-text-secondary">
+                                <i class="fas fa-location-dot text-hc-green"></i>
+                                Unchahar, Raebareli, Uttar Pradesh, India
+                            </div>
+
+                            <!-- Direct Links -->
+                            <div class="flex flex-wrap justify-center gap-2.5 mt-6">
+                                <a href="https://github.com/ankitucr" target="_blank" rel="noopener noreferrer"
+                                   class="px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-border-glass-subtle hover:border-hc-green text-xs font-bold transition inline-flex items-center gap-2">
+                                    <i class="fab fa-github text-base"></i> github.com/ankitucr
+                                </a>
+                                <a href="mailto:customerservice@velqur.in"
+                                   class="px-4 py-2.5 rounded-xl bg-hc-green/12 border border-hc-green/30 text-hc-green dark:text-hc-neon hover:bg-hc-green hover:text-white text-xs font-bold transition inline-flex items-center gap-2">
+                                    <i class="fas fa-envelope"></i> Contact Direct
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right: Story + Vision Timeline -->
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="font-mono text-xs font-bold uppercase tracking-[0.26em] text-hc-green dark:text-hc-neon">
+                                04 // THE BUILDER BEHIND VELQUR
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight">
+                                One Independent Engineer. <span class="text-gradient">Full-Stack Execution From Metal to Pixel.</span>
+                            </h3>
+                            <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+                                Starting from <strong class="text-text-primary">Unchahar, Raebareli (Uttar Pradesh, India)</strong>, <strong class="text-text-primary">Ankit Shrivastav</strong> created Velqur to prove a bold thesis: an independent builder with obsessive attention to craft can design, architect, deploy, and scale products that stand shoulder-to-shoulder with global tech giants.
+                            </p>
+                            <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+                                From debugging Android MediaCodec video pipelines and configuring AWS EC2 Coturn relays, to crafting offline-first Socket.IO databases, glassmorphic UI motion, and interactive 3D WebGL experiences — Ankit leads every line of architecture across the Velqur ecosystem with a singular focus: <strong class="text-text-primary">make technology feel fast, honest, and extraordinary.</strong>
+                            </p>
+
+                            <!-- Journey & Horizon Timeline -->
+                            <div class="pt-4 space-y-4">
+                                <div class="flex gap-4 items-start">
+                                    <div class="w-20 shrink-0 font-mono text-xs font-bold text-hc-green dark:text-hc-neon pt-0.5">PHASE 01</div>
+                                    <div class="flex-1 pl-4 border-l-2 border-hc-green/40">
+                                        <p class="font-bold text-sm text-text-primary">The Spark &amp; Foundation</p>
+                                        <p class="text-xs text-text-secondary mt-0.5">Founded Velqur in Unchahar and engineered Haal Chaal's real-time Socket.IO messaging core &amp; glassmorphic UI.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 items-start">
+                                    <div class="w-20 shrink-0 font-mono text-xs font-bold text-cyan-500 pt-0.5">TODAY</div>
+                                    <div class="flex-1 pl-4 border-l-2 border-cyan-500/50">
+                                        <p class="font-bold text-sm text-text-primary">Production Calling, Share Sheet &amp; 6-Tool Web Lab</p>
+                                        <p class="text-xs text-text-secondary mt-0.5">Shipped thermal-cool HD WebRTC calling, Portrait Face Glow, 3-tier notification replies, custom wallpapers, and 6 free client-side tools on velqur.in.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 items-start">
+                                    <div class="w-20 shrink-0 font-mono text-xs font-bold text-purple-500 pt-0.5">HORIZON</div>
+                                    <div class="flex-1 pl-4 border-l-2 border-purple-500/40">
+                                        <p class="font-bold text-sm text-text-primary">Communities, Group Calling &amp; Sovereign Indian Tech</p>
+                                        <p class="text-xs text-text-secondary mt-0.5">Scaling toward multi-participant group calls, local community channels, creator discovery, and next-gen developer tools.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             7. BOLD CLOSING CTA & SUPPORT
+             ========================================================================== -->
+        <section class="py-16 sm:py-20 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-panel p-8 sm:p-12 text-center border border-hc-green/35 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-hc-green/10 via-transparent to-cyan-500/10 pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <span class="font-mono text-xs font-bold uppercase tracking-[0.26em] text-hc-green dark:text-hc-neon">
+                            BE PART OF THE JOURNEY
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-3 mb-4">
+                            We're Just Getting Started.
+                        </h2>
+                        <p class="text-sm sm:text-base text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">
+                            Have an ambitious idea, feedback on Haal Chaal, a collaboration proposal, or need support? Every single message sent to Velqur is read directly.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <a href="mailto:customerservice@velqur.in" class="btn-glow px-7 py-3.5 rounded-full font-bold text-sm sm:text-base inline-flex items-center gap-2.5 w-full sm:w-auto justify-center">
+                                <i class="fas fa-envelope"></i> customerservice@velqur.in
+                            </a>
+                            <a href="tools.html" class="px-7 py-3.5 rounded-full border border-border-glass-subtle bg-[var(--bg-surface)] hover:border-hc-green font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition w-full sm:w-auto justify-center">
+                                <i class="fas fa-rocket text-hc-green"></i> Explore Tools Hub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clean AdSense Display Slot -->
+                <div class="mt-10 text-center p-4 border border-dashed border-border-glass-subtle rounded-2xl text-text-secondary font-mono text-xs">
+                    <span class="block mb-2 opacity-70">SPONSORED ADVERTISEMENT</span>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-6277909939753506"
+                         data-ad-slot="auto"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= UNIFIED VELQUR FOOTER ================= -->
+    <footer class="border-t border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-text-secondary">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqAboutFoot" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqAboutFoot)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div>
+                    <p class="font-bold text-text-primary text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                    <p class="text-xs mt-0.5">
+                        Built with <i class="fa-solid fa-heart text-red-500"></i> in Unchahar, India by
+                        <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Home</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Privacy Policy</a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition">
+                    <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. UNIFIED DUAL THEME SYNC (`hc_theme`)
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(dark) {
+            htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            try { localStorage.setItem('hc_theme', dark ? 'dark' : 'light'); } catch (_) {}
+        }
+
+        let isDark = true;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : true;
+        } catch (_) {}
+        applyTheme(isDark);
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme(isDark);
+        });
+
+        /* ==========================================================================
+           2. INTERACTIVE 3D HOLOGRAPHIC VELQUR CARD PARALLAX
+           ========================================================================== */
+        const holoCard = document.getElementById('holoCard');
+        if (holoCard && window.matchMedia('(min-width: 1024px)').matches) {
+            holoCard.addEventListener('mousemove', (e) => {
+                const rect = holoCard.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) / 18;
+                const y = -(e.clientY - rect.top - rect.height / 2) / 18;
+                holoCard.style.transform = `rotateY(${x}deg) rotateX(${y}deg) scale(1.015)`;
+            });
+            holoCard.addEventListener('mouseleave', () => {
+                holoCard.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+            });
+        }
+
+        /* ==========================================================================
+           3. INTERACTIVE ARCHITECTURE BLUEPRINT INSPECTOR
+           ========================================================================== */
+        const ARCH_LAYERS = {
+            mobile: {
+                tag: 'LAYER 01 · MOBILE & NATIVE',
+                tagClass: 'bg-hc-green/15 text-hc-green dark:text-hc-neon',
+                title: 'Native-Grade Android Craftsmanship',
+                desc: 'Haal Chaal combines Flutter\'s fluid rendering engine with bespoke Android Kotlin bridges so system calls, Bluetooth headsets, gallery storage, and share sheets work like a native OS app across Android 8–16.',
+                bullets: [
+                    ['0ms Permanent Disk Cache', 'RAM-indexed local avatar & attachment storage renders chats on Frame 1 even offline.'],
+                    ['Android 12–16 AudioManager', 'Bluetooth SCO & wired-headset safe communication routing with ear-proximity screen-off.'],
+                    ['System Share Sheet', 'Native ACTION_SEND & SEND_MULTIPLE receiver for Gallery, Chrome, YouTube & Files.'],
+                    ['Built-In Media Editor', 'WYSIWYG crop, rotate, freehand draw, draggable text, video clip trimmer & View Once.']
+                ],
+                tags: ['Flutter', 'Dart', 'Android Kotlin', 'MediaStore API', 'Low-Latency Wi-Fi Lock', 'R8 Hardened']
+            },
+            webrtc: {
+                tag: 'LAYER 02 · CALLING ENGINE',
+                tagClass: 'bg-cyan-500/15 text-cyan-500',
+                title: 'Thermal-Cool HD WebRTC & Coturn',
+                desc: 'Built for real Indian 5G, 4G, and indoor Wi-Fi conditions. Our calling stack prioritizes rock-solid Opus FEC voice, cool device thermals, and glare-free network recovery.',
+                bullets: [
+                    ['24fps Thermal-Cool Video', '4-tier adaptive bitrate ladder keeps long video calls crisp while reducing ISP/codec heat.'],
+                    ['GPU Portrait Face Glow', 'Real-time 4x5 color-matrix presets (Natural, Studio, Warm, Off) brighten low-light faces cleanly.'],
+                    ['20s Reconnect Grace', 'Survives 4G↔5G switches and brief mobile drops with glare-free bidirectional ICE restarts.'],
+                    ['Seamless Voice → Video', 'Upgrade live voice calls to video mid-conversation without dropping the PeerConnection.']
+                ],
+                tags: ['Unified-Plan WebRTC', 'AWS EC2 Coturn', 'Opus FEC + DTX', 'DSCP QoS', 'Hardware AEC/NS']
+            },
+            cloud: {
+                tag: 'LAYER 03 · REAL-TIME CLOUD',
+                tagClass: 'bg-purple-500/15 text-purple-500',
+                title: 'Zero-Loss Real-Time Messaging Core',
+                desc: 'Engineered to guarantee zero lost and zero duplicate messages. Even if your phone goes completely offline, every message queues locally and synchronizes cleanly the moment signal returns.',
+                bullets: [
+                    ['Idempotent FIFO Outbox', 'Unique clientMsgId deduplication guarantees retries never create duplicate bubbles.'],
+                    ['Delta-Sync (`afterId`)', 'Reconnects pull only missed messages after your newest synced MongoDB ID.'],
+                    ['3-Tier Inline Reply', 'Notification replies route via Live Socket → Authenticated REST (auto JWT refresh) → Transient Socket.'],
+                    ['Data-Only FCM Pushes', 'Background notifications resolve saved phonebook names, circular DPs & double-tick acks.']
+                ],
+                tags: ['Node.js', 'Socket.IO', 'MongoDB Aggregation', 'Firebase FCM', 'JWT Refresh Rotation']
+            },
+            weblab: {
+                tag: 'LAYER 04 · BROWSER WEB LAB',
+                tagClass: 'bg-amber-500/15 text-amber-500',
+                title: 'Zero-Server Client-Side Web Utilities',
+                desc: 'Every utility on velqur.in runs directly inside your browser\'s CPU & GPU — delivering instant responsiveness while guaranteeing sensitive passwords, finances, and camera frames never leave your device.',
+                bullets: [
+                    ['WebGL + Web Workers', 'Interactive 3D Rubik\'s Cube with camera scanning and non-blocking Kociemba solving.'],
+                    ['Real-Time Market APIs', 'Direct Binance 24h Web/REST price tickers paired with Step-Up SIP compounding charts.'],
+                    ['Web Crypto CSPRNG', 'Hardware-grade browser entropy for passwords, JSON validation, and offline JWT inspection.'],
+                    ['Automated CI/CD Sync', 'GitHub Actions & live release APIs keep velqur.in & APK downloads synced automatically.']
+                ],
+                tags: ['Three.js WebGL', 'Web Workers', 'getUserMedia', 'Web Crypto API', 'Tailwind CSS', 'GitHub Actions']
+            }
+        };
+
+        function renderArchLayer(key) {
+            const data = ARCH_LAYERS[key];
+            if (!data) return;
+
+            document.querySelectorAll('#archTabs .arch-tab').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.layer === key);
+            });
+
+            const tagEl = document.getElementById('archLayerTag');
+            tagEl.textContent = data.tag;
+            tagEl.className = `font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${data.tagClass}`;
+
+            document.getElementById('archTitle').textContent = data.title;
+            document.getElementById('archDesc').textContent = data.desc;
+
+            document.getElementById('archBullets').innerHTML = data.bullets.map(([t, d]) => `
+                <div class="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-border-glass-subtle">
+                    <div class="font-bold text-sm text-text-primary mb-1 flex items-center gap-2">
+                        <i class="fas fa-check-circle text-hc-green text-xs"></i> ${t}
+                    </div>
+                    <p class="text-xs text-text-secondary leading-relaxed">${d}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('archTags').innerHTML = data.tags.map((tg) => `
+                <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full bg-[var(--bg-elevated)] border border-border-glass-subtle text-text-secondary">${tg}</span>
+            `).join('');
+        }
+
+        document.getElementById('archTabs').addEventListener('click', (e) => {
+            const tab = e.target.closest('.arch-tab');
+            if (tab) renderArchLayer(tab.dataset.layer);
+        });
+        renderArchLayer('mobile');
+
+        /* ==========================================================================
+           4. AUTO-SYNC LIVE GITHUB RELEASE BADGE FOR HAAL CHAAL
+           ========================================================================== */
+        (async function syncLiveReleaseBadge() {
+            try {
+                const res = await fetch('https://api.github.com/repos/ankitucr/haalchaal-apk/releases/latest');
+                if (!res.ok) return;
+                const rel = await res.json();
+                if (rel && rel.tag_name) {
+                    const pill = document.getElementById('liveReleasePill');
+                    const uniTag = document.getElementById('universeVersionTag');
+                    if (pill) pill.textContent = `HAAL CHAAL ${rel.tag_name}`;
+                    if (uniTag) uniTag.textContent = `${rel.tag_name} Deployed Live`;
+                }
+            } catch (_) {}
+        })();
+
+        /* ==========================================================================
+           5. INTERACTIVE CONSTELLATION / SIGNAL MESH CANVAS
+           ========================================================================== */
+        const canvas = document.getElementById('signalCanvas');
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+        let mouse = { x: -9999, y: -9999 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initNodes();
+        }
+
+        function initNodes() {
+            const count = window.innerWidth < 768 ? 22 : 48;
+            nodes = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                r: Math.random() * 1.8 + 0.9
+            }));
+        }
+
+        window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+        window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function animateMesh() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const dark = htmlEl.getAttribute('data-theme') === 'dark';
+            const dotColor = dark ? 'rgba(0, 230, 118, 0.50)' : 'rgba(0, 168, 89, 0.35)';
+            const lineBase = dark ? '0, 230, 118' : '0, 168, 89';
+
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                a.x += a.vx;
+                a.y += a.vy;
+                if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+                if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+                ctx.fillStyle = dotColor;
+                ctx.beginPath();
+                ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 135) {
+                        const alpha = (1 - dist / 135) * (dark ? 0.16 : 0.11);
+                        ctx.strokeStyle = `rgba(${lineBase}, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                }
+
+                const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+                if (mDist < 160) {
+                    const alpha = (1 - mDist / 160) * 0.28;
+                    ctx.strokeStyle = `rgba(6, 182, 212, ${alpha.toFixed(3)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+            }
+            requestAnimationFrame(animateMesh);
+        }
+        animateMesh();
+    </script>
 </body>
 </html>
