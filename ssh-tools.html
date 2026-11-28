@@ -1,161 +1,434 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- 🚀 SEO Meta Tags -->
-    <title>230+ Terminal & SSH Commands Cheat Sheet 2026 | Linux, Docker, Git, DB | Velqur</title>
-    <meta name="description" content="The ultimate terminal & SSH cheat sheet: 230+ commands for Linux, SSH, Git, Docker, Kubernetes, MySQL, PostgreSQL, MongoDB, Redis, npm, pip, cron, systemd, and more. Copy-paste ready, searchable, free.">
-    <meta name="keywords" content="terminal commands cheat sheet, ssh cheat sheet, linux commands, docker commands, git commands, kubectl commands, mysql commands, postgresql commands, npm commands, pip commands, vim commands, mobile terminal SSH commands, direct server control secure shell, local database sync scripts, backend data controller troubleshoot">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="Velqur">
-    <link rel="canonical" href="https://www.velqur.in/terminal-ssh-cheatsheet.html">
+    <!-- Primary SEO Meta Tags (Fixed Canonical URL matching velqur.in/sitemap.xml) -->
+    <title>230+ Terminal &amp; SSH Commands Cheat Sheet 2026 — Linux, Docker, Git, K8s &amp; DB | Velqur</title>
+    <meta name="description" content="Searchable, copy-paste ready cheat sheet with 230+ essential commands for Linux, SSH, Git, Docker, Kubernetes, MySQL, PostgreSQL, MongoDB, Redis, npm, pip, systemd, ufw firewall, and Vim — 100% free by Velqur.">
+    <meta name="keywords" content="terminal commands cheat sheet, SSH commands cheat sheet, Linux commands reference, Docker commands, Git commands, kubectl Kubernetes commands, MySQL PostgreSQL commands, MongoDB Redis CLI, mobile SSH terminal commands, Velqur Tools">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#00A859">
+    <link rel="canonical" href="https://velqur.in/ssh-tools">
 
-    <!-- Open Graph -->
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
+
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="article">
-    <meta property="og:title" content="230+ Terminal & SSH Commands Cheat Sheet | Velqur">
-    <meta property="og:description" content="Every terminal command a developer actually needs — Linux, SSH, Git, Docker, Kubernetes, databases and more. Searchable & copy-paste ready.">
-    <meta property="og:url" content="https://www.velqur.in/terminal-ssh-cheatsheet.html">
-    <meta property="og:site_name" content="Velqur">
+    <meta property="og:site_name" content="Velqur Tools">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://velqur.in/ssh-tools">
+    <meta property="og:title" content="230+ Terminal &amp; SSH Commands Cheat Sheet | Velqur">
+    <meta property="og:description" content="Every terminal command developers actually reach for — Linux, SSH, Git, Docker, Kubernetes, MySQL, PostgreSQL, Redis, and more. Searchable &amp; 1-tap copy.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="230+ Terminal & SSH Commands Cheat Sheet | Velqur">
-    <meta name="twitter:description" content="Searchable, copy-paste ready terminal cheat sheet — Linux, SSH, Docker, Git, Kubernetes, databases & more.">
+    <meta name="twitter:title" content="230+ Terminal &amp; SSH Commands Cheat Sheet | Velqur">
+    <meta name="twitter:description" content="Searchable, copy-ready Linux, SSH, Docker, Git, Kubernetes &amp; Database command cheat sheet with bookmarks.">
+    <meta name="twitter:image" content="https://velqur.in/icon.png">
 
-    <!-- 💰 Google AdSense Code -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-    <!-- JSON-LD structured data for SEO -->
+    <!-- Structured Data (JSON-LD Breadcrumb + TechArticle + FAQPage) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "headline": "230+ Terminal & SSH Commands Cheat Sheet",
-      "description": "A categorized, searchable reference of terminal, SSH, Git, Docker, Kubernetes and database commands for developers.",
-      "author": { "@type": "Organization", "name": "Velqur" },
-      "publisher": { "@type": "Organization", "name": "Velqur" },
-      "dateModified": "2026-08-18"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "How do I connect to a cloud server using SSH?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use ssh -i ~/.ssh/your_key.pem user@server-ip -p port. Make sure your private key file has permissions set to 600 before connecting." }
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Velqur Home", "item": "https://velqur.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools Hub", "item": "https://velqur.in/tools" },
+            { "@type": "ListItem", "position": 3, "name": "Terminal & SSH Cheat Sheet", "item": "https://velqur.in/ssh-tools" }
+          ]
         },
         {
-          "@type": "Question",
-          "name": "How do I copy files between local and remote servers?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use scp for one-off transfers (scp file.txt user@host:/path/) or rsync -avz for incremental, resumable syncs." }
+          "@type": "TechArticle",
+          "headline": "230+ Terminal & SSH Commands Cheat Sheet",
+          "url": "https://velqur.in/ssh-tools",
+          "description": "A categorized, searchable reference of 230+ Linux, SSH, Git, Docker, Kubernetes, systemd, firewall, and database commands for developers and sysadmins.",
+          "author": { "@type": "Person", "name": "Ankit Shrivastav" },
+          "publisher": { "@type": "Organization", "name": "Velqur", "url": "https://velqur.in/" },
+          "dateModified": "2026-11-28"
         },
         {
-          "@type": "Question",
-          "name": "What is the difference between kill and kill -9?",
-          "acceptedAnswer": { "@type": "Answer", "text": "kill sends a graceful termination signal (SIGTERM) that a process can catch and clean up after. kill -9 sends SIGKILL, which force-stops the process immediately with no cleanup." }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I safely back up a MySQL or PostgreSQL database?",
-          "acceptedAnswer": { "@type": "Answer", "text": "For MySQL use mysqldump -u root -p dbname > backup.sql. For PostgreSQL use pg_dump dbname > backup.sql. Store backups off-server and test restores periodically." }
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I connect to a cloud server using SSH?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Use ssh -i ~/.ssh/your_key.pem user@server-ip -p port. Ensure your private key file permissions are set to 600 using chmod 600 ~/.ssh/your_key.pem before connecting." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I copy files between local and remote servers?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Use scp for quick one-off transfers (scp file.txt user@host:/path/) or rsync -avz -e ssh for incremental, compressed, resumable folder syncs." }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between kill and kill -9?",
+              "acceptedAnswer": { "@type": "Answer", "text": "kill sends SIGTERM, allowing a process to close connections and clean up gracefully. kill -9 sends SIGKILL, terminating the process immediately with zero cleanup." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I safely back up a MySQL or PostgreSQL database?",
+              "acceptedAnswer": { "@type": "Answer", "text": "For MySQL run mysqldump -u root -p dbname > backup.sql. For PostgreSQL run pg_dump dbname > backup.sql. Always store backups off-server and verify restores regularly." }
+            }
+          ]
         }
       ]
     }
     </script>
 
+    <!-- Google AdSense Code -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        'hc-green': 'var(--hc-green)',
+                        'hc-neon': 'var(--hc-neon)',
+                        'text-primary': 'var(--text-primary)',
+                        'text-secondary': 'var(--text-secondary)',
+                        'border-glass-subtle': 'var(--border-glass-subtle)'
+                    }
+                }
+            }
+        };
+    </script>
+
     <style>
-        body { background-color: #050505; }
-        .glow-purple { box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
-        .glow-green { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-        .terminal-window { background-color: #0a0a0a; border: 1px solid #1f2937; border-radius: 0.5rem; overflow: hidden; scroll-margin-top: 90px; }
-        .terminal-header { background-color: #111827; padding: 8px 16px; display: flex; align-items: center; border-bottom: 1px solid #1f2937; }
+        /* ==========================================================================
+           DUAL THEME TOKENS (Synced with Velqur `hc_theme`)
+           ========================================================================== */
+        :root {
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+            --accent: #9333EA;
+            --bg-page: #F4F9F6;
+            --bg-surface: #FFFFFF;
+            --bg-input: #EFF4F1;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.94);
+            --border-glass-subtle: rgba(17, 27, 33, 0.10);
+            --text-primary: #111B21;
+            --text-secondary: #54656F;
+            --term-bg: #FFFFFF;
+            --term-header: #F1F5F9;
+            --term-code-bg: #F8FAFC;
+            --term-code: #047857;
+            --term-comment: #64748B;
+            --shadow-card: 0 18px 36px -14px rgba(17, 27, 33, 0.10);
+        }
+
+        [data-theme="dark"] {
+            --accent: #A855F7;
+            --bg-page: #05070B;
+            --bg-surface: #0C1118;
+            --bg-input: #090D13;
+            --bg-glass: rgba(12, 17, 24, 0.85);
+            --bg-glass-heavy: rgba(6, 9, 14, 0.94);
+            --border-glass-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --term-bg: #0A0E14;
+            --term-header: #111824;
+            --term-code-bg: rgba(0, 0, 0, 0.35);
+            --term-code: #34D399;
+            --term-comment: #64748B;
+            --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.88);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.38s ease, color 0.38s ease;
+            overflow-x: hidden;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.42;
+        }
+        .orb-1 { width: 42vw; height: 42vw; background: rgba(168, 85, 247, 0.18); top: -12%; left: -8%; }
+        .orb-2 { width: 38vw; height: 38vw; background: rgba(0, 168, 89, 0.15); bottom: -8%; right: -6%; }
+
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-card);
+            border-radius: 22px;
+        }
+
+        /* Terminal Window Card */
+        .terminal-window {
+            background-color: var(--term-bg);
+            border: 1px solid var(--border-glass-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            scroll-margin-top: 90px;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.22s ease, transform 0.22s ease;
+        }
+        .terminal-window:hover {
+            border-color: rgba(168, 85, 247, 0.45);
+        }
+        .terminal-header {
+            background-color: var(--term-header);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-glass-subtle);
+        }
         .terminal-dots { display: flex; gap: 6px; }
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .dot-red { background-color: #ef4444; }
-        .dot-yellow { background-color: #f59e0b; }
-        .dot-green { background-color: #10b981; }
-        .terminal-body::-webkit-scrollbar { width: 6px; }
-        .terminal-body::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot-red { background-color: #EF4444; }
+        .dot-yellow { background-color: #F59E0B; }
+        .dot-green { background-color: #10B981; }
+
+        .terminal-body::-webkit-scrollbar { width: 5px; }
+        .terminal-body::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 4px; }
+
+        .cmd-code-box {
+            background: var(--term-code-bg);
+            border: 1px solid var(--border-glass-subtle);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .cmd-code-text { color: var(--term-code); }
+        .cmd-comment-text { color: var(--term-comment); }
+
+        .level-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .level-Beginner { background: rgba(16, 185, 129, 0.14); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.30); }
+        .level-Intermediate { background: rgba(245, 158, 11, 0.14); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.30); }
+        .level-Advanced { background: rgba(239, 68, 68, 0.14); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.30); }
+
+        .filter-chip {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border-glass-subtle);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .filter-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+        .filter-chip.active {
+            background: linear-gradient(135deg, #9333EA, #7E22CE);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 8px 18px -6px rgba(147, 51, 234, 0.55);
+        }
+
+        .toc-pill {
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border-glass-subtle);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            transition: all 0.18s ease;
+        }
+        .toc-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
         .cursor-blink { animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
-        .cmd-row:last-child { margin-bottom: 0 !important; }
-        .level-badge { font-size: 10px; padding: 2px 8px; border-radius: 9999px; letter-spacing: 0.05em; }
-        .level-Beginner { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
-        .level-Intermediate { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-        .level-Advanced { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-        .toc-link:hover { color: #a855f7; }
-        ::selection { background: rgba(168,85,247,0.4); }
-        @media (prefers-reduced-motion: reduce) { .cursor-blink, #typewriter { animation: none !important; } }
+
+        .theme-switch {
+            width: 56px; height: 30px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 3px; cursor: pointer;
+        }
+        .theme-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px);
+            background: #1B2831;
+            color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cursor-blink { animation: none !important; }
+        }
     </style>
 </head>
-<body class="text-gray-300 font-sans antialiased">
+<body class="antialiased">
 
-    <!-- Navbar -->
-    <nav class="border-b border-gray-900 bg-black/80 backdrop-blur-md p-4 sticky top-0 z-50 shadow-lg">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="tools.html" class="text-xl font-bold text-green-500 hover:text-green-400 transition"><i class="fas fa-arrow-left mr-2"></i> Back to Tools</a>
-            <span class="text-purple-500 text-sm font-mono tracking-widest hidden sm:inline"><i class="fas fa-terminal mr-1"></i> ROOT ACCESS</span>
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- ================= UNIFIED VELQUR HEADER ================= -->
+    <header class="sticky top-0 z-50 border-b border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg viewBox="0 0 64 64" class="w-9 h-9 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqSshNav" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqSshNav)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight block">Velqur</span>
+                    <span class="text-[9.5px] font-bold tracking-[0.22em] uppercase text-purple-500">SSH &amp; Terminal</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-text-primary transition">Haal Chaal</a>
+                <a href="tools.html" class="hover:text-text-primary transition">Tools Hub</a>
+                <a href="#terminal-grid" class="text-purple-500 font-bold">230+ Commands</a>
+                <a href="#faq" class="hover:text-text-primary transition">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="tools.html" class="text-xs font-bold px-3 py-2 rounded-xl bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/25 hover:bg-hc-green hover:text-white transition">
+                    <i class="fas fa-arrow-left mr-1"></i>Tools
+                </a>
+                <button type="button" id="themeBtn" class="theme-switch" aria-label="Toggle Light and Dark Theme">
+                    <div class="theme-thumb"><i class="fas fa-moon" id="themeIcon"></i></div>
+                </button>
+            </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Content -->
-    <main class="max-w-6xl mx-auto p-6 py-12">
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-9 sm:py-12">
 
         <!-- Hero -->
-        <header class="text-center mb-12">
-            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4 font-mono">
-                > <span id="typewriter" class="text-purple-500"></span><span class="cursor-blink text-purple-500">_</span>
+        <header class="text-center max-w-3xl mx-auto mb-9">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/12 border border-purple-500/30 text-purple-500 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+                <i class="fas fa-terminal"></i> ROOT ACCESS · 24 CATEGORIES · PRESS "/" TO SEARCH
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold font-mono tracking-tight mb-4">
+                <span class="text-text-secondary">&gt;</span> <span id="typewriter" class="text-purple-500"></span><span class="cursor-blink text-purple-500">_</span>
             </h1>
-            <p class="text-gray-400 max-w-2xl mx-auto text-lg mt-4">Bypass the GUI. <span id="cmd-count" class="text-green-400 font-mono">230+</span> direct server control commands — SSH, Git, Docker, Kubernetes, databases, and cloud instance troubleshooting, all in one searchable reference.</p>
+
+            <p class="text-text-secondary text-sm sm:text-base leading-relaxed">
+                Bypass the GUI. <strong id="cmd-count" class="text-hc-green dark:text-hc-neon font-mono">230+</strong> direct server control commands for Linux, SSH, Git, Docker, Kubernetes, MySQL, PostgreSQL, MongoDB, Redis, and systemd — searchable, bookmarkable, and 1-tap copy ready.
+            </p>
         </header>
 
-        <!-- Intro copy for SEO / dwell time -->
-        <section class="max-w-3xl mx-auto mb-10 text-gray-400 text-sm leading-relaxed">
-            <p>Whether you're SSH-ing into a cloud instance from your phone, syncing a local database, or debugging a production server at 2 AM, this page collects the terminal commands developers actually reach for — organized by category, tagged by difficulty, and ready to copy with one tap. Bookmark it; it's built to be your default reference instead of re-Googling the same <code class="text-green-400">tar</code> flags every time.</p>
+        <!-- Search Bar & Difficulty / Saved Filters -->
+        <section class="max-w-3xl mx-auto mb-8 space-y-4">
+            <div class="relative">
+                <i class="fas fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary text-sm"></i>
+                <input id="cmd-search" type="text" placeholder="Search commands or keywords... e.g. 'docker', 'ssh key', 'grep', 'postgres', 'ufw'"
+                       class="w-full bg-[var(--bg-surface)] border border-border-glass-subtle rounded-2xl py-3.5 pl-11 pr-20 font-mono text-sm text-text-primary focus:outline-none focus:border-purple-500 shadow-lg transition">
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                    <button id="clearSearchBtn" type="button" class="hidden text-text-secondary hover:text-text-primary p-1" aria-label="Clear search">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                    <kbd class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold text-text-secondary bg-[var(--bg-input)] border border-border-glass-subtle rounded-md">/</kbd>
+                </div>
+            </div>
+
+            <!-- Difficulty & Bookmarks Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2" id="levelFilterBar" role="tablist" aria-label="Filter commands by difficulty">
+                <button type="button" class="filter-chip active" data-level="all">All Levels</button>
+                <button type="button" class="filter-chip" data-level="Beginner">Beginner</button>
+                <button type="button" class="filter-chip" data-level="Intermediate">Intermediate</button>
+                <button type="button" class="filter-chip" data-level="Advanced">Advanced</button>
+                <button type="button" class="filter-chip" data-level="saved">
+                    <i class="fas fa-star text-amber-400 mr-1"></i>Saved (<span id="savedCountBadge">0</span>)
+                </button>
+            </div>
+
+            <p id="search-result-count" class="text-center text-xs text-text-secondary font-mono min-h-[16px]"></p>
         </section>
 
-        <!-- Search -->
-        <div class="max-w-2xl mx-auto mb-10">
-            <div class="relative">
-                <i class="fas fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-600"></i>
-                <input id="cmd-search" type="text" placeholder="Search commands... e.g. 'docker', 'ssh key', 'grep'"
-                    class="w-full bg-gray-900 border border-gray-800 rounded-lg py-3 pl-11 pr-4 font-mono text-sm text-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 placeholder-gray-600">
-            </div>
-            <p id="search-result-count" class="text-xs text-gray-600 mt-2 font-mono"></p>
-        </div>
+        <!-- Category Jump TOC -->
+        <nav id="toc" aria-label="Command categories" class="max-w-5xl mx-auto mb-10 flex flex-wrap gap-2 justify-center"></nav>
 
-        <!-- Table of contents -->
-        <nav id="toc" aria-label="Command categories" class="max-w-4xl mx-auto mb-16 flex flex-wrap gap-2 justify-center"></nav>
-
-        <!-- AdSense Display Space -->
-        <div class="mb-16 text-center p-4 border border-dashed border-gray-800 bg-gray-900/50 rounded-xl text-gray-600 font-mono text-sm">
-            <span>/* ADVERTISEMENT BLOCK */</span>
-            <ins class="adsbygoogle mt-2"
+        <!-- Top AdSense Display Slot -->
+        <div class="mb-10 text-center p-4 border border-dashed border-border-glass-subtle bg-[var(--bg-surface)]/50 rounded-2xl text-text-secondary font-mono text-xs">
+            <span class="block mb-2 opacity-70">/* SPONSORED ADVERTISEMENT */</span>
+            <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-client="ca-pub-6277909939753506"
                  data-ad-slot="auto"
                  data-ad-format="auto"
                  data-full-width-responsive="true"></ins>
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <!-- Inline Copy Toast -->
+        <div id="copyToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold shadow-2xl">
+            <i class="fas fa-check mr-1.5"></i> Command copied to clipboard!
         </div>
 
         <!-- Terminal Grids: rendered by JS -->
-        <div id="terminal-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+        <div id="terminal-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
 
-        <p id="no-results" class="hidden text-center text-gray-600 font-mono py-16">No commands match your search. Try another keyword.</p>
+        <!-- No Results State -->
+        <div id="no-results" class="hidden text-center py-16 glass-panel my-6">
+            <i class="fas fa-terminal text-3xl text-purple-500 mb-3"></i>
+            <p id="no-results-msg" class="font-mono text-sm text-text-secondary mb-4">No commands match your search. Try another keyword.</p>
+            <button type="button" onclick="resetAllFilters()" class="px-5 py-2 rounded-full bg-purple-600 text-white text-xs font-bold">Reset Filters</button>
+        </div>
 
-        <!-- Mid-content AdSense slot -->
-        <div class="mt-16 text-center p-4 border border-dashed border-gray-800 bg-gray-900/50 rounded-xl text-gray-600 font-mono text-sm">
-            <span>/* ADVERTISEMENT BLOCK */</span>
-            <ins class="adsbygoogle mt-2"
+        <!-- Mid-Content AdSense Display Slot -->
+        <div class="mt-12 text-center p-4 border border-dashed border-border-glass-subtle bg-[var(--bg-surface)]/50 rounded-2xl text-text-secondary font-mono text-xs">
+            <span class="block mb-2 opacity-70">/* SPONSORED ADVERTISEMENT */</span>
+            <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-client="ca-pub-6277909939753506"
                  data-ad-slot="auto"
@@ -164,61 +437,98 @@
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
 
-        <!-- FAQ section for SEO + engagement -->
-        <section class="max-w-3xl mx-auto mt-20" aria-label="Frequently asked questions">
-            <h2 class="text-2xl font-bold text-white mb-6 font-mono">// Frequently Asked Questions</h2>
-            <div class="space-y-3" id="faq-list"></div>
-        </section>
+        <!-- FAQ & Editorial Guide (SEO) -->
+        <section id="faq" class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div class="lg:col-span-6 glass-panel p-6 sm:p-8">
+                <h2 class="text-2xl font-bold font-mono mb-4">// Frequently Asked Questions</h2>
+                <div class="space-y-3" id="faq-list"></div>
+            </div>
 
-        <!-- ================= ABOUT THIS CHEAT SHEET (SEO) ================= -->
-        <section class="max-w-4xl mx-auto mt-20 bg-gray-900 border border-gray-800 rounded-2xl p-8 shadow-xl" aria-label="About the Terminal & SSH Commands Cheat Sheet">
-            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 font-mono">// The Ultimate Terminal & SSH Reference</h2>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                Welcome to the <strong>Velqur Terminal & SSH Cheat Sheet</strong>, meticulously curated by <span class="text-purple-500 font-semibold">Ankit Shrivastav</span>. This page is designed to be the ultimate reference guide for developers, system administrators, and backend engineers. Whether you are managing cloud instances via <em>mobile SSH terminal commands</em>, debugging server logs, or executing <em>local database sync scripts</em>, this comprehensive list has you covered.
-            </p>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                We have compiled over 230+ highly practical commands covering everything from core <strong>Linux system operations</strong> and file management to advanced <strong>Docker containerization</strong>, <strong>Kubernetes (kubectl)</strong> orchestration, and <strong>Git version control</strong>. We also included specialized commands for managing databases like MySQL, PostgreSQL, and MongoDB directly from the command line.
-            </p>
-            <p class="text-gray-400 text-sm leading-relaxed">
-                Stop memorizing complex flags and syntax. Use our instant search feature to find exactly what you need—whether it's a <em>backend data controller troubleshoot</em> command, a firewall rule, or a cron job schedule—and copy it with a single click. Bookmark this page to turbocharge your daily development workflow and server management tasks.
-            </p>
+            <div class="lg:col-span-6 glass-panel p-6 sm:p-8" aria-label="About the Terminal & SSH Cheat Sheet">
+                <h2 class="text-2xl font-bold font-mono mb-4">// Built for Real Production Work</h2>
+                <p class="text-text-secondary text-sm leading-relaxed mb-4">
+                    The <strong class="text-text-primary">Velqur Terminal &amp; SSH Cheat Sheet</strong> is curated by <strong class="text-purple-500">Ankit Shrivastav</strong> as an instant, zero-bloat reference for backend engineers, DevOps teams, and solo builders. Whether you are managing AWS EC2 instances via mobile SSH, checking Nginx and systemd journals, or running live database dumps at 2 AM, every command here is verified and copy-ready.
+                </p>
+                <p class="text-text-secondary text-sm leading-relaxed">
+                    Use the <strong class="text-text-primary">Star (★)</strong> icon next to any command to save your personal daily toolkit privately inside your browser, filter by Beginner / Intermediate / Advanced difficulty, or press <kbd class="px-1.5 py-0.5 text-xs font-mono bg-[var(--bg-input)] border border-border-glass-subtle rounded">/</kbd> anytime to search across all 230+ entries instantly.
+                </p>
+            </div>
         </section>
 
     </main>
 
-    <!-- ==========================================================================
-         FOOTER SECTION (Legal & Contact - Terminal Hacker Theme)
-         ========================================================================== -->
-    <footer class="relative z-50 mt-10 border-t border-gray-900 bg-[#050505] pb-4">
-        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            
-            <!-- Left: Copyright & Founder -->
-            <div class="text-center md:text-left text-sm text-gray-500 font-mono">
-                <p class="font-bold text-gray-300 mb-1 text-lg">
-                    &copy; 2026 Velqur. All rights reserved.
-                </p>
-                <p class="mt-1">
-                    Built with <i class="fa-solid fa-heart text-red-500"></i> by 
-                    <span class="font-bold text-purple-500">Ankit Shrivastav</span> 
-                    <span class="text-xs ml-1 opacity-80">(Founder & Developer)</span>
-                </p>
-            </div>
+    <!-- Floating Back-to-Top Button -->
+    <button type="button" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+            class="fixed bottom-6 right-5 z-40 hidden w-11 h-11 rounded-full bg-purple-600 text-white shadow-xl hover:bg-purple-500 transition flex items-center justify-center"
+            aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
 
-            <!-- Right: Legal Links & Contact -->
-            <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-500 font-mono">
-                <a href="about.html" class="hover:text-purple-400 transition-colors duration-300">About Us</a>
-                <a href="privacy.html" class="hover:text-purple-400 transition-colors duration-300">Privacy Policy</a>
-                <a href="mailto:customerservice@velqur.in" class="hover:text-purple-400 transition-colors duration-300">
-                    <i class="fa-solid fa-envelope mr-1"></i> customerservice@velqur.in
+    <!-- ================= UNIFIED VELQUR FOOTER ================= -->
+    <footer class="mt-12 border-t border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-text-secondary">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqSshFoot" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqSshFoot)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div>
+                    <p class="font-bold text-text-primary text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                    <p class="text-xs mt-0.5">
+                        Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                        <span class="font-bold text-purple-500">Ankit Shrivastav</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Home</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Privacy Policy</a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition">
+                    <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
                 </a>
             </div>
         </div>
     </footer>
 
     <script>
-        // ---------------------------------------------------------------
-        // Command data — categorized, tagged by difficulty
-        // ---------------------------------------------------------------
+        /* ==========================================================================
+           1. UNIFIED DUAL THEME SYNC (`hc_theme`)
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(dark) {
+            htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            try { localStorage.setItem('hc_theme', dark ? 'dark' : 'light'); } catch (_) {}
+        }
+
+        let isDark = true;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : true;
+        } catch (_) {}
+        applyTheme(isDark);
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme(isDark);
+        });
+
+        /* ==========================================================================
+           2. COMPLETE 24-CATEGORY, 231-COMMAND REFERENCE DATASET
+           ========================================================================== */
         const categories = [
           { id:"basic-nav", title:"Basic Navigation", icon:"fas fa-compass", level:"Beginner", prompt:"user@local:~",
             commands:[
@@ -525,123 +835,288 @@
             ]}
         ];
 
-        // ---------------------------------------------------------------
-        // Render
-        // ---------------------------------------------------------------
+        /* ==========================================================================
+           3. STATE, BOOKMARKS & RENDERING
+           ========================================================================== */
+        const SAVED_KEY = 'velqur_ssh_saved_cmds_v1';
+        let savedCmds = new Set();
+        try {
+            const raw = localStorage.getItem(SAVED_KEY);
+            if (raw) savedCmds = new Set(JSON.parse(raw) || []);
+        } catch (_) {}
+
+        let activeLevel = 'all';
+
         const grid = document.getElementById('terminal-grid');
         const toc = document.getElementById('toc');
-        const totalCmds = categories.reduce((n,c) => n + c.commands.length, 0);
-        document.getElementById('cmd-count').textContent = totalCmds + '+';
-
-        function escapeHtml(str){
-            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-        }
-
-        categories.forEach((cat, idx) => {
-            // TOC pill
-            const a = document.createElement('a');
-            a.href = '#' + cat.id;
-            a.className = 'toc-link text-xs font-mono px-3 py-1.5 rounded-full border border-gray-800 bg-gray-900 text-gray-400 hover:border-purple-500 transition';
-            a.textContent = cat.title;
-            toc.appendChild(a);
-
-            // Card
-            const card = document.createElement('article');
-            card.id = cat.id;
-            card.className = 'terminal-window transition-all hover:border-purple-500 category-card' + (idx % 5 === 0 ? ' lg:col-span-2' : '');
-            card.dataset.category = cat.id;
-
-            const cmdRows = cat.commands.map(([comment, cmd]) => `
-                <div class="cmd-row mb-5 group" data-comment="${escapeHtml(comment.toLowerCase())}" data-cmd="${escapeHtml(cmd.toLowerCase())}">
-                    <p class="text-gray-500 mb-1.5 text-xs">/* ${escapeHtml(comment)} */</p>
-                    <div class="flex justify-between items-start gap-3">
-                        <code class="text-green-400 break-all text-sm">${escapeHtml(cmd)}</code>
-                        <button class="copy-btn shrink-0 text-gray-500 hover:text-purple-400 transition" data-clip="${escapeHtml(cmd)}" aria-label="Copy command">
-                            <i class="fas fa-copy"></i>
-                        </button>
-                    </div>
-                </div>`).join('');
-
-            card.innerHTML = `
-                <div class="terminal-header justify-between">
-                    <div class="terminal-dots">
-                        <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="level-badge level-${cat.level}">${cat.level}</span>
-                        <span class="text-xs text-gray-400 font-mono"><i class="${cat.icon} mr-1"></i>${cat.prompt}</span>
-                    </div>
-                </div>
-                <h2 class="text-sm font-bold text-white px-5 pt-4 font-mono tracking-wide">${cat.title}</h2>
-                <div class="terminal-body p-5 pt-3 font-mono text-sm max-h-80 overflow-y-auto">${cmdRows}</div>
-            `;
-            grid.appendChild(card);
-        });
-
-        // Copy handling via delegation
-        document.addEventListener('click', (e) => {
-            const btn = e.target.closest('.copy-btn');
-            if (!btn) return;
-            navigator.clipboard.writeText(btn.dataset.clip).then(() => {
-                const original = btn.innerHTML;
-                btn.innerHTML = '<span class="text-xs font-bold text-white bg-green-600 px-2 py-1 rounded">COPIED</span>';
-                setTimeout(() => { btn.innerHTML = original; }, 1500);
-            });
-        });
-
-        // Live search / filter
         const searchInput = document.getElementById('cmd-search');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
         const resultCount = document.getElementById('search-result-count');
         const noResults = document.getElementById('no-results');
+        const noResultsMsg = document.getElementById('no-results-msg');
+        const savedCountBadge = document.getElementById('savedCountBadge');
 
-        searchInput.addEventListener('input', () => {
-            const q = searchInput.value.trim().toLowerCase();
-            let visibleCmds = 0;
-            document.querySelectorAll('.category-card').forEach(card => {
-                let anyVisible = false;
-                card.querySelectorAll('.cmd-row').forEach(row => {
-                    const match = !q || row.dataset.comment.includes(q) || row.dataset.cmd.includes(q);
-                    row.style.display = match ? '' : 'none';
-                    if (match) { anyVisible = true; visibleCmds++; }
-                });
-                card.style.display = anyVisible ? '' : 'none';
+        const totalCmds = categories.reduce((n, c) => n + c.commands.length, 0);
+        document.getElementById('cmd-count').textContent = `${totalCmds}+`;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function updateSavedCountUI() {
+            savedCountBadge.textContent = savedCmds.size;
+        }
+
+        function persistSavedCmds() {
+            try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedCmds])); } catch (_) {}
+            updateSavedCountUI();
+        }
+
+        function renderAll() {
+            toc.innerHTML = '';
+            grid.innerHTML = '';
+
+            categories.forEach((cat, idx) => {
+                // TOC Pill
+                const a = document.createElement('a');
+                a.href = '#' + cat.id;
+                a.className = 'toc-pill';
+                a.dataset.level = cat.level;
+                a.textContent = `${cat.title} (${cat.commands.length})`;
+                toc.appendChild(a);
+
+                // Terminal Card
+                const card = document.createElement('article');
+                card.id = cat.id;
+                card.className = 'terminal-window category-card' + (idx % 5 === 0 ? ' lg:col-span-2' : '');
+                card.dataset.category = cat.id;
+                card.dataset.level = cat.level;
+
+                const cmdRows = cat.commands.map(([comment, cmd]) => {
+                    const isStarred = savedCmds.has(cmd);
+                    return `
+                    <div class="cmd-row mb-4 last:mb-0" data-comment="${escapeHtml(comment.toLowerCase())}" data-cmd="${escapeHtml(cmd.toLowerCase())}" data-raw="${escapeHtml(cmd)}">
+                        <p class="cmd-comment-text mb-1 text-[11.5px] font-mono">/* ${escapeHtml(comment)} */</p>
+                        <div class="cmd-code-box">
+                            <code class="cmd-code-text break-all text-xs sm:text-[13px] font-mono font-medium select-all">${escapeHtml(cmd)}</code>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" class="star-btn p-1.5 rounded-lg hover:bg-amber-500/15 transition ${isStarred ? 'text-amber-400' : 'text-text-secondary'}" data-cmd="${escapeHtml(cmd)}" title="Bookmark command" aria-label="Bookmark command">
+                                    <i class="${isStarred ? 'fas' : 'far'} fa-star text-xs"></i>
+                                </button>
+                                <button type="button" class="copy-btn p-1.5 rounded-lg hover:bg-purple-500/15 text-text-secondary hover:text-purple-400 transition" data-clip="${escapeHtml(cmd)}" title="Copy command" aria-label="Copy command">
+                                    <i class="fas fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="terminal-header">
+                        <div class="flex items-center gap-3">
+                            <div class="terminal-dots">
+                                <div class="dot dot-red"></div>
+                                <div class="dot dot-yellow"></div>
+                                <div class="dot dot-green"></div>
+                            </div>
+                            <h2 class="text-xs sm:text-sm font-bold text-text-primary font-mono tracking-wide">${escapeHtml(cat.title)}</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="level-badge level-${cat.level}">${cat.level}</span>
+                            <span class="hidden sm:inline text-[11px] text-text-secondary font-mono"><i class="${cat.icon} mr-1 text-purple-400"></i>${escapeHtml(cat.prompt)}</span>
+                        </div>
+                    </div>
+                    <div class="terminal-body p-4 sm:p-5 max-h-80 overflow-y-auto">${cmdRows}</div>
+                `;
+                grid.appendChild(card);
             });
-            if (q) {
-                resultCount.textContent = visibleCmds + ' command' + (visibleCmds === 1 ? '' : 's') + ' found';
-                noResults.classList.toggle('hidden', visibleCmds !== 0);
+
+            updateSavedCountUI();
+        }
+
+        /* ==========================================================================
+           4. FILTERING, SEARCH, COPY & BOOKMARK HANDLERS
+           ========================================================================== */
+        function applyFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            clearSearchBtn.classList.toggle('hidden', !q);
+
+            let visibleCmds = 0;
+            let visibleCats = 0;
+
+            document.querySelectorAll('.category-card').forEach((card) => {
+                const cardLevel = card.dataset.level;
+                const levelOk = activeLevel === 'all' || activeLevel === 'saved' || cardLevel === activeLevel;
+                let anyRowVisible = false;
+
+                card.querySelectorAll('.cmd-row').forEach((row) => {
+                    const textMatch = !q || row.dataset.comment.includes(q) || row.dataset.cmd.includes(q);
+                    const savedMatch = activeLevel !== 'saved' || savedCmds.has(row.dataset.raw);
+                    const showRow = levelOk && textMatch && savedMatch;
+                    row.style.display = showRow ? '' : 'none';
+                    if (showRow) {
+                        anyRowVisible = true;
+                        visibleCmds++;
+                    }
+                });
+
+                card.style.display = anyRowVisible ? '' : 'none';
+                if (anyRowVisible) visibleCats++;
+            });
+
+            if (q || activeLevel !== 'all') {
+                resultCount.textContent = `Showing ${visibleCmds} command${visibleCmds === 1 ? '' : 's'} across ${visibleCats} categor${visibleCats === 1 ? 'y' : 'ies'}`;
             } else {
                 resultCount.textContent = '';
+            }
+
+            if (visibleCmds === 0) {
+                noResultsMsg.textContent = activeLevel === 'saved' && !q
+                    ? 'No bookmarked commands yet — tap the ★ icon on any command to save it here!'
+                    : 'No commands match your search or filter. Try another keyword.';
+                noResults.classList.remove('hidden');
+            } else {
                 noResults.classList.add('hidden');
+            }
+        }
+
+        function resetAllFilters() {
+            searchInput.value = '';
+            activeLevel = 'all';
+            document.querySelectorAll('#levelFilterBar .filter-chip').forEach((b) => {
+                b.classList.toggle('active', b.dataset.level === 'all');
+            });
+            applyFilters();
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            applyFilters();
+            searchInput.focus();
+        });
+
+        document.querySelectorAll('#levelFilterBar .filter-chip').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#levelFilterBar .filter-chip').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeLevel = btn.dataset.level;
+                applyFilters();
+            });
+        });
+
+        // Keyboard shortcut '/' to focus search
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+                searchInput.blur();
             }
         });
 
-        // Typewriter Effect for Header
-        const textToType = "Server Commands & SSH";
-        let i = 0;
+        // Safe Clipboard Copy + Toast
+        let copyToastTimer = null;
+        function showCopyToast() {
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('hidden');
+            clearTimeout(copyToastTimer);
+            copyToastTimer = setTimeout(() => toast.classList.add('hidden'), 1600);
+        }
+
+        function copySafe(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+            }
+            return legacyCopy(text);
+        }
+        function legacyCopy(text) {
+            return new Promise((resolve) => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+                resolve();
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            const copyBtn = e.target.closest('.copy-btn');
+            if (copyBtn) {
+                copySafe(copyBtn.dataset.clip).then(() => {
+                    const prev = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check text-emerald-400 text-xs"></i>';
+                    showCopyToast();
+                    setTimeout(() => { copyBtn.innerHTML = prev; }, 1400);
+                });
+                return;
+            }
+
+            const starBtn = e.target.closest('.star-btn');
+            if (starBtn) {
+                const cmd = starBtn.dataset.cmd;
+                const icon = starBtn.querySelector('i');
+                if (savedCmds.has(cmd)) {
+                    savedCmds.delete(cmd);
+                    starBtn.classList.remove('text-amber-400');
+                    starBtn.classList.add('text-text-secondary');
+                    icon.className = 'far fa-star text-xs';
+                } else {
+                    savedCmds.add(cmd);
+                    starBtn.classList.add('text-amber-400');
+                    starBtn.classList.remove('text-text-secondary');
+                    icon.className = 'fas fa-star text-xs';
+                }
+                persistSavedCmds();
+                if (activeLevel === 'saved') applyFilters();
+            }
+        });
+
+        // Back-to-top button visibility
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTopBtn.classList.toggle('hidden', window.scrollY < 450);
+        }, { passive: true });
+
+        // Typewriter Effect
+        const textToType = 'Server Commands & SSH';
+        let charIdx = 0;
         function typeWriter() {
-            if (i < textToType.length) {
-                document.getElementById("typewriter").innerHTML += textToType.charAt(i);
-                i++;
-                setTimeout(typeWriter, 90);
+            const target = document.getElementById('typewriter');
+            if (!target) return;
+            if (charIdx < textToType.length) {
+                target.textContent += textToType.charAt(charIdx);
+                charIdx++;
+                setTimeout(typeWriter, 65);
             }
         }
-        window.addEventListener('load', () => setTimeout(typeWriter, 400));
 
-        // FAQ (kept in sync with JSON-LD above)
+        // FAQ Rendering (synced with JSON-LD)
         const faqs = [
-            ["How do I connect to a cloud server using SSH?", "Use <code class='text-green-400'>ssh -i ~/.ssh/your_key.pem user@server-ip -p port</code>. Make sure your private key file has permissions set to 600 before connecting."],
-            ["How do I copy files between local and remote servers?", "Use <code class='text-green-400'>scp</code> for one-off transfers or <code class='text-green-400'>rsync -avz</code> for incremental, resumable syncs."],
-            ["What's the difference between kill and kill -9?", "<code class='text-green-400'>kill</code> sends a graceful SIGTERM a process can catch and clean up after. <code class='text-green-400'>kill -9</code> force-stops it immediately, no cleanup."],
-            ["How do I safely back up a MySQL or PostgreSQL database?", "MySQL: <code class='text-green-400'>mysqldump -u root -p dbname > backup.sql</code>. PostgreSQL: <code class='text-green-400'>pg_dump dbname > backup.sql</code>. Store backups off-server and test restores periodically."]
+            ["How do I connect to a cloud server using SSH?", "Use <code class='font-mono text-hc-green dark:text-hc-neon'>ssh -i ~/.ssh/your_key.pem user@server-ip -p port</code>. Ensure your key permissions are locked via <code class='font-mono'>chmod 600 ~/.ssh/your_key.pem</code> first."],
+            ["How do I copy files between local and remote servers?", "Use <code class='font-mono text-hc-green dark:text-hc-neon'>scp</code> for quick transfers or <code class='font-mono text-hc-green dark:text-hc-neon'>rsync -avz -e ssh</code> for compressed, resumable folder syncs."],
+            ["What's the difference between kill and kill -9?", "<code class='font-mono text-hc-green dark:text-hc-neon'>kill</code> sends SIGTERM so apps shut down cleanly. <code class='font-mono text-hc-green dark:text-hc-neon'>kill -9</code> sends SIGKILL to terminate immediately without cleanup."],
+            ["How do I safely back up MySQL or PostgreSQL?", "MySQL: <code class='font-mono text-hc-green dark:text-hc-neon'>mysqldump -u root -p dbname > backup.sql</code>. PostgreSQL: <code class='font-mono text-hc-green dark:text-hc-neon'>pg_dump dbname > backup.sql</code>."]
         ];
         const faqList = document.getElementById('faq-list');
         faqs.forEach(([q, a]) => {
             const el = document.createElement('details');
-            el.className = 'bg-gray-900 border border-gray-800 rounded-lg p-4 open:border-purple-500 transition';
-            el.innerHTML = `<summary class="cursor-pointer font-semibold text-gray-200 text-sm">${q}</summary>
-                             <p class="text-gray-500 text-sm mt-3 leading-relaxed">${a}</p>`;
+            el.className = 'bg-[var(--bg-input)] border border-border-glass-subtle rounded-xl p-4 open:border-purple-500/60 transition';
+            el.innerHTML = `<summary class="cursor-pointer font-bold text-text-primary text-sm">${q}</summary>
+                            <p class="text-text-secondary text-xs sm:text-sm mt-2.5 leading-relaxed">${a}</p>`;
             faqList.appendChild(el);
         });
+
+        renderAll();
+        setTimeout(typeWriter, 250);
     </script>
 </body>
 </html>
