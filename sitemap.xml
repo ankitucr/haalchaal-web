@@ -1,49 +1,63 @@
-https://velqur.in/
-2026-11-28
-weekly
-1.0
-
-https://velqur.in/tools
-2026-11-28
-weekly
-0.9
-
-https://velqur.in/speedcube
-2026-11-28
-monthly
-0.85
-
-https://velqur.in/crypto-calculator
-2026-11-28
-monthly
-0.85
-
-https://velqur.in/ai-prompts
-2026-11-28
-monthly
-0.85
-
-https://velqur.in/ssh-tools
-2026-11-28
-monthly
-0.85
-
-https://velqur.in/qr-studio
-2026-11-28
-monthly
-0.85
-
-https://velqur.in/dev-utils
-2026-11-28
-monthly
-0.85
-
-https://velqur.in/about.html
-2026-11-28
-monthly
-0.75
-
-https://velqur.in/privacy.html
-2026-11-28
-monthly
-0.65
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://velqur.in/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/tools</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/speedcube</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/crypto-calculator</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/ai-prompts</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/ssh-tools</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/qr-studio</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/dev-utils</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/about.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://velqur.in/privacy.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+</urlset>
