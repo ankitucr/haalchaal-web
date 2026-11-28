@@ -1,312 +1,478 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- 🚀 Advanced SEO Meta Tags -->
-    <title>3D Rubik's Cube Solver Online | Interactive Color Input & Step-by-Step Solution | Velqur</title>
-    <meta name="description" content="Free 3D Rubik's Cube Solver online. Paint your cube colors on an interactive glossy 3D cube, hit Solve, and get the exact step-by-step algorithm (R U R' U'...) with animated playback. Powered by the Kociemba two-phase algorithm. Plus advanced speedcubing formulas: F2L, OLL, PLL.">
-    <meta name="keywords" content="3D Rubik's Cube Solver Online, Rubik's Cube Solver 3x3, Cube Solver Color Input, Online Rubik Solver Step by Step, Kociemba Algorithm Solver, Rubik Cube Solution Finder, Speedcubing advanced algorithms, Layer-by-layer optimization formulas, Rubik's cube execution strategies, Solve time reduction techniques, CFOP OLL PLL algorithms, Interactive 3D Cube Solver, Rubik Cube Formula Calculator">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="Velqur Cube Solver">
+    <!-- Primary SEO Meta Tags -->
+    <title>3D Rubik's Cube Solver Online with Camera Scanner | Step-by-Step | Velqur</title>
+    <meta name="description" content="Free 3D Rubik's Cube Solver online with live camera color scanner and drift-free 3D painting. Scan or paint your 3x3 cube, hit Solve, and follow step-by-step animated Kociemba solutions (~20 moves) plus CFOP F2L, OLL, and PLL algorithms.">
+    <meta name="keywords" content="3D Rubik's Cube Solver Online, Rubik's Cube Camera Scanner, Rubik's Cube Solver 3x3, Cube Solver Color Input, Online Rubik Solver Step by Step, Kociemba Algorithm Solver, CFOP F2L OLL PLL Algorithms, Velqur Tools">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
     <meta name="theme-color" content="#050A14">
+    <link rel="canonical" href="https://velqur.in/speedcube">
+
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="3D Rubik's Cube Solver Online — Paint, Solve, Animate | Velqur">
-    <meta property="og:description" content="Interactive glossy 3D Rubik's cube. Fill your colors, press Solve, get the exact formula with step-by-step 3D animation.">
+    <meta property="og:site_name" content="Velqur Tools">
+    <meta property="og:url" content="https://velqur.in/speedcube">
+    <meta property="og:title" content="3D Rubik's Cube Solver Online — Camera Scan, Paint, Solve | Velqur">
+    <meta property="og:description" content="Scan your scrambled cube with your camera or paint in drift-free 3D, then watch the optimal ~20-move Kociemba solution animate step by step.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="3D Rubik's Cube Solver Online | Velqur">
-    <meta name="twitter:description" content="Paint your scrambled cube in 3D and get an instant step-by-step solution with animation.">
+    <meta name="twitter:title" content="3D Rubik's Cube Solver Online with Camera Scanner | Velqur">
+    <meta name="twitter:description" content="Camera color scanner + interactive glossy 3D Rubik's cube solver with Kociemba algorithm & animated step-by-step playback.">
 
     <!-- Structured Data for Google Rich Results -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Velqur 3D Rubik's Cube Solver",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Any (Web Browser)",
-      "description": "Interactive 3D Rubik's Cube solver with color input, Kociemba two-phase solving engine and step-by-step animated solution playback.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": "3D cube color input, Instant cube solving, Step-by-step move animation, Scramble generator, Shareable cube state links, Speedcubing algorithm library (F2L, OLL, PLL)"
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Velqur 3D Rubik's Cube Solver",
+          "url": "https://velqur.in/speedcube",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "description": "Interactive 3D Rubik's Cube solver featuring live camera color scanning, drift-free 3D painting, 2D net editor, Kociemba two-phase solving engine, and animated step-by-step playback.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "author": { "@type": "Organization", "name": "Velqur", "url": "https://velqur.in/" },
+          "featureList": "Live camera 3x3 face scanner, Drift-free 3D cube painting, 6 face-snap camera presets, Interactive 2D cube net map, Kociemba two-phase optimal solver, Animated playback controls, CFOP speedcubing formulas"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I scan my physical Rubik's Cube using my phone camera?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap Scan with Camera, align each face inside the 3x3 grid following the guided face order, verify or tap any tile to adjust lighting misreads, and apply directly to the 3D cube." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this 3D Rubik's Cube solver free and private?",
+              "acceptedAnswer": { "@type": "Answer", "text": "100% free and private. Both the camera color scanner and Kociemba solver run completely inside your browser — no images or video ever leave your device." }
+            },
+            {
+              "@type": "Question",
+              "name": "What do the letters R, U, F, L, D, B mean?",
+              "acceptedAnswer": { "@type": "Answer", "text": "They represent 90-degree clockwise face turns looking at that face: R = Right, L = Left, U = Up, D = Down, F = Front, B = Back. An apostrophe (') means counter-clockwise, and 2 means a 180-degree half turn." }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
-    <!-- 💰 Google AdSense Code -->
+    <!-- Google AdSense Code -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-    <!-- 🧠 Kociemba Two-Phase Solver Engine (client-side, GitHub Pages safe) -->
+    <!-- Kociemba Two-Phase Solver Engine (client-side, GitHub Pages safe) -->
     <script src="https://cdn.jsdelivr.net/npm/cubejs@1.3.0/lib/cube.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/cubejs@1.3.0/lib/solve.js"></script>
 
-    <!-- 🎨 Custom 3D Glossy & Glassmorphism CSS -->
     <style>
-        :root { --panel-border: rgba(94, 234, 212, 0.10); }
-        html { scroll-behavior: smooth; }
+        :root {
+            --panel-border: rgba(0, 230, 118, 0.12);
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+        }
         body {
             background:
-                radial-gradient(ellipse 70% 40% at 70% -10%, rgba(37, 99, 235, 0.16), transparent 60%),
-                radial-gradient(ellipse 50% 35% at 10% 20%, rgba(16, 185, 129, 0.08), transparent 60%),
-                #050A14;
+                radial-gradient(ellipse 70% 42% at 72% -10%, rgba(6, 182, 212, 0.14), transparent 60%),
+                radial-gradient(ellipse 52% 35% at 12% 18%, rgba(0, 168, 89, 0.11), transparent 60%),
+                #050A12;
             font-family: 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
         }
         .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+        .font-mono-custom { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-        /* Glass panel (matches reference UI) */
+        /* Glass Panel */
         .panel {
-            background: linear-gradient(165deg, rgba(17, 30, 50, 0.72), rgba(7, 12, 24, 0.88));
+            background: linear-gradient(165deg, rgba(16, 28, 42, 0.78), rgba(7, 13, 22, 0.90));
             border: 1px solid var(--panel-border);
-            border-radius: 20px;
-            box-shadow: 0 24px 70px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.05);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-        .label-green { color: #4ADE80; font-size: 11px; letter-spacing: 0.22em; font-weight: 800; text-transform: uppercase; }
-
-        /* Glossy glass card (algorithms section) */
-        .glossy-card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border-radius: 22px;
+            box-shadow: 0 24px 70px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.1s ease-out;
-            transform-style: preserve-3d;
         }
-        .glossy-card::before {
-            content: '';
-            position: absolute; top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-25deg);
-            animation: shine 5s infinite;
-            pointer-events: none; z-index: 10;
+        .label-green {
+            color: #00E676;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            font-weight: 800;
+            text-transform: uppercase;
         }
-        @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
-        .algo-text { transform: translateZ(30px); text-shadow: 0px 4px 10px rgba(0,0,0,0.8); }
 
-        /* Mini CSS cube faces */
-        .cube-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; transform: translateZ(20px); }
-        .c-cell { width: 14px; height: 14px; border-radius: 2px; }
-        .c-yellow { background-color: #FFD500; box-shadow: inset 0 0 4px rgba(0,0,0,0.3); }
-        .c-gray { background-color: #374151; box-shadow: inset 0 0 4px rgba(0,0,0,0.5); }
-        .c-red { background-color: #FF3B30; box-shadow: inset 0 0 4px rgba(0,0,0,0.3); }
-        .c-blue { background-color: #2E62FF; box-shadow: inset 0 0 4px rgba(0,0,0,0.3); }
-        .c-green { background-color: #00C853; box-shadow: inset 0 0 4px rgba(0,0,0,0.3); }
-
-        /* ===== 3D STAGE ===== */
+        /* 3D Stage */
         #stage-wrap {
             position: relative;
             border-radius: 18px;
             background:
-                radial-gradient(ellipse 62% 48% at 50% 60%, rgba(46, 98, 255, 0.14), transparent 70%),
-                radial-gradient(ellipse 45% 35% at 30% 22%, rgba(0, 200, 83, 0.08), transparent 70%),
-                linear-gradient(160deg, rgba(20, 34, 58, 0.6), rgba(5, 9, 18, 0.85));
-            border: 1px solid rgba(94, 234, 212, 0.12);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -30px 60px -30px rgba(46,98,255,0.15);
+                radial-gradient(ellipse 62% 48% at 50% 58%, rgba(6, 182, 212, 0.14), transparent 70%),
+                radial-gradient(ellipse 46% 36% at 28% 24%, rgba(0, 200, 83, 0.10), transparent 70%),
+                linear-gradient(160deg, rgba(18, 32, 52, 0.65), rgba(5, 9, 16, 0.92));
+            border: 1px solid rgba(0, 230, 118, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -30px 60px -30px rgba(6, 182, 212, 0.14);
             overflow: hidden;
-        }
-        #stage-wrap::after {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.04) 45%, transparent 60%);
-            pointer-events: none;
         }
         #cube-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
         #cube-canvas:active { cursor: grabbing; }
-        .stage-tip {
-            display: flex; gap: 10px; align-items: flex-start;
-            background: rgba(4, 8, 16, 0.65);
-            border: 1px solid rgba(250, 204, 21, 0.18);
-            border-radius: 12px; padding: 12px 14px;
-            font-size: 12.5px; color: #9CA3AF; line-height: 1.5;
-        }
 
-        /* Color swatches with labels */
+        /* Face Snap Buttons */
+        .face-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 11px; border-radius: 10px;
+            font-size: 11.5px; font-weight: 700;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: #CBD5E1;
+            transition: all 0.18s ease;
+            cursor: pointer;
+        }
+        .face-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; transform: translateY(-1px); }
+        .face-btn.active {
+            background: rgba(0, 230, 118, 0.16);
+            border-color: rgba(0, 230, 118, 0.55);
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(0, 230, 118, 0.22);
+        }
+        .face-dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.35); flex-shrink: 0; }
+
+        /* Color Swatches with Live 9/9 Counter */
         .swatch {
             position: relative; cursor: pointer;
-            height: 62px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
+            height: 60px; border-radius: 14px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             font-size: 12px; font-weight: 800; letter-spacing: 0.02em;
-            border: 2px solid rgba(255,255,255,0.14);
-            box-shadow: inset 0 -10px 18px rgba(0,0,0,0.35), inset 0 4px 8px rgba(255,255,255,0.35), 0 8px 18px rgba(0,0,0,0.5);
-            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 -10px 18px rgba(0,0,0,0.32), inset 0 4px 8px rgba(255,255,255,0.34), 0 8px 18px rgba(0,0,0,0.48);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
-        .swatch:hover { transform: translateY(-3px) scale(1.04); }
+        .swatch:hover { transform: translateY(-2px) scale(1.03); }
         .swatch.active {
-            border-color: #fff;
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 0 3px rgba(255,255,255,0.22), 0 0 26px var(--glow), inset 0 -10px 18px rgba(0,0,0,0.35), inset 0 4px 8px rgba(255,255,255,0.4);
+            border-color: #FFFFFF;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.24), 0 0 24px var(--glow), inset 0 -10px 18px rgba(0,0,0,0.32), inset 0 4px 8px rgba(255,255,255,0.4);
         }
-        .swatch .lock { position: absolute; top: 5px; right: 7px; font-size: 9px; opacity: 0.7; }
+        .swatch-count {
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1px 6px;
+            border-radius: 99px;
+            margin-top: 2px;
+            background: rgba(0, 0, 0, 0.32);
+            color: #FFFFFF;
+        }
+        .swatch-count.bad { background: #DC2626; color: #FFFFFF; }
+        .swatch-count.good { background: rgba(0, 0, 0, 0.45); color: #86EFAC; }
+
+        /* 2D Interactive Unfolded Net */
+        .net-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+        .net-face {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5px;
+            padding: 4px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .net-face.focused {
+            border-color: #00E676;
+            box-shadow: 0 0 14px rgba(0, 230, 118, 0.28);
+        }
+        .net-tile {
+            aspect-ratio: 1 / 1;
+            border-radius: 3.5px;
+            border: 1px solid rgba(0, 0, 0, 0.38);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+            position: relative;
+        }
+        .net-tile:hover { transform: scale(1.12); z-index: 2; }
+        .net-tile.center { cursor: default; }
+        .net-tile.center::after {
+            content: '';
+            position: absolute;
+            inset: 30%;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.35);
+        }
 
         /* Buttons */
         .btn-gloss {
             position: relative; overflow: hidden;
             border-radius: 14px; font-weight: 700; letter-spacing: 0.02em;
-            border: 1px solid rgba(255,255,255,0.14);
-            transition: transform .15s ease, filter .15s ease;
-            box-shadow: 0 10px 24px -8px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: transform 0.15s ease, filter 0.15s ease;
+            box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            cursor: pointer;
         }
-        .btn-gloss:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.15); }
+        .btn-gloss:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
         .btn-gloss:active:not(:disabled) { transform: translateY(0) scale(0.98); }
-        .btn-gloss:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-gloss:disabled { opacity: 0.42; cursor: not-allowed; }
         .btn-dark { background: linear-gradient(160deg, #1E293B, #0B1220); color: #E2E8F0; }
 
-        /* Playback round buttons */
+        /* Playback Buttons */
         .pb-btn {
-            width: 44px; height: 44px; border-radius: 12px;
+            width: 42px; height: 42px; border-radius: 12px;
             display: inline-flex; align-items: center; justify-content: center;
             background: linear-gradient(160deg, #1E293B, #0B1220);
-            border: 1px solid rgba(255,255,255,0.12); color: #CBD5E1;
-            transition: all .15s ease; font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.12); color: #CBD5E1;
+            transition: all 0.15s ease; font-size: 13px; cursor: pointer;
         }
-        .pb-btn:hover:not(:disabled) { border-color: rgba(74,222,128,0.5); color: #4ADE80; transform: translateY(-2px); }
-        .pb-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .pb-btn:hover:not(:disabled) { border-color: rgba(0, 230, 118, 0.55); color: #00E676; transform: translateY(-2px); }
+        .pb-btn:disabled { opacity: 0.34; cursor: not-allowed; }
         .pb-play {
-            width: 54px; height: 54px; border-radius: 50%;
-            background: radial-gradient(circle at 30% 25%, #34D399, #059669);
-            color: #04150D; font-size: 17px;
-            border: 1px solid rgba(255,255,255,0.25);
-            box-shadow: 0 0 26px rgba(16,185,129,0.45), inset 0 2px 4px rgba(255,255,255,0.4);
+            width: 52px; height: 52px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #00E676, #00A859);
+            color: #04150D; font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 0 26px rgba(0, 230, 118, 0.40), inset 0 2px 4px rgba(255, 255, 255, 0.4);
         }
         .pb-play:hover:not(:disabled) { color: #04150D; transform: scale(1.06); }
 
-        /* Move chips */
+        /* Move Chips */
         .move-chip {
             display: inline-flex; align-items: center; justify-content: center;
             min-width: 42px; padding: 5px 9px; margin: 3px;
-            border-radius: 9px; font-family: ui-monospace, monospace; font-weight: 800; font-size: 13px;
-            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-            color: #7DD3FC; transition: all .2s ease;
+            border-radius: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #7DD3FC; transition: all 0.2s ease; cursor: pointer;
         }
-        .move-chip.now { background: linear-gradient(135deg, #10B981, #34D399); color: #04150D; transform: scale(1.18); box-shadow: 0 0 18px rgba(16,185,129,0.6); }
-        .move-chip.done { opacity: 0.4; }
+        .move-chip.now { background: linear-gradient(135deg, #00A859, #00E676); color: #04150D; transform: scale(1.16); box-shadow: 0 0 18px rgba(0, 230, 118, 0.55); }
+        .move-chip.done { opacity: 0.38; }
 
-        #status-box { transition: all .3s ease; }
+        /* Glossy Algorithm Cards */
+        .glossy-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+            border-radius: 22px;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+        .glossy-card:hover { border-color: rgba(0, 230, 118, 0.32); transform: translateY(-3px); }
+
+        .cube-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5px; }
+        .c-cell { width: 14px; height: 14px; border-radius: 3px; }
+        .c-yellow { background-color: #FFD500; }
+        .c-gray { background-color: #374151; }
+        .c-red { background-color: #FF3B30; }
+        .c-blue { background-color: #2E62FF; }
+        .c-green { background-color: #00C853; }
+
+        /* Camera Scanner 3x3 Guide Overlay */
+        .cam-reticle {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(68%, 248px);
+            aspect-ratio: 1 / 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 6px;
+            border: 2px solid rgba(0, 230, 118, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48), 0 0 24px rgba(0, 230, 118, 0.35);
+            pointer-events: none;
+        }
+        .cam-cell {
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cam-dot {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+            transition: background-color 0.1s linear;
+        }
+
         .pulse-dot { animation: pdot 1.4s ease-in-out infinite; }
-        @keyframes pdot { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
-
+        @keyframes pdot { 0%,100% { opacity: 1; } 50% { opacity: 0.28; } }
         .scroll-slim::-webkit-scrollbar { width: 6px; }
-        .scroll-slim::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
-
-        @keyframes floatBadge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-        .float-badge { animation: floatBadge 3.2s ease-in-out infinite; }
+        .scroll-slim::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 4px; }
 
         select.speed-select {
-            background: #0B1220; border: 1px solid rgba(255,255,255,0.12);
+            background: #0B1220; border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #CBD5E1; outline: none;
         }
     </style>
 </head>
 <body class="text-gray-200 antialiased">
 
-<!-- ================= NAVBAR ================= -->
-<nav class="sticky top-0 z-50 border-b border-white/5 bg-[#060D18]/85 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <a href="#" class="flex items-center gap-2.5 shrink-0">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                <i class="fas fa-cube text-white text-sm"></i>
-            </span>
+<!-- ================= NAVBAR (Unified Velqur V-Prism Logo) ================= -->
+<nav class="sticky top-0 z-50 border-b border-white/10 bg-[#050A12]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+            <svg viewBox="0 0 64 64" class="w-9 h-9 rounded-xl shadow-lg" aria-label="Velqur Logo">
+                <defs>
+                    <linearGradient id="vqCubeNav" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#00E676"/>
+                        <stop offset="55%" stop-color="#00A859"/>
+                        <stop offset="100%" stop-color="#06B6D4"/>
+                    </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="16" fill="#071118"/>
+                <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqCubeNav)"/>
+                <circle cx="32" cy="15" r="3" fill="#00E676"/>
+            </svg>
             <span class="leading-tight">
-                <span class="block text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400 font-display">Velqur</span>
-                <span class="block text-[8px] tracking-[0.4em] text-gray-500 font-bold">CUBE SOLVER</span>
+                <span class="block text-lg font-black text-white font-display tracking-tight">Velqur</span>
+                <span class="block text-[9px] tracking-[0.28em] text-[#00E676] font-bold uppercase">3D Cube Solver</span>
             </span>
         </a>
+
         <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-400">
-            <a href="tools.html" class="hover:text-white transition">Tools</a>
-            <a href="#" class="text-green-400 border-b-2 border-green-400 pb-1">Cube Solver</a>
-            <a href="#algorithms" class="hover:text-white transition">Algorithms</a>
-            <a href="#learn" class="hover:text-white transition">Learn</a>
-            <a href="#about" class="hover:text-white transition">About</a>
+            <a href="index.html" class="hover:text-white transition">Haal Chaal</a>
+            <a href="tools.html" class="hover:text-white transition">Tools Hub</a>
+            <a href="#solver-stage" class="text-[#00E676] border-b-2 border-[#00E676] pb-1">Cube Solver</a>
+            <a href="#algorithms" class="hover:text-white transition">CFOP Algos</a>
+            <a href="#faq" class="hover:text-white transition">FAQ</a>
         </div>
-        <div class="flex items-center gap-3">
-            <a href="tools.html" class="md:hidden text-xs font-bold text-green-400 border border-green-500/40 rounded-lg px-3 py-2"><i class="fas fa-arrow-left mr-1"></i> Tools</a>
-            <button id="btn-share-top" class="btn-gloss bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs md:text-sm px-4 py-2.5">
-                <i class="fas fa-share-nodes mr-1.5"></i>Share
+
+        <div class="flex items-center gap-2.5">
+            <a href="tools.html" class="md:hidden text-xs font-bold text-[#00E676] border border-[#00E676]/35 rounded-xl px-3 py-2">
+                <i class="fas fa-arrow-left mr-1"></i>Tools
+            </a>
+            <button id="btn-open-camera-top" type="button" class="btn-gloss bg-gradient-to-r from-[#00A859] to-[#06B6D4] text-white text-xs sm:text-sm px-3.5 py-2">
+                <i class="fas fa-camera mr-1.5"></i>Scan Cube
+            </button>
+            <button id="btn-share-top" type="button" class="btn-gloss btn-dark text-xs sm:text-sm px-3.5 py-2">
+                <i class="fas fa-share-nodes mr-1.5 text-cyan-400"></i><span class="hidden sm:inline">Share</span>
             </button>
         </div>
     </div>
 </nav>
 
-<main class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-11">
 
     <!-- ================= HERO ================= -->
     <header class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
         <div>
-            <h1 class="text-4xl md:text-5xl font-black font-display tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 drop-shadow-lg">
-                3D RUBIK'S CUBE SOLVER
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E676]/10 border border-[#00E676]/25 text-[#00E676] text-[11px] font-bold uppercase tracking-wider mb-3">
+                <i class="fas fa-lock text-[10px]"></i> Drift-Free Paint Lock + Live Camera Scan
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black font-display tracking-tight text-white">
+                3D <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00E676] via-cyan-400 to-sky-400">Rubik's Cube Solver</span>
             </h1>
-            <p class="text-gray-400 mt-2 text-sm md:text-base">Paint your cube &nbsp;•&nbsp; Get solution &nbsp;•&nbsp; Master the cube</p>
+            <p class="text-gray-400 mt-2 text-sm sm:text-base max-w-2xl">
+                Scan faces with your phone camera or paint stickers on a locked, drift-free 3D cube — get the exact ~20-move Kociemba solution with animated playback.
+            </p>
         </div>
-        <div class="flex flex-wrap gap-2.5 text-[11px] font-bold tracking-wider">
-            <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2"><i class="fas fa-cube text-green-400"></i> 3D Interactive</span>
-            <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2"><i class="fas fa-bolt text-yellow-400"></i> Kociemba Solver</span>
-            <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2"><i class="fas fa-shield-halved text-emerald-400"></i> 100% Free</span>
+        <div class="flex flex-wrap gap-2 text-[11px] font-bold tracking-wider">
+            <span class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2"><i class="fas fa-camera text-[#00E676]"></i> Camera Scanner</span>
+            <span class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2"><i class="fas fa-crosshairs text-cyan-400"></i> 6 Face-Snap Views</span>
+            <span class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 flex items-center gap-2"><i class="fas fa-bolt text-amber-400"></i> Kociemba Engine</span>
         </div>
     </header>
 
     <!-- ================= MAIN SOLVER GRID ================= -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div id="solver-stage" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- ===== LEFT: 3D STAGE + SOLUTION ===== -->
-        <div class="lg:col-span-2 flex flex-col gap-6">
+        <!-- ===== LEFT (8 COLS): 3D STAGE + FACE-SNAP BAR + SOLUTION ===== -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
 
-            <!-- LIVE 3D CUBE -->
-            <section class="panel p-4 md:p-5" aria-label="Interactive 3D cube">
-                <div class="flex items-center justify-between mb-3 px-1">
-                    <span class="label-green flex items-center gap-2"><i class="fas fa-cube"></i> LIVE 3D CUBE</span>
-                    <span class="hidden sm:block text-[11px] text-gray-500">Click a sticker to paint &nbsp;•&nbsp; Drag to rotate &nbsp;•&nbsp; Pinch to zoom</span>
+            <!-- LIVE 3D CUBE PANEL -->
+            <section class="panel p-4 sm:p-5" aria-label="Interactive 3D cube">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+                    <div class="flex items-center gap-2.5">
+                        <span class="label-green flex items-center gap-2"><i class="fas fa-cube"></i> LIVE 3D CUBE</span>
+                        <span id="current-face-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            Viewing: Front (Green)
+                        </span>
+                    </div>
+
+                    <!-- Auto-Rotate Lock Toggle (OFF by default so user never loses track!) -->
+                    <div class="flex items-center gap-2">
+                        <button id="btn-autorotate" type="button" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-1.5" title="Keep cube locked steady while painting">
+                            <i id="autorotate-icon" class="fas fa-lock text-[10px]"></i>
+                            <span id="autorotate-label">Spin Locked (Safe Paint)</span>
+                        </button>
+                    </div>
                 </div>
-                <div id="stage-wrap" class="w-full h-[340px] sm:h-[420px] lg:h-[460px]">
+
+                <!-- 6 Instant Face-Snap Camera Buttons (Zero Confusion!) -->
+                <div class="flex flex-wrap items-center gap-2 mb-3.5" role="group" aria-label="Snap camera to cube face">
+                    <button type="button" class="face-btn active" data-face="F"><span class="face-dot" style="background:#00C853;"></span>Front (G)</button>
+                    <button type="button" class="face-btn" data-face="R"><span class="face-dot" style="background:#FF3B30;"></span>Right (R)</button>
+                    <button type="button" class="face-btn" data-face="B"><span class="face-dot" style="background:#2E62FF;"></span>Back (B)</button>
+                    <button type="button" class="face-btn" data-face="L"><span class="face-dot" style="background:#FF9500;"></span>Left (O)</button>
+                    <button type="button" class="face-btn" data-face="U"><span class="face-dot" style="background:#FFFFFF;"></span>Top (W)</button>
+                    <button type="button" class="face-btn" data-face="D"><span class="face-dot" style="background:#FFD500;"></span>Bottom (Y)</button>
+                    <button type="button" class="face-btn" data-face="ISO" title="3D Isometric Angle"><i class="fas fa-cubes text-cyan-400 text-[11px]"></i>3D View</button>
+                </div>
+
+                <!-- WebGL Canvas -->
+                <div id="stage-wrap" class="w-full h-[330px] sm:h-[420px] lg:h-[450px]">
                     <canvas id="cube-canvas"></canvas>
-                </div>
-                <div class="stage-tip mt-4">
-                    <i class="fas fa-lightbulb text-yellow-400 mt-0.5"></i>
-                    <span><strong class="text-gray-300">Tip:</strong> Leave the cube untouched for a few seconds and it will slowly rotate in the air.</span>
+                    <!-- Corner Reference Compass -->
+                    <div class="absolute bottom-3 left-3 pointer-events-none px-2.5 py-1.5 rounded-lg bg-black/55 backdrop-blur-md border border-white/10 text-[10.5px] text-gray-300 font-medium">
+                        <i class="fas fa-hand-pointer text-[#00E676] mr-1"></i> Tap sticker to paint · Drag to orbit
+                    </div>
                 </div>
             </section>
 
-            <!-- SOLUTION STEPS -->
-            <section class="panel p-4 md:p-5" aria-label="Solution steps">
-                <div class="flex items-center justify-between mb-3 px-1">
+            <!-- SOLUTION STEPS & PLAYBACK -->
+            <section class="panel p-4 sm:p-5" aria-label="Solution steps">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
                     <span class="label-green flex items-center gap-2"><i class="fas fa-list-ol"></i> SOLUTION STEPS</span>
-                    <span id="sol-state" class="text-[11px] text-gray-500">No solution yet</span>
+                    <div class="flex items-center gap-2.5">
+                        <span id="sol-state" class="text-xs font-mono-custom text-gray-400">No solution yet</span>
+                        <button id="btn-copy-algo" type="button" disabled class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-[#00E676]/50 disabled:opacity-35 transition">
+                            <i class="fas fa-copy mr-1"></i>Copy Moves
+                        </button>
+                    </div>
                 </div>
-                <div id="solution-area" class="scroll-slim min-h-[88px] max-h-44 overflow-y-auto rounded-xl bg-black/30 border border-white/5 p-4">
-                    <p id="solution-empty" class="text-center text-gray-500 text-sm py-4">
-                        Your solution will appear here.<br>
-                        Click <span class="text-green-400 font-bold">Solve Cube</span> to get the solution!
+
+                <div id="solution-area" class="scroll-slim min-h-[86px] max-h-44 overflow-y-auto rounded-xl bg-black/35 border border-white/5 p-4">
+                    <p id="solution-empty" class="text-center text-gray-500 text-sm py-3">
+                        Scan with Camera or paint your cube, then click <span class="text-[#00E676] font-bold">Solve Cube</span>.<br>
+                        <span class="text-xs text-gray-600">Tip: Click any move chip after solving to jump straight to that step!</span>
                     </p>
                     <div id="solution-moves" class="text-center"></div>
                 </div>
-                <!-- Playback controls -->
+
+                <!-- Playback Controls -->
                 <div class="mt-4">
-                    <span class="label-green block mb-3">PLAYBACK CONTROLS</span>
                     <div class="flex items-center justify-between flex-wrap gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <button id="pb-first" class="pb-btn" title="Back to start" disabled><i class="fas fa-backward-step"></i></button>
-                            <button id="pb-prev" class="pb-btn" title="Previous move" disabled><i class="fas fa-backward"></i></button>
-                            <button id="pb-play" class="pb-btn pb-play" title="Play / Pause" disabled><i class="fas fa-play"></i></button>
-                            <button id="pb-next" class="pb-btn" title="Next move" disabled><i class="fas fa-forward"></i></button>
-                            <button id="pb-last" class="pb-btn" title="Jump to end" disabled><i class="fas fa-forward-step"></i></button>
+                        <div class="flex items-center gap-2">
+                            <button id="pb-first" type="button" class="pb-btn" title="Back to start" disabled><i class="fas fa-backward-step"></i></button>
+                            <button id="pb-prev" type="button" class="pb-btn" title="Previous move" disabled><i class="fas fa-backward"></i></button>
+                            <button id="pb-play" type="button" class="pb-btn pb-play" title="Play / Pause" disabled><i class="fas fa-play"></i></button>
+                            <button id="pb-next" type="button" class="pb-btn" title="Next move" disabled><i class="fas fa-forward"></i></button>
+                            <button id="pb-last" type="button" class="pb-btn" title="Jump to end" disabled><i class="fas fa-forward-step"></i></button>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span id="play-progress" class="text-[11px] text-gray-500 font-mono"></span>
-                            <label class="text-xs text-gray-400 font-semibold">Speed</label>
+                            <span id="play-progress" class="text-xs text-[#00E676] font-mono-custom font-bold"></span>
+                            <label for="speed-select" class="text-xs text-gray-400 font-semibold">Speed</label>
                             <select id="speed-select" class="speed-select">
-                                <option value="600">Slow</option>
+                                <option value="650">Slow</option>
                                 <option value="340" selected>Normal</option>
                                 <option value="150">Fast</option>
                             </select>
@@ -316,128 +482,108 @@
             </section>
         </div>
 
-        <!-- ===== RIGHT: INPUT / ACTIONS / SHARE / CONTROLS ===== -->
-        <div class="flex flex-col gap-6">
+        <!-- ===== RIGHT (4 COLS): CAMERA SCAN + PALETTE + 2D NET + ACTIONS ===== -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
 
-            <!-- INPUT PANEL -->
+            <!-- INPUT & COLOR PALETTE PANEL -->
             <section class="panel p-5" aria-label="Cube color input">
-                <div class="flex items-center justify-between mb-1">
-                    <span class="label-green">INPUT</span>
-                    <span class="text-right">
-                        <span id="paint-count" class="text-green-400 font-black text-lg font-display">0 / 54</span>
-                        <span class="block text-[9px] tracking-[0.25em] text-gray-500 font-bold">STICKERS PAINTED</span>
-                    </span>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="label-green">COLOR INPUT</span>
+                    <button id="btn-undo-paint" type="button" disabled class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white disabled:opacity-35 transition">
+                        <i class="fas fa-undo mr-1"></i>Undo
+                    </button>
                 </div>
-                <h2 class="text-xl font-black text-white mt-2">Build your cube</h2>
-                <p class="text-xs text-gray-500 mt-1 mb-4">Pick a color, then tap/click stickers.</p>
+
+                <!-- Primary Camera Scan CTA -->
+                <button id="btn-open-camera" type="button" class="btn-gloss w-full py-3.5 px-4 mb-4 bg-gradient-to-r from-[#00A859] to-[#06B6D4] text-white text-sm flex items-center justify-center gap-2">
+                    <i class="fas fa-camera text-base"></i>
+                    <span>Scan Cube with Camera (3×3)</span>
+                </button>
+
+                <p class="text-xs text-gray-400 mb-3">
+                    Or pick a color below and tap stickers on the <strong class="text-gray-200">3D Cube</strong> or <strong class="text-gray-200">2D Net</strong>. Each color must equal <span class="text-[#00E676] font-mono-custom font-bold">9/9</span>.
+                </p>
+
+                <!-- 6 Color Swatches with Live 9/9 Counters -->
                 <div id="palette" class="grid grid-cols-3 gap-2.5"></div>
-                <div class="mt-4 flex gap-2.5 items-start rounded-xl bg-black/30 border border-white/5 p-3">
-                    <i class="fas fa-lock text-gray-500 text-xs mt-0.5"></i>
-                    <p class="text-[11px] text-gray-500 leading-relaxed">Center stickers are locked because they define the cube's orientation.</p>
+
+                <!-- Status Box -->
+                <div id="status-box" class="mt-4 text-xs font-semibold rounded-xl px-3.5 py-3 bg-black/45 border border-gray-700/60 text-gray-300 leading-relaxed">
+                    <span class="pulse-dot inline-block w-2 h-2 rounded-full bg-yellow-400 mr-2"></span>
+                    <span>Loading Kociemba solver engine…</span>
                 </div>
-                <div id="status-box" class="mt-4 text-xs font-semibold rounded-xl px-4 py-3 bg-black/40 border border-gray-700/60 text-gray-400">
-                    <span class="pulse-dot inline-block w-2 h-2 rounded-full bg-yellow-400 mr-2"></span><span id="status-text">Loading solver engine… (first load ~2s)</span>
+            </section>
+
+            <!-- LIVE 2D UNFOLDED CUBE NET (Never Lose Track of Any Face!) -->
+            <section class="panel p-5" aria-label="2D unfolded cube map">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="label-green flex items-center gap-1.5"><i class="fas fa-table-cells"></i> 2D CUBE MAP</span>
+                    <span class="text-[10.5px] text-gray-500">Tap any tile to paint</span>
                 </div>
+                <div id="cube-2d-net" class="net-grid"></div>
+                <p class="text-[11px] text-gray-500 text-center mt-3">
+                    Layout: Top (W) · Left (O) · Front (G) · Right (R) · Back (B) · Bottom (Y)
+                </p>
             </section>
 
             <!-- QUICK ACTIONS -->
             <section class="panel p-5" aria-label="Quick actions">
-                <span class="label-green block mb-4">QUICK ACTIONS</span>
-                <div class="flex flex-col gap-3">
-                    <button id="btn-solve" class="btn-gloss bg-gradient-to-r from-emerald-500 to-green-600 text-white py-3.5 text-base w-full">
+                <span class="label-green block mb-3.5">QUICK ACTIONS</span>
+                <div class="flex flex-col gap-2.5">
+                    <button id="btn-solve" type="button" class="btn-gloss bg-gradient-to-r from-emerald-500 to-green-600 text-white py-3.5 text-base w-full">
                         <i class="fas fa-wand-magic-sparkles mr-2"></i>Solve Cube
                     </button>
-                    <button id="btn-scramble" class="btn-gloss btn-dark py-3 text-sm w-full">
-                        <i class="fas fa-shuffle mr-2"></i>Scramble
+                    <button id="btn-scramble" type="button" class="btn-gloss btn-dark py-3 text-sm w-full">
+                        <i class="fas fa-shuffle mr-2 text-cyan-400"></i>Scramble Randomly
                     </button>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button id="btn-reset" class="btn-gloss btn-dark py-2.5 text-xs"><i class="fas fa-rotate-left mr-1.5"></i>Reset</button>
-                        <button id="btn-demo" class="btn-gloss btn-dark py-2.5 text-xs"><i class="fas fa-flask mr-1.5"></i>Demo State</button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="btn-reset" type="button" class="btn-gloss btn-dark py-2.5 text-xs"><i class="fas fa-rotate-left mr-1.5"></i>Reset Solved</button>
+                        <button id="btn-demo" type="button" class="btn-gloss btn-dark py-2.5 text-xs"><i class="fas fa-flask mr-1.5 text-purple-400"></i>Superflip Demo</button>
                     </div>
+                    <button id="btn-copy-link" type="button" class="btn-gloss btn-dark py-2.5 text-xs w-full">
+                        <i class="fas fa-link mr-1.5 text-[#00E676]"></i>Copy Shareable Cube Link
+                    </button>
                 </div>
-            </section>
-
-            <!-- SHARE CUBE STATE -->
-            <section class="panel p-5" aria-label="Share cube state">
-                <span class="label-green block mb-3">SHARE CUBE STATE</span>
-                <p class="text-xs text-gray-500 mb-4 leading-relaxed">Copy your cube state and share with friends!</p>
-                <button id="btn-copy-link" class="btn-gloss btn-dark py-3 text-sm w-full">
-                    <i class="fas fa-link mr-2"></i>Copy State Link
-                </button>
-            </section>
-
-            <!-- CONTROLS LEGEND -->
-            <section class="panel p-5" aria-label="Controls help">
-                <span class="label-green block mb-4">CONTROLS</span>
-                <ul class="space-y-3 text-xs text-gray-400">
-                    <li class="flex items-center gap-3"><i class="fas fa-hand-pointer text-gray-500 w-4"></i> Drag – Rotate</li>
-                    <li class="flex items-center gap-3"><i class="fas fa-magnifying-glass-plus text-gray-500 w-4"></i> Scroll / Pinch – Zoom</li>
-                    <li class="flex items-center gap-3"><i class="fas fa-fill-drip text-gray-500 w-4"></i> Click Sticker – Paint Color</li>
-                    <li class="flex items-center gap-3"><i class="fas fa-rotate text-gray-500 w-4"></i> Idle – Auto Rotate</li>
-                </ul>
             </section>
         </div>
     </div>
 
-    <!-- ================= WHY THIS SOLVER ================= -->
-    <section class="panel p-6 md:p-8 mt-10" aria-label="Why this solver">
-        <span class="label-green block mb-6">WHY THIS SOLVER?</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-black/25 border border-white/5 p-5">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center mb-4 shadow-lg shadow-rose-500/25"><i class="fas fa-bullseye text-white"></i></div>
-                <h3 class="font-bold text-white text-sm mb-1.5">Exact Solver</h3>
-                <p class="text-xs text-gray-500 leading-relaxed">Uses Kociemba two-phase algorithm for optimal solutions.</p>
-            </div>
-            <div class="rounded-2xl bg-black/25 border border-white/5 p-5">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/25"><i class="fas fa-cubes text-white"></i></div>
-                <h3 class="font-bold text-white text-sm mb-1.5">3D Interactive</h3>
-                <p class="text-xs text-gray-500 leading-relaxed">Paint stickers directly on the 3D cube. Real-time updates.</p>
-            </div>
-            <div class="rounded-2xl bg-black/25 border border-white/5 p-5">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center mb-4 shadow-lg shadow-emerald-500/25"><i class="fas fa-circle-play text-white"></i></div>
-                <h3 class="font-bold text-white text-sm mb-1.5">Step by Step</h3>
-                <p class="text-xs text-gray-500 leading-relaxed">Watch each move animate on the cube with playback controls.</p>
-            </div>
-            <div class="rounded-2xl bg-black/25 border border-white/5 p-5">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center mb-4 shadow-lg shadow-violet-500/25"><i class="fas fa-mobile-screen text-white"></i></div>
-                <h3 class="font-bold text-white text-sm mb-1.5">Mobile Friendly</h3>
-                <p class="text-xs text-gray-500 leading-relaxed">Smooth experience on both desktop and mobile devices.</p>
-            </div>
-        </div>
-    </section>
-
     <!-- ================= LEARN / HOW TO ================= -->
-    <section id="learn" class="glossy-card p-8 mt-10" aria-label="How to use the 3D cube solver">
-        <h2 class="text-2xl md:text-3xl font-black text-white mb-6" style="transform: translateZ(20px);"><i class="fas fa-graduation-cap text-cyan-400 mr-2"></i>Solve Your Cube in 3 Easy Steps</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm leading-relaxed text-gray-300" style="transform: translateZ(20px);">
-            <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
-                <div class="text-cyan-400 font-black text-lg mb-2">Step 1 — Paint</div>
-                Look at your physical cube and paint the same colors onto the 3D cube. Pick a color from the palette, then click any sticker. Drag to rotate and cover all 6 faces.
+    <section id="learn" class="panel p-6 sm:p-8 mt-10" aria-label="How to use the 3D cube solver">
+        <span class="label-green block mb-2">HOW IT WORKS</span>
+        <h2 class="text-2xl sm:text-3xl font-black font-display text-white mb-6">Solve Any 3×3 Cube in 3 Simple Steps</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm leading-relaxed text-gray-300">
+            <div class="bg-black/35 rounded-2xl p-5 border border-white/5">
+                <div class="w-9 h-9 rounded-xl bg-[#00E676]/15 text-[#00E676] font-black flex items-center justify-center mb-3">1</div>
+                <h3 class="font-bold text-white text-base mb-1.5">Camera Scan or Steady 3D Paint</h3>
+                <p class="text-gray-400 text-xs sm:text-sm">Use the built-in <strong>Camera 3×3 Scanner</strong> to capture all 6 faces automatically, or use the <strong>6 Face-Snap Buttons</strong> and <strong>2D Cube Map</strong> with Spin Lock ON so the cube stays steady while painting.</p>
             </div>
-            <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
-                <div class="text-green-400 font-black text-lg mb-2">Step 2 — Solve</div>
-                Hit <strong>Solve Cube</strong>. Our Kociemba two-phase engine reads your exact cube state and computes an optimal algorithm — usually around 20 moves.
+            <div class="bg-black/35 rounded-2xl p-5 border border-white/5">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 font-black flex items-center justify-center mb-3">2</div>
+                <h3 class="font-bold text-white text-base mb-1.5">Verify 9/9 Counts &amp; Solve</h3>
+                <p class="text-gray-400 text-xs sm:text-sm">Check that every color chip shows <strong class="text-[#00E676]">9/9</strong> and hit <strong>Solve Cube</strong>. Our Kociemba two-phase Web Worker calculates an optimal ~20-move solution right inside your browser.</p>
             </div>
-            <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
-                <div class="text-purple-400 font-black text-lg mb-2">Step 3 — Follow Along</div>
-                Press play and watch the 3D cube solve itself. Use the step controls to go move-by-move while you copy each turn on your real cube.
+            <div class="bg-black/35 rounded-2xl p-5 border border-white/5">
+                <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 font-black flex items-center justify-center mb-3">3</div>
+                <h3 class="font-bold text-white text-base mb-1.5">Follow Animated Playback</h3>
+                <p class="text-gray-400 text-xs sm:text-sm">Hold your real cube with <strong>Green facing you and White on top</strong>. Press Play or step move-by-move at Slow, Normal, or Fast speed until your cube is solved!</p>
             </div>
         </div>
     </section>
 
     <!-- ================= ALGORITHMS LIBRARY ================= -->
-    <div id="algorithms" class="text-center mt-16 mb-10 scroll-mt-24">
-        <h2 class="text-3xl md:text-5xl font-extrabold font-display text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-3 drop-shadow-lg">Advanced Cubing</h2>
-        <p class="text-gray-400 max-w-2xl mx-auto">Optimized layer-by-layer formulas and high-end execution strategies to drastically drop your solve time.</p>
+    <div id="algorithms" class="text-center mt-14 mb-8 scroll-mt-24">
+        <span class="label-green">SPEEDCUBING REFERENCE</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold font-display text-white mt-2 mb-2">Essential CFOP Algorithms</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">Master F2L, OLL, and PLL execution triggers to cut your solve times below 20 seconds.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10" aria-label="Speedcubing algorithms library">
-
-        <article class="glossy-card p-8 tilt-element">
-            <div class="flex justify-between items-start mb-6" style="transform: translateZ(20px);">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Speedcubing algorithms library">
+        <article class="glossy-card p-6 sm:p-7">
+            <div class="flex justify-between items-start mb-4">
                 <div>
-                    <span class="text-xs text-cyan-400 font-bold tracking-widest block mb-1">PHASE 01</span>
-                    <h3 class="text-3xl font-black text-white">Advanced F2L</h3>
+                    <span class="text-[11px] text-cyan-400 font-bold tracking-widest block mb-1">PHASE 01 · F2L</span>
+                    <h3 class="text-2xl font-black text-white">Back Slot Insertion</h3>
                 </div>
                 <div class="cube-grid">
                     <div class="c-cell c-gray"></div><div class="c-cell c-gray"></div><div class="c-cell c-gray"></div>
@@ -445,20 +591,20 @@
                     <div class="c-cell c-red"></div><div class="c-cell c-red"></div><div class="c-cell c-blue"></div>
                 </div>
             </div>
-            <p class="text-gray-300 text-sm mb-6 leading-relaxed" style="transform: translateZ(25px);">
-                Minimize cube rotations. Focus on "look-ahead" execution strategies. Insert pairs into the back slots first to keep your front vision clear.
+            <p class="text-gray-400 text-sm mb-5 leading-relaxed">
+                Insert F2L pairs into the back slots first to minimize cube rotations and keep open front slots visible for smooth look-ahead.
             </p>
-            <div class="bg-black/40 p-4 rounded-xl border border-gray-700/50 algo-text">
-                <span class="block text-xs text-gray-500 mb-1">Back Slot Insertion (Right)</span>
-                <code class="text-xl font-bold text-cyan-400 tracking-wider">R' U' R</code>
+            <div class="bg-black/45 p-4 rounded-xl border border-white/10 flex items-center justify-between gap-3">
+                <code class="text-lg font-mono-custom font-bold text-cyan-400 tracking-wider">R' U' R</code>
+                <button type="button" onclick="copyTextQuick(&quot;R' U' R&quot;, this)" class="text-xs text-gray-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">Copy</button>
             </div>
         </article>
 
-        <article class="glossy-card p-8 tilt-element">
-            <div class="flex justify-between items-start mb-6" style="transform: translateZ(20px);">
+        <article class="glossy-card p-6 sm:p-7">
+            <div class="flex justify-between items-start mb-4">
                 <div>
-                    <span class="text-xs text-yellow-400 font-bold tracking-widest block mb-1">PHASE 02</span>
-                    <h3 class="text-3xl font-black text-white">OLL Formulas</h3>
+                    <span class="text-[11px] text-amber-400 font-bold tracking-widest block mb-1">PHASE 02 · OLL</span>
+                    <h3 class="text-2xl font-black text-white">Sune (Top Cross)</h3>
                 </div>
                 <div class="cube-grid">
                     <div class="c-cell c-yellow"></div><div class="c-cell c-gray"></div><div class="c-cell c-yellow"></div>
@@ -466,117 +612,206 @@
                     <div class="c-cell c-yellow"></div><div class="c-cell c-gray"></div><div class="c-cell c-yellow"></div>
                 </div>
             </div>
-            <p class="text-gray-300 text-sm mb-6 leading-relaxed" style="transform: translateZ(25px);">
-                Orientation of the Last Layer. The 'Sune' algorithm is the fastest execution strategy for edge-oriented crosses.
+            <p class="text-gray-400 text-sm mb-5 leading-relaxed">
+                Orientation of the Last Layer. Sune is one of the fastest right-hand fingertrick algorithms for orienting corners after forming the yellow cross.
             </p>
-            <div class="bg-black/40 p-4 rounded-xl border border-gray-700/50 algo-text">
-                <span class="block text-xs text-gray-500 mb-1">Sune Algorithm (Top Cross)</span>
-                <code class="text-xl font-bold text-yellow-400 tracking-wider">R U R' U R U2 R'</code>
+            <div class="bg-black/45 p-4 rounded-xl border border-white/10 flex items-center justify-between gap-3">
+                <code class="text-lg font-mono-custom font-bold text-amber-400 tracking-wider">R U R' U R U2 R'</code>
+                <button type="button" onclick="copyTextQuick(&quot;R U R' U R U2 R'&quot;, this)" class="text-xs text-gray-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">Copy</button>
             </div>
         </article>
 
-        <article class="glossy-card p-8 tilt-element lg:col-span-2">
-            <div class="flex justify-between items-start mb-6" style="transform: translateZ(20px);">
+        <article class="glossy-card p-6 sm:p-7 md:col-span-2">
+            <div class="flex justify-between items-start mb-4">
                 <div>
-                    <span class="text-xs text-green-400 font-bold tracking-widest block mb-1">PHASE 03 (FINAL)</span>
-                    <h3 class="text-3xl font-black text-white">PLL T-Permutation</h3>
+                    <span class="text-[11px] text-[#00E676] font-bold tracking-widest block mb-1">PHASE 03 · PLL FINAL</span>
+                    <h3 class="text-2xl font-black text-white">PLL T-Permutation</h3>
                 </div>
-                <div class="cube-grid flex gap-2">
-                    <div class="grid grid-cols-3 gap-1"><div class="c-cell c-green"></div><div class="c-cell c-red"></div><div class="c-cell c-green"></div></div>
+                <div class="cube-grid">
+                    <div class="c-cell c-green"></div><div class="c-cell c-red"></div><div class="c-cell c-green"></div>
+                    <div class="c-cell c-blue"></div><div class="c-cell c-yellow"></div><div class="c-cell c-blue"></div>
+                    <div class="c-cell c-red"></div><div class="c-cell c-green"></div><div class="c-cell c-red"></div>
                 </div>
             </div>
-            <p class="text-gray-300 text-sm mb-6 max-w-2xl leading-relaxed" style="transform: translateZ(25px);">
-                Permutation of the Last Layer. The T-Perm is essential for swapping two adjacent corners and two opposite edges. Focus on your right-hand trigger speed.
+            <p class="text-gray-400 text-sm mb-5 max-w-2xl leading-relaxed">
+                Swaps two adjacent corners on the right and two opposite edges cleanly. One of the most useful PLL triggers in competitive speedcubing.
             </p>
-            <div class="bg-black/40 p-5 rounded-xl border border-gray-700/50 algo-text text-center">
-                <code class="text-2xl md:text-3xl font-bold text-green-400 tracking-widest drop-shadow-md">R U R' U' R' F R2 U' R' U' R U R' F'</code>
+            <div class="bg-black/45 p-4 rounded-xl border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <code class="text-lg sm:text-2xl font-mono-custom font-bold text-[#00E676] tracking-wider">R U R' U' R' F R2 U' R' U' R U R' F'</code>
+                <button type="button" onclick="copyTextQuick(&quot;R U R' U' R' F R2 U' R' U' R U R' F'&quot;, this)" class="text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Copy Formula</button>
             </div>
         </article>
     </div>
 
-    <!-- ================= ABOUT THIS TOOL (SEO) ================= -->
-    <section class="mt-16 max-w-5xl mx-auto text-left bg-black/30 p-8 rounded-2xl border border-white/5 backdrop-blur-md shadow-lg" aria-label="About the Rubik's Cube Solver">
-        <h2 class="text-2xl md:text-3xl font-black text-white mb-4 font-display">Ultimate 3D Rubik's Cube Solver Online</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">
-            Welcome to the most advanced and intuitive <strong>3D Rubik's Cube Solver</strong> on the web. Designed by <span class="text-cyan-400 font-semibold">Velqur</span>, this tool allows you to visually paint your scrambled cube on an interactive 3D model. Once your colors are set, our integrated <em>Kociemba two-phase algorithm</em> calculates the absolute shortest path to solve your cube—typically in 20 moves or less. 
-        </p>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">
-            Unlike standard text-based solvers, our platform features a <strong>step-by-step animated playback</strong>. You can pause, rewind, or adjust the speed of the 3D rotation, making it incredibly easy to follow along with your physical cube. No downloads or installations are required; everything runs instantly and securely within your browser.
-        </p>
-        <p class="text-gray-400 text-sm leading-relaxed">
-            Whether you are a beginner looking for a quick fix, or an advanced speedcuber studying optimal <strong>F2L, OLL, and PLL algorithms</strong>, this solver serves as your perfect practice companion. Enhance your solve times, understand complex permutations, and master the cube today.
-        </p>
-    </section>
-
-    <!-- ================= FAQ (SEO long-tail) ================= -->
-    <section class="glossy-card p-8 mt-10" aria-label="Frequently asked questions">
-        <h2 class="text-2xl md:text-3xl font-black text-white mb-6" style="transform: translateZ(20px);"><i class="fas fa-comments text-purple-400 mr-2"></i>Rubik's Cube Solver — FAQ</h2>
-        <div class="space-y-4 text-sm" style="transform: translateZ(20px);">
-            <details class="bg-black/30 rounded-xl border border-white/5 p-4">
-                <summary class="font-bold text-gray-100 cursor-pointer">Is this 3D Rubik's cube solver free?</summary>
-                <p class="text-gray-400 mt-2 leading-relaxed">Yes, 100% free. The entire Kociemba two-phase solving engine runs inside your browser — no signup, no app install, no server. It even works offline once the page is loaded.</p>
+    <!-- ================= FAQ (SEO) ================= -->
+    <section id="faq" class="panel p-6 sm:p-8 mt-10" aria-label="Frequently asked questions">
+        <span class="label-green block mb-2">HELP &amp; TIPS</span>
+        <h2 class="text-2xl sm:text-3xl font-black font-display text-white mb-5">Rubik's Cube Solver — FAQ</h2>
+        <div class="space-y-3 text-sm">
+            <details class="bg-black/35 rounded-xl border border-white/5 p-4">
+                <summary class="font-bold text-gray-100 cursor-pointer">How do I get the most accurate Camera Scan results?</summary>
+                <p class="text-gray-400 mt-2 leading-relaxed">Scan in bright, even room lighting (avoid harsh glare directly on white/yellow stickers). Align your cube's 3×3 face inside the green reticle, tap <strong>Capture Face</strong>, and if Red/Orange look close under warm bulbs, tap any individual tile in the captured preview to fix it in 1 second before pressing <strong>Apply &amp; Next</strong>.</p>
             </details>
-            <details class="bg-black/30 rounded-xl border border-white/5 p-4">
-                <summary class="font-bold text-gray-100 cursor-pointer">How accurate is the solution?</summary>
-                <p class="text-gray-400 mt-2 leading-relaxed">The solver uses Herbert Kociemba's two-phase algorithm — the same mathematics used by professional cube robots. It finds solutions of roughly 20 moves for any valid scramble.</p>
+            <details class="bg-black/35 rounded-xl border border-white/5 p-4">
+                <summary class="font-bold text-gray-100 cursor-pointer">Why did the cube stay steady instead of spinning?</summary>
+                <p class="text-gray-400 mt-2 leading-relaxed">Spin Lock is enabled by default so the cube never drifts away while you are painting colors. You can use the 6 Face-Snap buttons (Front, Right, Back, Left, Top, Bottom) or drag anytime — and toggle Auto-Rotate ON whenever you want to admire the 3D model.</p>
             </details>
-            <details class="bg-black/30 rounded-xl border border-white/5 p-4">
-                <summary class="font-bold text-gray-100 cursor-pointer">What do the letters R, U, F, L, D, B mean?</summary>
-                <p class="text-gray-400 mt-2 leading-relaxed">They are face turns: R = Right, L = Left, U = Up, D = Down, F = Front, B = Back — each a 90° clockwise turn looking at that face. An apostrophe (') means counter-clockwise, and 2 means a half turn (180°).</p>
+            <details class="bg-black/35 rounded-xl border border-white/5 p-4">
+                <summary class="font-bold text-gray-100 cursor-pointer">Why does it say my cube state is invalid or unsolvable?</summary>
+                <p class="text-gray-400 mt-2 leading-relaxed">A real 3×3 cube must have exactly 9 stickers of each color (check the live counters on the 6 color chips), and no single corner can be twisted or edge flipped by itself. Double-check the 2D Cube Map against your physical cube.</p>
             </details>
-            <details class="bg-black/30 rounded-xl border border-white/5 p-4">
-                <summary class="font-bold text-gray-100 cursor-pointer">Why does it say my cube state is invalid?</summary>
-                <p class="text-gray-400 mt-2 leading-relaxed">A real cube always has exactly 9 stickers of each color, and pieces can't be twisted or swapped alone. Double-check that your painted colors match your physical cube exactly — one wrong sticker makes the state impossible.</p>
+            <details class="bg-black/35 rounded-xl border border-white/5 p-4">
+                <summary class="font-bold text-gray-100 cursor-pointer">What do the notation letters R, U, F, L, D, B mean?</summary>
+                <p class="text-gray-400 mt-2 leading-relaxed">Hold your cube with <strong>Green in front</strong> and <strong>White on top</strong>. R = Right, L = Left, U = Up, D = Down, F = Front, B = Back (90° clockwise looking at that face). An apostrophe (<code>'</code>) means counter-clockwise, and <code>2</code> means a 180° half turn.</p>
             </details>
         </div>
     </section>
 
     <!-- AdSense Display Space -->
-    <div class="mt-14 text-center p-4 border border-dashed border-gray-700/50 bg-black/20 rounded-xl text-gray-500">
-        <span class="text-sm">Advertisement</span>
+    <div class="mt-10 text-center p-4 border border-dashed border-white/10 bg-black/25 rounded-2xl text-gray-500 text-xs font-mono-custom">
+        <span class="block mb-2">SPONSORED ADVERTISEMENT</span>
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="ca-pub-6277909939753506"
              data-ad-slot="auto"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
-
 </main>
 
-<!-- ==========================================================================
-     FOOTER SECTION (Legal & Contact - Dark Theme Version)
-     ========================================================================== -->
-<footer class="relative z-50 mt-14 border-t border-white/10 bg-[#050A14]/80 backdrop-blur-lg pb-4">
-    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        
-        <!-- Left: Copyright & Founder -->
-        <div class="text-center md:text-left text-sm text-gray-400">
-            <p class="font-bold text-gray-200 mb-1 text-lg font-display">
-                &copy; 2026 Velqur. All rights reserved.
-            </p>
-            <p class="mt-1">
-                Built with <i class="fa-solid fa-heart text-red-500"></i> by 
-                <span class="font-bold text-cyan-400">Ankit Shrivastav</span> 
-                <span class="text-xs ml-1 opacity-80">(Founder & Developer)</span>
-            </p>
+<!-- ================= LIVE CAMERA 3×3 COLOR SCANNER MODAL ================= -->
+<div id="camera-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
+    <div class="panel w-full max-w-xl overflow-hidden border border-[#00E676]/30 flex flex-col max-h-[94vh]">
+        <!-- Modal Header -->
+        <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-black/40">
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-[#00E676]/15 text-[#00E676] flex items-center justify-center">
+                    <i class="fas fa-camera"></i>
+                </span>
+                <div>
+                    <h2 class="font-display font-bold text-white text-base leading-tight">Live Camera Cube Scanner</h2>
+                    <p id="cam-step-sub" class="text-[11px] text-gray-400">Step 1 of 6 · Align Green center in middle</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btn-cam-flip" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-gray-200 font-semibold" title="Switch Front / Rear Camera">
+                    <i class="fas fa-camera-rotate mr-1"></i>Flip
+                </button>
+                <button id="btn-cam-close" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-red-500/30 text-gray-200 flex items-center justify-center" aria-label="Close Camera">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
         </div>
 
-        <!-- Right: Legal Links & Contact -->
-        <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-400">
-            <a href="about.html" class="hover:text-cyan-400 transition-colors duration-300">About Us</a>
-            <a href="privacy.html" class="hover:text-cyan-400 transition-colors duration-300">Privacy Policy</a>
-            <a href="mailto:customerservice@velqur.in" class="hover:text-cyan-400 transition-colors duration-300">
-                <i class="fa-solid fa-envelope mr-1"></i> customerservice@velqur.in
+        <!-- Guided Face Progress Pills -->
+        <div id="cam-face-tabs" class="px-4 py-2.5 bg-black/25 border-b border-white/5 flex flex-wrap gap-1.5 justify-center"></div>
+
+        <!-- Scrollable Body -->
+        <div class="p-4 sm:p-5 overflow-y-auto scroll-slim space-y-4">
+            <!-- Orientation Instruction -->
+            <div id="cam-guide-banner" class="text-xs bg-emerald-500/10 border border-emerald-500/25 text-emerald-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                <i class="fas fa-compass text-[#00E676]"></i>
+                <span id="cam-guide-text">Hold <strong>Green</strong> facing camera with <strong>White</strong> on top.</span>
+            </div>
+
+            <!-- Live Camera Viewport -->
+            <div class="relative w-full aspect-[4/3] bg-black rounded-2xl overflow-hidden border border-white/15">
+                <video id="cam-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                <canvas id="cam-sample-canvas" class="hidden"></canvas>
+
+                <!-- 3x3 Live Reticle -->
+                <div id="cam-reticle" class="cam-reticle">
+                    <div class="cam-cell"><span class="cam-dot" data-dot="0"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="1"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="2"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="3"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="4"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="5"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="6"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="7"></span></div>
+                    <div class="cam-cell"><span class="cam-dot" data-dot="8"></span></div>
+                </div>
+
+                <!-- Error / Permission State -->
+                <div id="cam-error-box" class="hidden absolute inset-0 bg-[#070E16]/95 flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center text-xl mb-3">
+                        <i class="fas fa-video-slash"></i>
+                    </div>
+                    <p id="cam-error-msg" class="text-sm font-semibold text-white mb-2">Camera permission required</p>
+                    <p class="text-xs text-gray-400 max-w-xs mb-4">Allow camera access in your browser address bar, or close this window to paint directly on the locked 3D cube.</p>
+                    <button id="btn-cam-retry" type="button" class="btn-gloss bg-emerald-600 text-white text-xs px-4 py-2">
+                        <i class="fas fa-rotate mr-1.5"></i>Retry Camera
+                    </button>
+                </div>
+            </div>
+
+            <!-- Captured Face Preview + 1-Tap Tile Correction -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-black/35 border border-white/10 rounded-2xl p-3.5">
+                <div class="flex items-center gap-3.5">
+                    <div id="cam-captured-grid" class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-black/80 border border-white/15 w-24 h-24 shrink-0"></div>
+                    <div class="text-left">
+                        <div class="text-xs font-bold text-white">Detected Face Preview</div>
+                        <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">
+                            Tap <strong>Capture Face</strong>, then tap any square on the left if red/orange needs a quick tweak.
+                        </p>
+                    </div>
+                </div>
+                <button id="btn-cam-capture" type="button" class="btn-gloss bg-white text-[#071118] text-xs px-4 py-2.5 w-full sm:w-auto shrink-0">
+                    <i class="fas fa-circle-dot mr-1.5 text-emerald-600"></i>Capture Face
+                </button>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <button id="btn-cam-apply-next" type="button" class="btn-gloss flex-1 bg-gradient-to-r from-[#00A859] to-emerald-500 text-white py-3 text-sm">
+                    <i class="fas fa-check mr-1.5"></i>Apply Face &amp; Next
+                </button>
+                <button id="btn-cam-done" type="button" class="btn-gloss btn-dark px-4 py-3 text-xs">
+                    Finish &amp; Return
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="relative z-40 mt-12 border-t border-white/10 bg-[#050A12]/90 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-gray-400">
+            <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                <defs>
+                    <linearGradient id="vqCubeFoot" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#00E676"/>
+                        <stop offset="55%" stop-color="#00A859"/>
+                        <stop offset="100%" stop-color="#06B6D4"/>
+                    </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="16" fill="#071118"/>
+                <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqCubeFoot)"/>
+                <circle cx="32" cy="15" r="3" fill="#00E676"/>
+            </svg>
+            <div>
+                <p class="font-bold text-gray-200 text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                <p class="text-xs mt-0.5">
+                    Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                    <span class="font-bold text-[#00E676]">Ankit Shrivastav</span>
+                </p>
+            </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-gray-400">
+            <a href="index.html" class="hover:text-[#00E676] transition">Home</a>
+            <a href="tools.html" class="hover:text-[#00E676] transition">Tools Hub</a>
+            <a href="about.html" class="hover:text-[#00E676] transition">About Us</a>
+            <a href="privacy.html" class="hover:text-[#00E676] transition">Privacy Policy</a>
+            <a href="mailto:customerservice@velqur.in" class="hover:text-[#00E676] transition">
+                <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
             </a>
         </div>
     </div>
 </footer>
 
-<!-- 🚀 Three.js via CDN (GitHub Pages friendly — no build step) -->
+<!-- Three.js Import Map -->
 <script type="importmap">
 {
     "imports": {
@@ -586,31 +821,89 @@
 }
 </script>
 
+<script>
+    // Safe Clipboard Helper (works in iframes & modern browsers without alert())
+    function safeCopyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+        return new Promise((resolve, reject) => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                resolve();
+            } catch (err) {
+                reject(err);
+            } finally {
+                document.body.removeChild(ta);
+            }
+        });
+    }
+    function copyTextQuick(text, btn) {
+        safeCopyText(text).then(() => {
+            const old = btn.textContent;
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => { btn.textContent = old; }, 1400);
+        });
+    }
+</script>
+
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-/* ================= CONFIG ================= */
-const FACE_HEX = { U:0xFFFFFF, D:0xFFD500, R:0xFF3B30, L:0xFF9500, F:0x00C853, B:0x2E62FF };
-const FACE_NAME = { U:'White', D:'Yellow', R:'Red', L:'Orange', F:'Green', B:'Blue' };
-const PALETTE_ORDER = ['U', 'D', 'F', 'B', 'R', 'L']; // White Yellow Green / Blue Red Orange
+/* ================= CANONICAL CUBE CONFIGURATION ================= */
+const FACE_HEX = { U: 0xFFFFFF, D: 0xFFD500, R: 0xFF3B30, L: 0xFF9500, F: 0x00C853, B: 0x2E62FF };
+const FACE_CSS = { U: '#FFFFFF', D: '#FFD500', R: '#FF3B30', L: '#FF9500', F: '#00C853', B: '#2E62FF' };
+const FACE_NAME = { U: 'White', D: 'Yellow', R: 'Red', L: 'Orange', F: 'Green', B: 'Blue' };
+const FACE_TITLE = {
+    F: 'Front (Green)', R: 'Right (Red)', B: 'Back (Blue)',
+    L: 'Left (Orange)', U: 'Top (White)', D: 'Bottom (Yellow)', ISO: '3D Isometric'
+};
+const PALETTE_ORDER = ['U', 'D', 'F', 'B', 'R', 'L'];
 const HEX2LETTER = {};
 for (const [k, v] of Object.entries(FACE_HEX)) HEX2LETTER[v] = k;
-const DIRS = [new THREE.Vector3(1,0,0), new THREE.Vector3(-1,0,0), new THREE.Vector3(0,1,0), new THREE.Vector3(0,-1,0), new THREE.Vector3(0,0,1), new THREE.Vector3(0,0,-1)];
-const MOVES = { U:{a:'y',s:1}, D:{a:'y',s:-1}, R:{a:'x',s:1}, L:{a:'x',s:-1}, F:{a:'z',s:1}, B:{a:'z',s:-1} };
-const GRID = {
-    U:{axis:'y', s:1,  rc:(r,c)=>({x:c-1, y:1,  z:r-1})},
-    R:{axis:'x', s:1,  rc:(r,c)=>({x:1,  y:1-r, z:1-c})},
-    F:{axis:'z', s:1,  rc:(r,c)=>({x:c-1, y:1-r, z:1})},
-    D:{axis:'y', s:-1, rc:(r,c)=>({x:c-1, y:-1, z:1-r})},
-    L:{axis:'x', s:-1, rc:(r,c)=>({x:-1, y:1-r, z:c-1})},
-    B:{axis:'z', s:-1, rc:(r,c)=>({x:1-c, y:1-r, z:-1})}
-};
-const invert = t => t.endsWith("'") ? t.slice(0, -1) : t.endsWith('2') ? t : t + "'";
 
-/* ================= UI REFS ================= */
+const DIRS = [
+    new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1, 0, 0),
+    new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0),
+    new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1)
+];
+const MOVES = {
+    U: { a: 'y', s: 1 }, D: { a: 'y', s: -1 },
+    R: { a: 'x', s: 1 }, L: { a: 'x', s: -1 },
+    F: { a: 'z', s: 1 }, B: { a: 'z', s: -1 }
+};
+const GRID = {
+    U: { axis: 'y', s: 1,  rc: (r, c) => ({ x: c - 1, y: 1,  z: r - 1 }) },
+    R: { axis: 'x', s: 1,  rc: (r, c) => ({ x: 1,  y: 1 - r, z: 1 - c }) },
+    F: { axis: 'z', s: 1,  rc: (r, c) => ({ x: c - 1, y: 1 - r, z: 1 }) },
+    D: { axis: 'y', s: -1, rc: (r, c) => ({ x: c - 1, y: -1, z: 1 - r }) },
+    L: { axis: 'x', s: -1, rc: (r, c) => ({ x: -1, y: 1 - r, z: c - 1 }) },
+    B: { axis: 'z', s: -1, rc: (r, c) => ({ x: 1 - c, y: 1 - r, z: -1 }) }
+};
+const CAMERA_PRESETS = {
+    F:   new THREE.Vector3(0, 0.35, 6.2),
+    R:   new THREE.Vector3(6.2, 0.35, 0),
+    B:   new THREE.Vector3(0, 0.35, -6.2),
+    L:   new THREE.Vector3(-6.2, 0.35, 0),
+    U:   new THREE.Vector3(0, 6.2, 0.45),
+    D:   new THREE.Vector3(0, -6.2, 0.45),
+    ISO: new THREE.Vector3(4.1, 3.2, 4.9)
+};
+const invert = (t) => (t.endsWith("'") ? t.slice(0, -1) : t.endsWith('2') ? t : t + "'");
+
+/* ================= DOM REFERENCES ================= */
 const wrap = document.getElementById('stage-wrap');
 const canvas = document.getElementById('cube-canvas');
 const statusBox = document.getElementById('status-box');
@@ -620,7 +913,12 @@ const resetBtn = document.getElementById('btn-reset');
 const demoBtn = document.getElementById('btn-demo');
 const copyLinkBtn = document.getElementById('btn-copy-link');
 const shareTopBtn = document.getElementById('btn-share-top');
-const paintCountEl = document.getElementById('paint-count');
+const undoBtn = document.getElementById('btn-undo-paint');
+const copyAlgoBtn = document.getElementById('btn-copy-algo');
+const autoRotBtn = document.getElementById('btn-autorotate');
+const autoRotIcon = document.getElementById('autorotate-icon');
+const autoRotLabel = document.getElementById('autorotate-label');
+const currentFacePill = document.getElementById('current-face-pill');
 const solState = document.getElementById('sol-state');
 const solEmpty = document.getElementById('solution-empty');
 const movesBox = document.getElementById('solution-moves');
@@ -632,19 +930,24 @@ const pbPlay = document.getElementById('pb-play');
 const pbNext = document.getElementById('pb-next');
 const pbLast = document.getElementById('pb-last');
 
-let lastInteract = performance.now();
 let animating = false;
 let playing = false;
+let autoRotateEnabled = false; // FIXED: OFF by default so cube NEVER drifts while painting!
+let focusedFace = 'F';
 let solution = [];
 let solIdx = 0;
 let selectedColor = 'F';
-const bump = () => { lastInteract = performance.now(); };
-document.addEventListener('pointerdown', bump);
+const paintUndoStack = [];
+
+// Smooth camera glide target
+let camGlideStart = null;
+let camGlideEnd = null;
+let camGlideT = 1;
 
 function setStatus(msg, type = 'info') {
-    const colors = { info:'bg-yellow-400', ok:'bg-green-400', err:'bg-red-500' };
-    statusBox.className = 'mt-4 text-xs font-semibold rounded-xl px-4 py-3 bg-black/40 border text-gray-300 ' +
-        (type === 'err' ? 'border-red-500/50' : type === 'ok' ? 'border-green-500/40' : 'border-gray-700/60');
+    const colors = { info: 'bg-amber-400', ok: 'bg-[#00E676]', err: 'bg-red-500' };
+    statusBox.className = 'mt-4 text-xs font-semibold rounded-xl px-3.5 py-3 bg-black/45 border text-gray-200 leading-relaxed ' +
+        (type === 'err' ? 'border-red-500/50' : type === 'ok' ? 'border-[#00E676]/45' : 'border-gray-700/60');
     statusBox.innerHTML = '';
     const dot = document.createElement('span');
     dot.className = 'pulse-dot inline-block w-2 h-2 rounded-full mr-2 ' + colors[type];
@@ -652,61 +955,66 @@ function setStatus(msg, type = 'info') {
     txt.textContent = msg;
     statusBox.append(dot, txt);
 }
+
 function setButtons(on) {
-    [solveBtn, scrambleBtn, resetBtn, demoBtn].forEach(b => b.disabled = !on);
+    [solveBtn, scrambleBtn, resetBtn, demoBtn].forEach((b) => { b.disabled = !on; });
     refreshPlayback();
 }
+
 function refreshPlayback() {
     const has = solution.length > 0;
     pbFirst.disabled = pbPrev.disabled = !has || solIdx === 0 || animating;
     pbNext.disabled = pbLast.disabled = !has || solIdx === solution.length || animating;
     pbPlay.disabled = !has || (animating && !playing);
+    copyAlgoBtn.disabled = !has;
     pbPlay.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
-    if (has) playProgress.textContent = 'Move ' + solIdx + ' / ' + solution.length;
+    if (has) playProgress.textContent = `Move ${solIdx} / ${solution.length}`;
     document.querySelectorAll('.move-chip').forEach((c, j) => {
         c.classList.toggle('done', j < solIdx);
         if (!playing && !animating) c.classList.remove('now');
     });
 }
 
-/* ================= THREE.JS SCENE ================= */
+/* ================= THREE.JS SCENE (World-Aligned Cube Axes!) ================= */
 let renderer;
 try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 } catch (e) {
-    setStatus('WebGL is not supported in this browser. Please try the latest Chrome or Firefox.', 'err');
+    setStatus('WebGL is not supported in this browser. Please use Chrome, Edge, or Safari.', 'err');
     throw e;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.16;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-camera.position.set(8.5, 7, 12.5); // intro start (zooms in)
+camera.position.copy(CAMERA_PRESETS.ISO);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.enablePan = false;
-controls.minDistance = 3.6;
-controls.maxDistance = 12;
-controls.addEventListener('start', bump);
+controls.minDistance = 3.8;
+controls.maxDistance = 11.5;
+controls.autoRotate = false;
+controls.autoRotateSpeed = 1.6;
+controls.addEventListener('start', () => {
+    camGlideT = 1; // Stop any face-snap glide immediately when user drags
+});
 
-// Glossy studio reflections (procedural — no external files needed)
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.06).texture;
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-const keyLight = new THREE.DirectionalLight(0xffffff, 1.6); keyLight.position.set(5, 9, 6); scene.add(keyLight);
-const rimLight = new THREE.DirectionalLight(0x88AAFF, 0.8); rimLight.position.set(-7, -4, -6); scene.add(rimLight);
-const warmFill = new THREE.PointLight(0xFF9500, 14, 30); warmFill.position.set(0, -5, 4); scene.add(warmFill);
-const coolFill = new THREE.PointLight(0x2E62FF, 10, 30); coolFill.position.set(-4, 5, -5); scene.add(coolFill);
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.55); keyLight.position.set(5, 9, 6); scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0x88CCFF, 0.75); rimLight.position.set(-7, -4, -6); scene.add(rimLight);
+const fillLight = new THREE.PointLight(0x00E676, 8, 28); fillLight.position.set(-4, 4, 6); scene.add(fillLight);
 
-/* ---- Build 27 glossy cubies: black rounded frame + rounded vibrant stickers ---- */
+// IMPORTANT: Keep cubeGroup at canonical (0,0,0) rotation so Face-Snap buttons
+// and physical cube orientation ALWAYS match 100%!
 const cubeGroup = new THREE.Group();
 scene.add(cubeGroup);
-cubeGroup.rotation.set(0.32, 0.65, 0.1);
 
 function roundedRectShape(w, h, r) {
     const s = new THREE.Shape();
@@ -719,8 +1027,11 @@ function roundedRectShape(w, h, r) {
     return s;
 }
 const frameGeo = new RoundedBoxGeometry(0.98, 0.98, 0.98, 4, 0.09);
-const stickerGeo = new THREE.ShapeGeometry(roundedRectShape(0.8, 0.8, 0.14), 6);
-const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x05070C, roughness: 0.32, metalness: 0.1, clearcoat: 0.9, clearcoatRoughness: 0.25, envMapIntensity: 0.7 });
+const stickerGeo = new THREE.ShapeGeometry(roundedRectShape(0.81, 0.81, 0.14), 6);
+const frameMat = new THREE.MeshPhysicalMaterial({
+    color: 0x05070C, roughness: 0.30, metalness: 0.12,
+    clearcoat: 0.9, clearcoatRoughness: 0.22, envMapIntensity: 0.75
+});
 
 const cubies = [];
 const stickerMeshes = [];
@@ -742,52 +1053,71 @@ function letterForDir(d) {
     if (d.z === 1) return 'F';
     return 'B';
 }
-for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
-    const g = new THREE.Group();
-    g.position.set(x, y, z);
-    const frame = new THREE.Mesh(frameGeo, frameMat);
-    g.add(frame);
-    const stickers = [];
-    DIRS.forEach(d => {
-        const outward = (d.x !== 0 && d.x === x) || (d.y !== 0 && d.y === y) || (d.z !== 0 && d.z === z);
-        if (!outward) return;
-        const letter = letterForDir(d);
-        const mat = new THREE.MeshPhysicalMaterial({
-            color: FACE_HEX[letter], roughness: 0.19, metalness: 0.0,
-            clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.55
-        });
-        const sm = new THREE.Mesh(stickerGeo, mat);
-        orientSticker(sm, d);
-        sm.userData.sticker = { cubie: g, dir: d.clone(), mesh: sm, painted: false };
-        g.add(sm);
-        stickers.push(sm.userData.sticker);
-        stickerMeshes.push(sm);
-    });
-    g.userData.stickers = stickers;
-    cubeGroup.add(g);
-    cubies.push(g);
-}
-function updateCounter() {
-    let n = 0;
-    cubies.forEach(g => g.userData.stickers.forEach(s => { if (s.painted) n++; }));
-    paintCountEl.textContent = n + ' / 54';
+
+for (let x = -1; x <= 1; x++) {
+    for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+            const g = new THREE.Group();
+            g.position.set(x, y, z);
+            g.add(new THREE.Mesh(frameGeo, frameMat));
+            const stickers = [];
+            DIRS.forEach((d) => {
+                const outward = (d.x !== 0 && d.x === x) || (d.y !== 0 && d.y === y) || (d.z !== 0 && d.z === z);
+                if (!outward) return;
+                const letter = letterForDir(d);
+                const mat = new THREE.MeshPhysicalMaterial({
+                    color: FACE_HEX[letter], roughness: 0.18, metalness: 0.0,
+                    clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.55
+                });
+                const sm = new THREE.Mesh(stickerGeo, mat);
+                orientSticker(sm, d);
+                sm.userData.sticker = { cubie: g, dir: d.clone(), mesh: sm };
+                g.add(sm);
+                stickers.push(sm.userData.sticker);
+                stickerMeshes.push(sm);
+            });
+            g.userData.stickers = stickers;
+            cubeGroup.add(g);
+            cubies.push(g);
+        }
+    }
 }
 
-/* Reset: repaint every sticker with its solved color (based on where it faces now) */
-function paintSolved() {
-    const v = new THREE.Vector3();
-    cubies.forEach(g => {
-        g.userData.stickers.forEach(s => {
-            v.copy(s.dir).applyQuaternion(g.quaternion);
-            const d = new THREE.Vector3(Math.round(v.x), Math.round(v.y), Math.round(v.z));
-            s.mesh.material.color.setHex(FACE_HEX[letterForDir(d)]);
-            s.painted = false;
-        });
+/* ================= FACE SNAP CAMERA GLIDE & AUTO-ROTATE LOCK ================= */
+function snapCameraToFace(faceKey) {
+    const target = CAMERA_PRESETS[faceKey];
+    if (!target) return;
+    focusedFace = faceKey;
+    // Always disable auto-rotate when snapping to a face to paint
+    if (autoRotateEnabled) setAutoRotate(false);
+
+    camGlideStart = camera.position.clone();
+    camGlideEnd = target.clone();
+    camGlideT = 0;
+
+    document.querySelectorAll('.face-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.face === faceKey);
     });
-    updateCounter();
+    currentFacePill.textContent = `Viewing: ${FACE_TITLE[faceKey] || faceKey}`;
+    highlightFocusedNetFace();
 }
 
-/* ================= RESIZE + RENDER LOOP (idle auto-rotate + float) ================= */
+function setAutoRotate(enabled) {
+    autoRotateEnabled = enabled;
+    controls.autoRotate = enabled;
+    autoRotIcon.className = enabled ? 'fas fa-rotate fa-spin text-[10px]' : 'fas fa-lock text-[10px]';
+    autoRotLabel.textContent = enabled ? 'Auto-Spin ON' : 'Spin Locked (Safe Paint)';
+    autoRotBtn.className = enabled
+        ? 'text-[11px] font-bold px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition flex items-center gap-1.5'
+        : 'text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-1.5';
+}
+
+autoRotBtn.addEventListener('click', () => setAutoRotate(!autoRotateEnabled));
+document.querySelectorAll('.face-btn').forEach((btn) => {
+    btn.addEventListener('click', () => snapCameraToFace(btn.dataset.face));
+});
+
+/* ================= RESIZE & RENDER LOOP ================= */
 function resize() {
     const w = wrap.clientWidth, h = wrap.clientHeight;
     renderer.setSize(w, h, false);
@@ -798,126 +1128,115 @@ new ResizeObserver(resize).observe(wrap);
 window.addEventListener('resize', resize);
 resize();
 
-const clock = new THREE.Clock();
-let introK = 0;
-const camTarget = new THREE.Vector3(3.9, 3.0, 4.9);
-const camStart = camera.position.clone();
 function tick() {
     requestAnimationFrame(tick);
-    const t = clock.getElapsedTime();
-    if (introK < 1) {
-        introK = Math.min(1, introK + 0.012);
-        const e = 1 - Math.pow(1 - introK, 3);
-        camera.position.lerpVectors(camStart, camTarget, e);
-    }
-    // 🌬️ Idle mode: the cube slowly rotates and floats in the air
-    if (!animating && performance.now() - lastInteract > 4000) {
-        cubeGroup.rotation.y += 0.0034;
-        cubeGroup.rotation.x += 0.0005;
-        cubeGroup.position.y = Math.sin(t * 0.9) * 0.07;
+    if (camGlideT < 1 && camGlideStart && camGlideEnd) {
+        camGlideT = Math.min(1, camGlideT + 0.08);
+        const eased = 1 - Math.pow(1 - camGlideT, 3);
+        camera.position.lerpVectors(camGlideStart, camGlideEnd, eased);
+        camera.lookAt(0, 0, 0);
     }
     controls.update();
     renderer.render(scene, camera);
 }
 tick();
 
-/* ================= COLOR PALETTE ================= */
+/* ================= PALETTE + LIVE 9/9 COLOR COUNTERS ================= */
 const paletteEl = document.getElementById('palette');
-PALETTE_ORDER.forEach(letter => {
-    const cssHex = '#' + FACE_HEX[letter].toString(16).padStart(6, '0');
+const swatchCountEls = {};
+
+PALETTE_ORDER.forEach((letter) => {
+    const cssHex = FACE_CSS[letter];
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'swatch' + (letter === selectedColor ? ' active' : '');
     b.style.background = cssHex;
     b.style.setProperty('--glow', cssHex + '99');
-    b.style.color = (letter === 'U' || letter === 'D') ? '#1F2937' : '#FFFFFF';
-    b.textContent = FACE_NAME[letter];
-    b.title = FACE_NAME[letter] + ' (' + letter + ' face)';
-    b.setAttribute('aria-label', 'Paint color ' + FACE_NAME[letter]);
+    b.style.color = (letter === 'U' || letter === 'D') ? '#111827' : '#FFFFFF';
+    b.title = `${FACE_NAME[letter]} (${letter} face)`;
+
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = FACE_NAME[letter];
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'swatch-count good';
+    countSpan.textContent = '9/9';
+    swatchCountEls[letter] = countSpan;
+
+    b.append(nameSpan, countSpan);
     b.addEventListener('click', () => {
         selectedColor = letter;
-        paletteEl.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+        if (autoRotateEnabled) setAutoRotate(false);
+        paletteEl.querySelectorAll('.swatch').forEach((x) => x.classList.remove('active'));
         b.classList.add('active');
-        bump();
     });
     paletteEl.appendChild(b);
 });
 
-/* ================= CLICK-TO-PAINT (Raycasting) ================= */
-const ray = new THREE.Raycaster();
-const ptr = new THREE.Vector2();
-let downInfo = null;
-canvas.addEventListener('pointerdown', e => { downInfo = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-canvas.addEventListener('pointerup', e => {
-    if (!downInfo) return;
-    const moved = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y);
-    const dt = performance.now() - downInfo.t;
-    downInfo = null;
-    if (moved > 7 || dt > 400) return; // drag, not a click
-    if (animating) return;
-    const r = canvas.getBoundingClientRect();
-    ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-    ray.setFromCamera(ptr, camera);
-    const hits = ray.intersectObjects(stickerMeshes, false);
-    if (!hits.length) return;
-    const st = hits[0].object.userData.sticker;
-    // Center stickers are locked — they define the cube's orientation
-    const p = st.cubie.position;
-    const isCenter = (Math.abs(Math.round(p.x)) + Math.abs(Math.round(p.y)) + Math.abs(Math.round(p.z))) === 1;
-    if (isCenter) { setStatus('Center stickers are locked — they define the orientation of each face.', 'info'); return; }
-    st.mesh.material.color.setHex(FACE_HEX[selectedColor]);
-    st.painted = true;
-    updateCounter();
-    clearSolution(); // cube changed — old solution no longer applies
-    bump();
-});
+/* ================= 2D UNFOLDED CUBE NET (Synced Bidirectional!) ================= */
+const netContainer = document.getElementById('cube-2d-net');
+const netFaceEls = {};
+const netTileEls = {}; // `${face}-${r}-${c}` -> element
 
-/* ================= MOVE ENGINE (animated layer turns) ================= */
-const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-function snapQuat(q) {
-    const m = new THREE.Matrix4().makeRotationFromQuaternion(q);
-    const e = m.elements;
-    for (let i = 0; i < 16; i++) e[i] = Math.round(e[i]);
-    return new THREE.Quaternion().setFromRotationMatrix(m);
-}
-function applyMove(token, dur = 300) {
-    return new Promise(res => {
-        const face = token[0];
-        const suf = token.slice(1);
-        const { a, s } = MOVES[face];
-        let angle = -s * Math.PI / 2;
-        if (suf === "'") angle *= -1;
-        else if (suf === '2') angle *= 2;
-        const layer = cubies.filter(g => Math.round(g.position[a]) === s);
-        const pivot = new THREE.Group();
-        cubeGroup.add(pivot);
-        layer.forEach(g => pivot.attach(g));
-        const finalize = () => {
-            pivot.rotation[a] = angle;
-            pivot.updateMatrixWorld(true);
-            layer.forEach(g => {
-                cubeGroup.attach(g);
-                g.position.set(Math.round(g.position.x), Math.round(g.position.y), Math.round(g.position.z));
-                g.quaternion.copy(snapQuat(g.quaternion));
-            });
-            cubeGroup.remove(pivot);
-            res();
-        };
-        if (dur <= 0) { finalize(); return; }
-        const t0 = performance.now();
-        const step = now => {
-            const k = Math.min(1, (now - t0) / dur);
-            pivot.rotation[a] = angle * easeInOut(k);
-            if (k < 1) requestAnimationFrame(step); else finalize();
-        };
-        requestAnimationFrame(step);
+// 4 cols x 3 rows grid positions for standard unfolded net:
+// Row 0: [empty, U, empty, empty]
+// Row 1: [L,     F, R,     B    ]
+// Row 2: [empty, D, empty, empty]
+const NET_LAYOUT = [
+    null, 'U', null, null,
+    'L',  'F', 'R',  'B',
+    null, 'D', null, null
+];
+
+function build2DNet() {
+    netContainer.innerHTML = '';
+    NET_LAYOUT.forEach((face) => {
+        if (!face) {
+            const spacer = document.createElement('div');
+            netContainer.appendChild(spacer);
+            return;
+        }
+        const faceBox = document.createElement('div');
+        faceBox.className = 'net-face';
+        faceBox.title = `${FACE_TITLE[face]} — tap any outer sticker to paint`;
+        netFaceEls[face] = faceBox;
+
+        for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+                const tile = document.createElement('button');
+                tile.type = 'button';
+                const isCenter = r === 1 && c === 1;
+                tile.className = 'net-tile' + (isCenter ? ' center' : '');
+                tile.style.backgroundColor = FACE_CSS[face];
+                tile.addEventListener('click', () => {
+                    if (animating) return;
+                    if (isCenter) {
+                        snapCameraToFace(face);
+                        setStatus(`Snapped camera to ${FACE_TITLE[face]} (center stays locked).`, 'info');
+                        return;
+                    }
+                    paintFaceletAt(face, r, c, selectedColor, true);
+                    snapCameraToFace(face);
+                });
+                netTileEls[`${face}-${r}-${c}`] = tile;
+                faceBox.appendChild(tile);
+            }
+        }
+        netContainer.appendChild(faceBox);
     });
+    highlightFocusedNetFace();
 }
 
-/* ================= READ 3D CUBE → FACELET STRING ================= */
+function highlightFocusedNetFace() {
+    for (const [f, el] of Object.entries(netFaceEls)) {
+        el.classList.toggle('focused', f === focusedFace);
+    }
+}
+
+/* ================= CUBE STATE READ / WRITE / SYNC ================= */
 const _v = new THREE.Vector3();
 function findStickerAt(g, axis, sign) {
-    return g.userData.stickers.find(s => {
+    return g.userData.stickers.find((s) => {
         _v.copy(s.dir).applyQuaternion(g.quaternion);
         const wx = Math.round(_v.x), wy = Math.round(_v.y), wz = Math.round(_v.z);
         return (axis === 'x' && wx === sign && wy === 0 && wz === 0) ||
@@ -925,49 +1244,233 @@ function findStickerAt(g, axis, sign) {
                (axis === 'z' && wz === sign && wx === 0 && wy === 0);
     });
 }
+
+function getStickerObjectAt(face, r, c) {
+    const g = GRID[face];
+    const p = g.rc(r, c);
+    const cubie = cubies.find(
+        (o) => Math.round(o.position.x) === p.x && Math.round(o.position.y) === p.y && Math.round(o.position.z) === p.z
+    );
+    return cubie ? findStickerAt(cubie, g.axis, g.s) : null;
+}
+
+function paintFaceletAt(face, r, c, colorLetter, recordUndo = false) {
+    const st = getStickerObjectAt(face, r, c);
+    if (!st) return;
+    const prevLetter = HEX2LETTER[st.mesh.material.color.getHex()];
+    if (prevLetter === colorLetter) return;
+    if (recordUndo) {
+        paintUndoStack.push({ face, r, c, prevLetter });
+        undoBtn.disabled = false;
+    }
+    st.mesh.material.color.setHex(FACE_HEX[colorLetter]);
+    clearSolution();
+    syncNetAndCounts();
+}
+
 function readFacelets() {
     let str = '';
     for (const f of ['U', 'R', 'F', 'D', 'L', 'B']) {
-        const g = GRID[f];
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-            const p = g.rc(r, c);
-            const cubie = cubies.find(o => Math.round(o.position.x) === p.x && Math.round(o.position.y) === p.y && Math.round(o.position.z) === p.z);
-            const st = findStickerAt(cubie, g.axis, g.s);
-            const letter = st ? HEX2LETTER[st.mesh.material.color.getHex()] : null;
-            if (!letter) return { error: 'Could not read a sticker — please press Reset and paint again.' };
-            str += letter;
+        for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+                const st = getStickerObjectAt(f, r, c);
+                const letter = st ? HEX2LETTER[st.mesh.material.color.getHex()] : null;
+                if (!letter) return { error: 'Could not read a sticker — please press Reset Solved.' };
+                str += letter;
+            }
         }
     }
     return { str };
 }
 
-/* ================= VALIDATION (unsolvable-state guard) ================= */
+function syncNetAndCounts() {
+    const counts = { U: 0, D: 0, F: 0, B: 0, R: 0, L: 0 };
+    for (const f of ['U', 'R', 'F', 'D', 'L', 'B']) {
+        for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+                const st = getStickerObjectAt(f, r, c);
+                const letter = st ? HEX2LETTER[st.mesh.material.color.getHex()] : f;
+                counts[letter] = (counts[letter] || 0) + 1;
+                const tile = netTileEls[`${f}-${r}-${c}`];
+                if (tile) tile.style.backgroundColor = FACE_CSS[letter];
+            }
+        }
+    }
+    for (const letter of PALETTE_ORDER) {
+        const el = swatchCountEls[letter];
+        if (!el) continue;
+        const n = counts[letter] || 0;
+        el.textContent = `${n}/9`;
+        el.className = 'swatch-count ' + (n === 9 ? 'good' : 'bad');
+    }
+}
+
+function paintSolved() {
+    const v = new THREE.Vector3();
+    cubies.forEach((g) => {
+        g.userData.stickers.forEach((s) => {
+            v.copy(s.dir).applyQuaternion(g.quaternion);
+            const d = new THREE.Vector3(Math.round(v.x), Math.round(v.y), Math.round(v.z));
+            s.mesh.material.color.setHex(FACE_HEX[letterForDir(d)]);
+        });
+    });
+    paintUndoStack.length = 0;
+    undoBtn.disabled = true;
+    syncNetAndCounts();
+}
+
+undoBtn.addEventListener('click', () => {
+    if (animating || !paintUndoStack.length) return;
+    const last = paintUndoStack.pop();
+    paintFaceletAt(last.face, last.r, last.c, last.prevLetter, false);
+    undoBtn.disabled = paintUndoStack.length === 0;
+    setStatus('Undid last sticker change.', 'info');
+});
+
+build2DNet();
+syncNetAndCounts();
+
+/* ================= CLICK-TO-PAINT ON 3D CUBE (Zero Drift!) ================= */
+const ray = new THREE.Raycaster();
+const ptr = new THREE.Vector2();
+let downInfo = null;
+
+canvas.addEventListener('pointerdown', (e) => {
+    downInfo = { x: e.clientX, y: e.clientY, t: performance.now() };
+});
+
+canvas.addEventListener('pointerup', (e) => {
+    if (!downInfo) return;
+    const moved = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y);
+    const dt = performance.now() - downInfo.t;
+    downInfo = null;
+    if (moved > 8 || dt > 420 || animating) return;
+
+    const r = canvas.getBoundingClientRect();
+    ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ptr, camera);
+    const hits = ray.intersectObjects(stickerMeshes, false);
+    if (!hits.length) return;
+
+    // Immediately lock auto-rotate if user had turned it on
+    if (autoRotateEnabled) setAutoRotate(false);
+
+    const st = hits[0].object.userData.sticker;
+    const p = st.cubie.position;
+    const isCenter = (Math.abs(Math.round(p.x)) + Math.abs(Math.round(p.y)) + Math.abs(Math.round(p.z))) === 1;
+    if (isCenter) {
+        setStatus('Center stickers are locked because they define each face.', 'info');
+        return;
+    }
+
+    // Find which canonical face/row/col this sticker belongs to so Undo works seamlessly
+    let foundCoord = null;
+    for (const f of ['U', 'R', 'F', 'D', 'L', 'B']) {
+        for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 3; col++) {
+                if (getStickerObjectAt(f, row, col) === st) {
+                    foundCoord = { f, row, col };
+                    break;
+                }
+            }
+            if (foundCoord) break;
+        }
+        if (foundCoord) break;
+    }
+
+    if (foundCoord) {
+        paintFaceletAt(foundCoord.f, foundCoord.row, foundCoord.col, selectedColor, true);
+    } else {
+        st.mesh.material.color.setHex(FACE_HEX[selectedColor]);
+        clearSolution();
+        syncNetAndCounts();
+    }
+});
+
+/* ================= MOVE ANIMATION ENGINE ================= */
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function snapQuat(q) {
+    const m = new THREE.Matrix4().makeRotationFromQuaternion(q);
+    const e = m.elements;
+    for (let i = 0; i < 16; i++) e[i] = Math.round(e[i]);
+    return new THREE.Quaternion().setFromRotationMatrix(m);
+}
+
+function applyMove(token, dur = 300) {
+    return new Promise((res) => {
+        const face = token[0];
+        const suf = token.slice(1);
+        const { a, s } = MOVES[face];
+        let angle = -s * Math.PI / 2;
+        if (suf === "'") angle *= -1;
+        else if (suf === '2') angle *= 2;
+
+        const layer = cubies.filter((g) => Math.round(g.position[a]) === s);
+        const pivot = new THREE.Group();
+        cubeGroup.add(pivot);
+        layer.forEach((g) => pivot.attach(g));
+
+        const finalize = () => {
+            pivot.rotation[a] = angle;
+            pivot.updateMatrixWorld(true);
+            layer.forEach((g) => {
+                cubeGroup.attach(g);
+                g.position.set(Math.round(g.position.x), Math.round(g.position.y), Math.round(g.position.z));
+                g.quaternion.copy(snapQuat(g.quaternion));
+            });
+            cubeGroup.remove(pivot);
+            syncNetAndCounts();
+            res();
+        };
+        if (dur <= 0) { finalize(); return; }
+        const t0 = performance.now();
+        const step = (now) => {
+            const k = Math.min(1, (now - t0) / dur);
+            pivot.rotation[a] = angle * easeInOut(k);
+            if (k < 1) requestAnimationFrame(step);
+            else finalize();
+        };
+        requestAnimationFrame(step);
+    });
+}
+
+/* ================= VALIDATION (Unsolvable State Guard) ================= */
 function validateCubeString(str) {
     const counts = {};
     for (const ch of str) counts[ch] = (counts[ch] || 0) + 1;
     for (const k of ['U', 'R', 'F', 'D', 'L', 'B']) {
-        if ((counts[k] || 0) !== 9) return `Each color must appear exactly 9 times — ${FACE_NAME[k]} currently has ${counts[k] || 0}. Please recheck your colors.`;
+        if ((counts[k] || 0) !== 9) {
+            return `Every color needs exactly 9 stickers — ${FACE_NAME[k]} currently has ${counts[k] || 0}/9. Fix the red-badged color chips above.`;
+        }
     }
     let cube;
-    try { cube = Cube.fromString(str); } catch (e) { return 'Could not parse the cube state — please recheck your colors.'; }
-    const isPerm = a => [...a].sort((x, y) => x - y).every((val, i) => val === i);
-    if (!isPerm(cube.cp) || !isPerm(cube.ep)) return 'Some pieces do not match — a corner or edge has wrong colors. Please recheck them.';
-    const sum = a => a.reduce((x, y) => x + y, 0);
-    if (sum(cube.co) % 3 !== 0) return 'One corner looks twisted on its own — impossible on a real cube. Recheck that corner\'s 3 colors.';
-    if (sum(cube.eo) % 2 !== 0) return 'One edge looks flipped on its own — impossible on a real cube. Recheck that edge\'s 2 colors.';
-    const parity = a => { const b = [...a]; let p = 0; for (let i = 0; i < b.length; i++) { while (b[i] !== i) { const j = b[i]; [b[i], b[j]] = [b[j], b[i]]; p++; } } return p % 2; };
-    if (parity(cube.cp) !== parity(cube.ep)) return 'Two pieces appear swapped — this state is not solvable. Please recheck your colors.';
+    try { cube = Cube.fromString(str); } catch (_) { return 'Could not parse cube state — check your painted stickers.'; }
+    const isPerm = (a) => [...a].sort((x, y) => x - y).every((val, i) => val === i);
+    if (!isPerm(cube.cp) || !isPerm(cube.ep)) return 'A corner or edge has impossible duplicate colors — please check your 2D Cube Map.';
+    const sum = (a) => a.reduce((x, y) => x + y, 0);
+    if (sum(cube.co) % 3 !== 0) return 'One corner appears twisted on its own — check the 3 colors of each corner.';
+    if (sum(cube.eo) % 2 !== 0) return 'One edge appears flipped on its own — check the 2 colors of each edge.';
+    const parity = (a) => {
+        const b = [...a]; let p = 0;
+        for (let i = 0; i < b.length; i++) {
+            while (b[i] !== i) { const j = b[i]; [b[i], b[j]] = [b[j], b[i]]; p++; }
+        }
+        return p % 2;
+    };
+    if (parity(cube.cp) !== parity(cube.ep)) return 'Two pieces appear swapped (parity mismatch) — double-check your colors.';
     return null;
 }
 
-/* ================= SOLVER WORKER (non-blocking) ================= */
+/* ================= KOCIEMBA SOLVER WORKER ================= */
 let solverWorker = null, useWorker = false;
 function initSolver() {
     const CDN1 = 'https://cdn.jsdelivr.net/npm/cubejs@1.3.0/lib/cube.js';
     const CDN2 = 'https://cdn.jsdelivr.net/npm/cubejs@1.3.0/lib/solve.js';
     try {
         const code =
-            'importScripts("' + CDN1 + '");importScripts("' + CDN2 + '");' +
+            `importScripts("${CDN1}");importScripts("${CDN2}");` +
             'Cube.initSolver();' +
             'onmessage=function(e){var d=e.data;try{' +
             'if(d.cmd==="solve"){postMessage({type:"solution",solution:Cube.fromString(d.state).solve()});}' +
@@ -976,25 +1479,31 @@ function initSolver() {
             'postMessage({type:"ready"});';
         solverWorker = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
         useWorker = true;
-        solverWorker.onmessage = e => {
+        solverWorker.onmessage = (e) => {
             const d = e.data;
-            if (d.type === 'ready') setStatus('Solver engine ready. Paint your colors and hit Solve Cube!', 'ok');
+            if (d.type === 'ready') setStatus('Solver ready! Scan with Camera or paint steady 3D stickers, then hit Solve.', 'ok');
             else if (d.type === 'solution') onSolution(d.solution);
             else if (d.type === 'scramble') onScramble(d.scramble);
-            else if (d.type === 'error') { setStatus('Engine error — please recheck the cube state.', 'err'); animating = false; setButtons(true); }
+            else if (d.type === 'error') { setStatus('Solver error — double-check the cube colors.', 'err'); animating = false; setButtons(true); }
         };
         solverWorker.onerror = () => { useWorker = false; fallbackSolver(); };
-    } catch (e) { fallbackSolver(); }
+    } catch (_) { fallbackSolver(); }
 }
 function fallbackSolver() {
     try {
-        if (typeof Cube !== 'undefined') { Cube.initSolver(); setStatus('Solver ready (compatibility mode).', 'ok'); }
-        else setStatus('Solver engine failed to load — please check your internet connection.', 'err');
-    } catch (e) { setStatus('Solver engine failed to load — please check your internet connection.', 'err'); }
+        if (typeof Cube !== 'undefined') {
+            Cube.initSolver();
+            setStatus('Solver ready! Scan with Camera or paint your cube.', 'ok');
+        } else {
+            setStatus('Solver engine failed to load — check internet connection.', 'err');
+        }
+    } catch (_) {
+        setStatus('Solver engine failed to load — check internet connection.', 'err');
+    }
 }
 initSolver();
 
-/* ================= SOLUTION + PLAYBACK ================= */
+/* ================= SOLUTION PLAYBACK ================= */
 function clearSolution() {
     solution = [];
     solIdx = 0;
@@ -1005,28 +1514,34 @@ function clearSolution() {
     playProgress.textContent = '';
     refreshPlayback();
 }
+
 function onSolution(sol) {
     solution = String(sol || '').trim().split(/\s+/).filter(Boolean);
     solIdx = 0;
     animating = false;
     if (!solution.length) {
-        setStatus('The cube is already solved. Nothing to do!', 'ok');
+        setStatus('Your cube is already solved!', 'ok');
         setButtons(true);
         return;
     }
     solEmpty.style.display = 'none';
     movesBox.innerHTML = '';
-    solution.forEach((mv, i) => {
-        const chip = document.createElement('span');
+    solution.forEach((mv, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
         chip.className = 'move-chip';
         chip.textContent = mv;
+        chip.title = `Jump to step ${idx + 1}`;
+        chip.addEventListener('click', () => jumpTo(idx + 1));
         movesBox.appendChild(chip);
     });
-    solState.textContent = solution.length + ' moves';
-    setStatus('Solved in ' + solution.length + ' moves! Press play or step through them one by one.', 'ok');
+    solState.textContent = `${solution.length} moves`;
+    setStatus(`Solved in ${solution.length} moves! Press Play or step through each turn.`, 'ok');
+    snapCameraToFace('ISO');
     setButtons(true);
     refreshPlayback();
 }
+
 function highlightChip(i) {
     document.querySelectorAll('.move-chip').forEach((c, j) => {
         c.classList.toggle('now', j === i);
@@ -1036,7 +1551,6 @@ function highlightChip(i) {
 const speed = () => parseInt(speedSelect.value, 10) || 340;
 
 pbNext.addEventListener('click', async () => {
-    bump();
     if (animating || solIdx >= solution.length) return;
     animating = true; refreshPlayback();
     highlightChip(solIdx);
@@ -1044,8 +1558,8 @@ pbNext.addEventListener('click', async () => {
     solIdx++;
     animating = false; refreshPlayback();
 });
+
 pbPrev.addEventListener('click', async () => {
-    bump();
     if (animating || solIdx <= 0) return;
     animating = true; refreshPlayback();
     solIdx--;
@@ -1053,40 +1567,49 @@ pbPrev.addEventListener('click', async () => {
     await applyMove(invert(solution[solIdx]), speed());
     animating = false; refreshPlayback();
 });
+
 async function jumpTo(target) {
-    if (animating) return;
+    if (animating || !solution.length) return;
     animating = true; refreshPlayback();
     while (solIdx < target) { await applyMove(solution[solIdx], 0); solIdx++; }
     while (solIdx > target) { solIdx--; await applyMove(invert(solution[solIdx]), 0); }
     animating = false; refreshPlayback();
 }
-pbFirst.addEventListener('click', () => { bump(); jumpTo(0); });
-pbLast.addEventListener('click', () => { bump(); jumpTo(solution.length); });
+pbFirst.addEventListener('click', () => jumpTo(0));
+pbLast.addEventListener('click', () => jumpTo(solution.length));
+
 pbPlay.addEventListener('click', async () => {
-    bump();
     if (playing) { playing = false; return; }
     if (animating || !solution.length) return;
-    if (solIdx >= solution.length) { await jumpTo(0); }
+    if (solIdx >= solution.length) await jumpTo(0);
     playing = true; animating = true; refreshPlayback();
     while (playing && solIdx < solution.length) {
         highlightChip(solIdx);
         await applyMove(solution[solIdx], speed());
         solIdx++;
-        playProgress.textContent = 'Move ' + solIdx + ' / ' + solution.length;
+        playProgress.textContent = `Move ${solIdx} / ${solution.length}`;
     }
     playing = false; animating = false;
     if (solIdx === solution.length) {
-        playProgress.textContent = 'Solved! 🎉';
-        setStatus('Cube solved! Follow the same moves on your real cube.', 'ok');
+        playProgress.textContent = 'Solved! ✓';
+        setStatus('Cube solved! Copy the exact same moves on your physical cube.', 'ok');
     }
     refreshPlayback();
 });
 
+copyAlgoBtn.addEventListener('click', () => {
+    if (!solution.length) return;
+    window.safeCopyText(solution.join(' ')).then(() => {
+        const old = copyAlgoBtn.innerHTML;
+        copyAlgoBtn.innerHTML = '<i class="fas fa-check mr-1 text-[#00E676]"></i>Copied';
+        setTimeout(() => { copyAlgoBtn.innerHTML = old; }, 1400);
+    });
+});
+
 /* ================= SOLVE / SCRAMBLE / RESET / DEMO / SHARE ================= */
 solveBtn.addEventListener('click', () => {
-    bump();
     if (animating) return;
-    if (typeof Cube === 'undefined') { setStatus('Solver engine is still loading — please check your connection and refresh.', 'err'); return; }
+    if (typeof Cube === 'undefined') { setStatus('Solver still loading — please wait a second.', 'err'); return; }
     const { str, error } = readFacelets();
     if (error) { setStatus(error, 'err'); return; }
     const invalid = validateCubeString(str);
@@ -1094,14 +1617,14 @@ solveBtn.addEventListener('click', () => {
     clearSolution();
     animating = true;
     setButtons(false);
-    setStatus('Solving… computing the optimal formula', 'info');
+    setStatus('Computing optimal Kociemba solution…', 'info');
     if (useWorker && solverWorker) {
         solverWorker.postMessage({ cmd: 'solve', state: str });
     } else {
         setTimeout(() => {
             try { onSolution(Cube.fromString(str).solve()); }
-            catch (e) { setStatus('Solve failed — please recheck the cube state.', 'err'); animating = false; setButtons(true); }
-        }, 50);
+            catch (_) { setStatus('Solve failed — recheck your cube state.', 'err'); animating = false; setButtons(true); }
+        }, 40);
     }
 });
 
@@ -1109,7 +1632,7 @@ function randomScramble() {
     const faces = 'URFDLB';
     const out = [];
     let last = '';
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 20; i++) {
         let f;
         do { f = faces[Math.floor(Math.random() * 6)]; } while (f === last);
         last = f;
@@ -1118,134 +1641,329 @@ function randomScramble() {
     }
     return out.join(' ');
 }
+
 async function onScramble(scr) {
     const tokens = String(scr).trim().split(/\s+/).filter(Boolean);
     animating = true; setButtons(false);
-    for (const tk of tokens) await applyMove(tk, 105);
+    snapCameraToFace('ISO');
+    for (const tk of tokens) await applyMove(tk, 90);
     animating = false; setButtons(true);
-    setStatus('Scrambled: ' + scr, 'info');
+    setStatus(`Scrambled: ${scr}`, 'info');
 }
+
 scrambleBtn.addEventListener('click', () => {
-    bump();
     if (animating) return;
     clearSolution();
-    setStatus('Mixing the cube…', 'info');
+    setStatus('Scrambling cube…', 'info');
     animating = true; setButtons(false);
     if (useWorker && solverWorker) solverWorker.postMessage({ cmd: 'scramble' });
     else onScramble(randomScramble());
 });
 
 resetBtn.addEventListener('click', () => {
-    bump();
     if (animating) return;
     paintSolved();
     clearSolution();
-    setStatus('Cube reset to its solved state.', 'ok');
+    setStatus('Cube reset to solved state.', 'ok');
 });
 
-// Famous "superflip" pattern — every edge flipped in place
 demoBtn.addEventListener('click', async () => {
-    bump();
     if (animating) return;
     paintSolved();
     clearSolution();
+    snapCameraToFace('ISO');
     const demo = "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2".split(' ');
     animating = true; setButtons(false);
-    setStatus('Loading demo pattern (Superflip)…', 'info');
-    for (const tk of demo) await applyMove(tk, 110);
+    setStatus('Loading Superflip pattern…', 'info');
+    for (const tk of demo) await applyMove(tk, 95);
     animating = false; setButtons(true);
-    cubies.forEach(g => g.userData.stickers.forEach(s => s.painted = true));
-    updateCounter();
-    setStatus('Demo state loaded — the famous "Superflip". Now hit Solve Cube!', 'ok');
+    setStatus('Superflip loaded! Hit Solve Cube to compute the optimal solution.', 'ok');
 });
 
 function shareCubeLink() {
-    bump();
     if (animating) return;
     const { str, error } = readFacelets();
     if (error) { setStatus(error, 'err'); return; }
     const url = location.origin + location.pathname + '#state=' + str;
-    const done = () => setStatus('State link copied! Share it with your friends.', 'ok');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done).catch(() => setStatus('Copy failed — copy the URL from the address bar instead.', 'err'));
-    } else {
-        location.hash = 'state=' + str;
-        setStatus('Copy the URL from your address bar to share this cube state.', 'info');
-    }
+    window.safeCopyText(url)
+        .then(() => setStatus('Shareable cube state link copied!', 'ok'))
+        .catch(() => {
+            location.hash = 'state=' + str;
+            setStatus('Link added to address bar — copy it to share!', 'info');
+        });
 }
 copyLinkBtn.addEventListener('click', shareCubeLink);
 shareTopBtn.addEventListener('click', shareCubeLink);
 
-/* ================= LOAD SHARED STATE FROM URL (#state=...) ================= */
+/* ================= LOAD SHARED STATE FROM URL HASH ================= */
 (function loadFromHash() {
     const m = location.hash.match(/state=([URFDLB]{54})/i);
     if (!m) return;
     const str = m[1].toUpperCase();
-    if (typeof Cube !== 'undefined') {
-        const invalid = validateCubeString(str);
-        if (invalid) { setStatus('The shared cube state is invalid: ' + invalid, 'err'); return; }
-    }
     let i = 0;
     for (const f of ['U', 'R', 'F', 'D', 'L', 'B']) {
-        const g = GRID[f];
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-            const ch = str[i++];
-            const p = g.rc(r, c);
-            const cubie = cubies.find(o => Math.round(o.position.x) === p.x && Math.round(o.position.y) === p.y && Math.round(o.position.z) === p.z);
-            const st = findStickerAt(cubie, g.axis, g.s);
-            if (st) { st.mesh.material.color.setHex(FACE_HEX[ch]); st.painted = true; }
+        for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+                const st = getStickerObjectAt(f, r, c);
+                if (st) st.mesh.material.color.setHex(FACE_HEX[str[i]]);
+                i++;
+            }
         }
     }
-    updateCounter();
-    setStatus('Shared cube state loaded — hit Solve Cube to see the solution!', 'ok');
+    syncNetAndCounts();
+    setStatus('Shared cube loaded — press Solve Cube!', 'ok');
 })();
 
-refreshPlayback();
+/* ==========================================================================
+   LIVE CAMERA 3×3 COLOR SCANNER (Guided 6-Face Capture + HSV Classifier)
+   ========================================================================== */
+const camModal = document.getElementById('camera-modal');
+const camVideo = document.getElementById('cam-video');
+const camSampleCanvas = document.getElementById('cam-sample-canvas');
+const camSampleCtx = camSampleCanvas.getContext('2d', { willReadFrequently: true });
+const camErrorBox = document.getElementById('cam-error-box');
+const camErrorMsg = document.getElementById('cam-error-msg');
+const camStepSub = document.getElementById('cam-step-sub');
+const camGuideText = document.getElementById('cam-guide-text');
+const camFaceTabs = document.getElementById('cam-face-tabs');
+const camCapturedGrid = document.getElementById('cam-captured-grid');
+const camDots = [...document.querySelectorAll('.cam-dot')];
 
-/* ================= HIDDEN SELF-TEST HOOK (dev QA only) ================= */
-if (new URLSearchParams(location.search).has('selftest')) {
-    setTimeout(async () => {
-        try {
-            const scr = randomScramble().split(' ');
-            for (const tk of scr) await applyMove(tk, 0);
-            const { str, error } = readFacelets();
-            const invalid = error || validateCubeString(str);
-            let sol = null, solved = false;
-            if (!invalid && typeof Cube !== 'undefined') {
-                Cube.initSolver();
-                sol = Cube.fromString(str).solve();
-                for (const tk of sol.split(' ')) await applyMove(tk, 0);
-                solved = readFacelets().str === 'UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB';
-            }
-            document.title = 'SELFTEST | invalid=' + invalid + ' | sol=' + sol + ' | solved=' + solved;
-        } catch (e) {
-            document.title = 'SELFTEST ERROR | ' + e.message + ' || ' + String(e.stack).split('\n').slice(0, 3).join(' @@ ');
-        }
-    }, 2000);
+const SCAN_STEPS = [
+    { face: 'F', label: 'Front (Green)',  guide: 'Hold <strong>Green</strong> center facing camera with <strong>White</strong> on top.' },
+    { face: 'R', label: 'Right (Red)',    guide: 'Turn cube left so <strong>Red</strong> center faces camera (<strong>White</strong> on top).' },
+    { face: 'B', label: 'Back (Blue)',    guide: 'Turn cube left so <strong>Blue</strong> center faces camera (<strong>White</strong> on top).' },
+    { face: 'L', label: 'Left (Orange)',  guide: 'Turn cube left so <strong>Orange</strong> center faces camera (<strong>White</strong> on top).' },
+    { face: 'U', label: 'Top (White)',    guide: 'Tilt top toward camera so <strong>White</strong> faces camera (<strong>Green</strong> at bottom).' },
+    { face: 'D', label: 'Bottom (Yellow)',guide: 'Tilt bottom toward camera so <strong>Yellow</strong> faces camera (<strong>Green</strong> at top).' }
+];
+
+let camStream = null;
+let camFacing = 'environment';
+let camLoopId = null;
+let camStepIdx = 0;
+let camScannedFaces = new Set();
+let camLiveColors = Array(9).fill('F');
+let camCapturedColors = Array(9).fill('F');
+
+function rgbToHsv(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const d = max - min;
+    let h = 0;
+    if (d !== 0) {
+        if (max === r) h = ((g - b) / d) % 6;
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h *= 60;
+        if (h < 0) h += 360;
+    }
+    const s = max === 0 ? 0 : d / max;
+    return { h, s, v: max };
 }
-</script>
 
-<!-- 🚀 Custom 3D Tilt JavaScript Engine (algorithm cards) -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const cards = document.querySelectorAll('.tilt-element');
-        cards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -12;
-                const rotateY = ((x - centerX) / centerX) * 12;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+function classifyStickerRGB(r, g, b) {
+    const { h, s, v } = rgbToHsv(r, g, b);
+    // Low saturation + reasonably bright = White
+    if (s < 0.24 && v > 0.42) return 'U';
+    // Hue buckets tuned for indoor LED / daylight sticker lighting
+    if (h >= 190 && h <= 275) return 'B'; // Blue
+    if (h >= 82 && h < 190) return 'F';   // Green
+    if (h >= 46 && h < 82) return 'D';    // Yellow
+    if (h >= 16 && h < 46) return 'L';    // Orange
+    return 'R';                           // Red (0..16 or 275..360)
+}
+
+function sampleCameraFrame() {
+    if (!camStream || camVideo.readyState < 2) return;
+    const vw = camVideo.videoWidth;
+    const vh = camVideo.videoHeight;
+    if (!vw || !vh) return;
+
+    const size = 240;
+    camSampleCanvas.width = size;
+    camSampleCanvas.height = size;
+
+    // Crop centered square matching object-cover + ~66% reticle span
+    const minSide = Math.min(vw, vh);
+    const cropSpan = minSide * 0.66;
+    const sx = (vw - cropSpan) / 2;
+    const sy = (vh - cropSpan) / 2;
+
+    camSampleCtx.drawImage(camVideo, sx, sy, cropSpan, cropSpan, 0, 0, size, size);
+
+    const stepFace = SCAN_STEPS[camStepIdx].face;
+    const cellSize = size / 3;
+
+    for (let idx = 0; idx < 9; idx++) {
+        const row = Math.floor(idx / 3);
+        const col = idx % 3;
+        if (idx === 4) {
+            camLiveColors[4] = stepFace;
+            camDots[4].style.backgroundColor = FACE_CSS[stepFace];
+            continue;
+        }
+        const cx = Math.floor((col + 0.5) * cellSize);
+        const cy = Math.floor((row + 0.5) * cellSize);
+        const patch = camSampleCtx.getImageData(cx - 6, cy - 6, 12, 12).data;
+        let tr = 0, tg = 0, tb = 0, count = 0;
+        for (let p = 0; p < patch.length; p += 4) {
+            tr += patch[p]; tg += patch[p + 1]; tb += patch[p + 2]; count++;
+        }
+        const letter = classifyStickerRGB(tr / count, tg / count, tb / count);
+        camLiveColors[idx] = letter;
+        camDots[idx].style.backgroundColor = FACE_CSS[letter];
+    }
+}
+
+function renderCapturedPreview() {
+    const stepFace = SCAN_STEPS[camStepIdx].face;
+    camCapturedGrid.innerHTML = '';
+    camCapturedColors.forEach((letter, idx) => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'rounded-md border border-black/40 transition hover:scale-105';
+        cell.style.backgroundColor = FACE_CSS[idx === 4 ? stepFace : letter];
+        cell.title = idx === 4 ? 'Center locked' : 'Tap to cycle color';
+        if (idx !== 4) {
+            cell.addEventListener('click', () => {
+                const next = PALETTE_ORDER[(PALETTE_ORDER.indexOf(camCapturedColors[idx]) + 1) % PALETTE_ORDER.length];
+                camCapturedColors[idx] = next;
+                renderCapturedPreview();
             });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-            });
-        });
+        }
+        camCapturedGrid.appendChild(cell);
     });
-</script>
+}
 
+function renderCameraStepUI() {
+    const step = SCAN_STEPS[camStepIdx];
+    camStepSub.textContent = `Step ${camStepIdx + 1} of 6 · ${step.label}`;
+    camGuideText.innerHTML = step.guide;
+
+    // Seed preview from current 3D cube state for this face
+    camCapturedColors = [];
+    for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+            const st = getStickerObjectAt(step.face, r, c);
+            camCapturedColors.push(st ? HEX2LETTER[st.mesh.material.color.getHex()] : step.face);
+        }
+    }
+    camCapturedColors[4] = step.face;
+    renderCapturedPreview();
+
+    camFaceTabs.innerHTML = '';
+    SCAN_STEPS.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const done = camScannedFaces.has(s.face);
+        b.className = 'face-btn ' + (i === camStepIdx ? 'active' : '');
+        b.innerHTML = `<span class="face-dot" style="background:${FACE_CSS[s.face]};"></span>${s.face}${done ? ' ✓' : ''}`;
+        b.addEventListener('click', () => {
+            camStepIdx = i;
+            renderCameraStepUI();
+        });
+        camFaceTabs.appendChild(b);
+    });
+}
+
+async function startCameraStream() {
+    stopCameraStream();
+    camErrorBox.classList.add('hidden');
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        camErrorMsg.textContent = 'Camera API unavailable in this browser or non-HTTPS page.';
+        camErrorBox.classList.remove('hidden');
+        return;
+    }
+
+    try {
+        try {
+            camStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: camFacing }, width: { ideal: 720 }, height: { ideal: 720 } },
+                audio: false
+            });
+        } catch (_) {
+            camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+        camVideo.srcObject = camStream;
+        await camVideo.play();
+        camLoopId = setInterval(sampleCameraFrame, 150);
+    } catch (err) {
+        camErrorMsg.textContent = err?.name === 'NotAllowedError'
+            ? 'Camera permission was blocked. Allow access and tap Retry.'
+            : 'Could not open camera on this device.';
+        camErrorBox.classList.remove('hidden');
+    }
+}
+
+function stopCameraStream() {
+    if (camLoopId) { clearInterval(camLoopId); camLoopId = null; }
+    if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+    }
+    camVideo.srcObject = null;
+}
+
+function openCameraModal() {
+    if (animating) return;
+    if (autoRotateEnabled) setAutoRotate(false);
+    camStepIdx = 0;
+    camModal.classList.remove('hidden');
+    camModal.classList.add('flex');
+    renderCameraStepUI();
+    startCameraStream();
+}
+
+function closeCameraModal() {
+    stopCameraStream();
+    camModal.classList.add('hidden');
+    camModal.classList.remove('flex');
+}
+
+document.getElementById('btn-open-camera').addEventListener('click', openCameraModal);
+document.getElementById('btn-open-camera-top').addEventListener('click', openCameraModal);
+document.getElementById('btn-cam-close').addEventListener('click', closeCameraModal);
+document.getElementById('btn-cam-done').addEventListener('click', () => {
+    closeCameraModal();
+    setStatus('Camera scan applied! Verify 9/9 color counts and hit Solve Cube.', 'ok');
+});
+document.getElementById('btn-cam-retry').addEventListener('click', startCameraStream);
+document.getElementById('btn-cam-flip').addEventListener('click', () => {
+    camFacing = camFacing === 'environment' ? 'user' : 'environment';
+    startCameraStream();
+});
+
+document.getElementById('btn-cam-capture').addEventListener('click', () => {
+    const stepFace = SCAN_STEPS[camStepIdx].face;
+    camCapturedColors = [...camLiveColors];
+    camCapturedColors[4] = stepFace;
+    renderCapturedPreview();
+});
+
+document.getElementById('btn-cam-apply-next').addEventListener('click', () => {
+    const step = SCAN_STEPS[camStepIdx];
+    for (let idx = 0; idx < 9; idx++) {
+        if (idx === 4) continue;
+        const r = Math.floor(idx / 3);
+        const c = idx % 3;
+        paintFaceletAt(step.face, r, c, camCapturedColors[idx], false);
+    }
+    camScannedFaces.add(step.face);
+    snapCameraToFace(step.face);
+
+    if (camStepIdx < SCAN_STEPS.length - 1) {
+        camStepIdx++;
+        renderCameraStepUI();
+    } else {
+        closeCameraModal();
+        snapCameraToFace('ISO');
+        setStatus('All 6 faces scanned! Check 9/9 color counts and tap Solve Cube.', 'ok');
+    }
+});
+
+refreshPlayback();
+</script>
 </body>
 </html>
