@@ -1,312 +1,1155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- 🚀 High-CPC SEO Meta Tags -->
-    <title>Real-Time Crypto Futures & SIP ROI Calculator | Velqur</title>
-    <meta name="description" content="Live Binance crypto price tracker, perpetual futures profit/loss calculator, liquidation risk estimator, and Indian stock market SIP compounding calculator.">
-    <meta name="keywords" content="Live crypto price calculator, Binance futures PnL, ZebPay crypto trading, Groww SIP returns, Angel One margin checker, Crypto liquidation price calculator">
-    <meta name="robots" content="index, follow">
+    <!-- Primary SEO Meta Tags -->
+    <title>Crypto Futures PnL, Liquidation &amp; Indian SIP ROI Calculator | Live Binance | Velqur</title>
+    <meta name="description" content="Free live Binance crypto futures PnL, leverage, liquidation price, and risk-reward calculator alongside an Indian mutual fund SIP, Step-Up SIP, and Lumpsum wealth compounding calculator with visual charts.">
+    <meta name="keywords" content="Binance futures PnL calculator, crypto liquidation price calculator, crypto leverage ROI calculator, Indian SIP calculator INR, Step-Up SIP calculator, mutual fund lumpsum calculator, Groww SIP returns, Velqur Tools">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#00A859">
+    <link rel="canonical" href="https://velqur.in/crypto-calculator">
 
-    <!-- 💰 Google AdSense Code -->
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Velqur Tools">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://velqur.in/crypto-calculator">
+    <meta property="og:title" content="Live Crypto Futures PnL &amp; Indian Step-Up SIP ROI Calculator | Velqur">
+    <meta property="og:description" content="Real-time Binance 24h market prices, futures leverage &amp; liquidation calculator, plus Indian SIP &amp; Step-Up wealth compounding models.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Crypto Futures &amp; Indian SIP ROI Calculator | Velqur">
+    <meta name="twitter:description" content="Calculate Binance futures PnL, liquidation, fees &amp; Indian Step-Up SIP returns instantly in your browser.">
+
+    <!-- Structured Data (JSON-LD WebApplication + Breadcrumb + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Velqur Home", "item": "https://velqur.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools Hub", "item": "https://velqur.in/tools" },
+            { "@type": "ListItem", "position": 3, "name": "Crypto & SIP Calculator", "item": "https://velqur.in/crypto-calculator" }
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Velqur Crypto Futures & Indian SIP ROI Calculator",
+          "url": "https://velqur.in/crypto-calculator",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "description": "Browser-native financial calculator combining live Binance spot tickers, leveraged futures PnL/liquidation/risk-reward estimation, and Indian mutual fund SIP, Step-Up SIP, and Lumpsum compounding charts.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "author": { "@type": "Organization", "name": "Velqur", "url": "https://velqur.in/" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is the Crypto Futures liquidation price estimated?",
+              "acceptedAnswer": { "@type": "Answer", "text": "For an isolated Long position, liquidation occurs near Entry * (1 - 1/Leverage + Maintenance Margin Rate). For a Short position, it occurs near Entry * (1 + 1/Leverage - Maintenance Margin Rate). Actual exchange liquidation also factors in funding fees and tier brackets." }
+            },
+            {
+              "@type": "Question",
+              "name": "What is a Step-Up SIP in Indian mutual funds?",
+              "acceptedAnswer": { "@type": "Answer", "text": "A Step-Up SIP automatically increases your monthly investment by a fixed percentage every year (for example, 10% annually as your income grows), dramatically accelerating long-term compounding compared to a flat SIP." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this calculator store my portfolio or trading numbers?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. All financial calculations run 100% locally inside your browser. Only public market prices are fetched directly from Binance." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google AdSense Code -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        'hc-green': 'var(--hc-green)',
+                        'hc-neon': 'var(--hc-neon)',
+                        'text-primary': 'var(--text-primary)',
+                        'text-secondary': 'var(--text-secondary)',
+                        'border-glass-subtle': 'var(--border-glass-subtle)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ==========================================================================
+           DUAL THEME TOKENS (Synced with Velqur Ecosystem `hc_theme`)
+           ========================================================================== */
+        :root {
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+            --bg-page: #F4F9F6;
+            --bg-surface: #FFFFFF;
+            --bg-input: #F0F5F2;
+            --bg-glass: rgba(255, 255, 255, 0.84);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.94);
+            --border-glass: rgba(255, 255, 255, 0.92);
+            --border-glass-subtle: rgba(17, 27, 33, 0.09);
+            --text-primary: #111B21;
+            --text-secondary: #54656F;
+            --shadow-glass: 0 20px 42px -12px rgba(0, 168, 89, 0.13);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #060A0D;
+            --bg-surface: #0E161C;
+            --bg-input: #091016;
+            --bg-glass: rgba(14, 22, 28, 0.80);
+            --bg-glass-heavy: rgba(8, 13, 18, 0.92);
+            --border-glass: rgba(0, 230, 118, 0.15);
+            --border-glass-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #E9EDEF;
+            --text-secondary: #94A3B8;
+            --shadow-glass: 0 26px 52px -14px rgba(0, 0, 0, 0.86);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(115px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        .orb-1 { width: 42vw; height: 42vw; background: rgba(0, 168, 89, 0.22); top: -12%; left: -8%; }
+        .orb-2 { width: 38vw; height: 38vw; background: rgba(56, 189, 248, 0.16); bottom: -8%; right: -6%; }
+
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-glass), inset 0 1px 0 var(--border-glass);
+            border-radius: 24px;
+        }
+
+        .field-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass-subtle);
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .field-input:focus {
+            outline: none;
+            border-color: var(--hc-green);
+            box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.16);
+        }
+
+        .coin-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid var(--border-glass-subtle);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .coin-pill:hover { border-color: var(--hc-green); color: var(--text-primary); }
+        .coin-pill.active {
+            background: linear-gradient(135deg, #00A859, #007A40);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 6px 16px -4px rgba(0, 168, 89, 0.45);
+        }
+
+        .seg-btn {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .seg-btn.long-active {
+            background: linear-gradient(135deg, #00A859, #059669);
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px -6px rgba(0, 168, 89, 0.55);
+        }
+        .seg-btn.short-active {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px -6px rgba(239, 68, 68, 0.55);
+        }
+        .seg-btn.blue-active {
+            background: linear-gradient(135deg, #0284C7, #2563EB);
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+        }
+
+        .preset-chip {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-input);
+            border: 1px solid var(--border-glass-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .preset-chip:hover { border-color: var(--hc-green); color: var(--hc-green); }
+
+        .theme-switch {
+            width: 56px; height: 30px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 3px; cursor: pointer;
+        }
+        .theme-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px);
+            background: #1B2831;
+            color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
+
+        input[type="range"] {
+            accent-color: #00A859;
+            cursor: pointer;
+        }
+
+        .donut-ring {
+            transition: stroke-dasharray 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
 </head>
-<body class="bg-[#0B141A] text-gray-200 font-sans antialiased">
+<body class="antialiased">
 
-    <!-- Navbar -->
-    <nav class="border-b border-gray-800 bg-[#111B21] p-4 sticky top-0 z-50 shadow-lg">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="tools.html" class="text-xl font-bold text-green-500 hover:text-green-400 transition"><i class="fas fa-arrow-left mr-2"></i> Back to Tools</a>
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
-                <span class="text-xs font-mono text-gray-400">BINANCE FEED LIVE</span>
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- ================= UNIFIED VELQUR HEADER ================= -->
+    <header class="sticky top-0 z-50 border-b border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <svg viewBox="0 0 64 64" class="w-9 h-9 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqFinNav" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqFinNav)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight block">Velqur</span>
+                    <span class="text-[9.5px] font-bold tracking-[0.22em] uppercase text-hc-green dark:text-hc-neon">Finance &amp; ROI</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Haal Chaal</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="#futures-engine" class="text-hc-green dark:text-hc-neon font-bold">Futures</a>
+                <a href="#sip-engine" class="hover:text-hc-green dark:hover:text-hc-neon transition">Indian SIP</a>
+                <a href="#faq" class="hover:text-hc-green dark:hover:text-hc-neon transition">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="tools.html" class="text-xs font-bold px-3 py-2 rounded-xl bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/25 hover:bg-hc-green hover:text-white transition">
+                    <i class="fas fa-arrow-left mr-1"></i>Tools
+                </a>
+                <button type="button" id="themeBtn" class="theme-switch" aria-label="Toggle Light and Dark Theme">
+                    <div class="theme-thumb"><i class="fas fa-moon" id="themeIcon"></i></div>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Container -->
-    <main class="max-w-6xl mx-auto p-6 py-10">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
-        <div class="text-center mb-10">
-            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-3">Crypto & Stock <span class="text-green-500">Live ROI</span></h1>
-            <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">Real-time spot/futures market data with automated liquidation and equity compounding models.</p>
-        </div>
+        <!-- ================= HERO ================= -->
+        <header class="text-center max-w-3xl mx-auto mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hc-green/12 border border-hc-green/25 text-hc-green dark:text-hc-neon text-[11px] font-bold uppercase tracking-widest mb-4">
+                <span class="w-2 h-2 rounded-full bg-[#00E676] animate-pulse"></span>
+                Live Binance 24h Market Feed · Real-Time Calculations
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                Crypto Futures &amp; <span class="text-hc-green dark:text-hc-neon">Indian SIP ROI</span>
+            </h1>
+            <p class="text-text-secondary text-sm sm:text-base">
+                Plan leveraged crypto trades with exact liquidation, fees, and risk-reward ratios — or project long-term Indian mutual fund SIP &amp; Step-Up compounding.
+            </p>
+        </header>
 
-        <!-- Live Price Ticker Strip -->
-        <div class="bg-[#111B21] border border-gray-800 rounded-xl p-4 mb-8 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-yellow-500/10 text-yellow-500 flex items-center justify-center font-bold text-xl"><i class="fab fa-bitcoin"></i></div>
-                <div>
-                    <div class="text-xs text-gray-400 font-medium">Selected Asset Live Price</div>
-                    <div id="live-price-display" class="text-2xl font-mono font-bold text-white">$0.00</div>
+        <!-- ================= LIVE BINANCE 24H TICKER BAR ================= -->
+        <section class="glass-panel p-4 sm:p-5 mb-8" aria-label="Live Binance 24h price ticker">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Left: Price + 24h Change -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 border border-amber-500/25 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fab fa-bitcoin"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="tickerSymbolLabel" class="text-xs font-bold uppercase tracking-wider text-text-secondary">BTC / USDT Spot</span>
+                            <span id="tickerChangeBadge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500">+0.00%</span>
+                        </div>
+                        <div class="flex items-baseline gap-2.5 mt-0.5">
+                            <span id="live-price-display" class="text-2xl sm:text-3xl font-mono font-extrabold text-text-primary">$0.00</span>
+                            <span id="live-price-inr" class="text-xs font-mono font-semibold text-text-secondary">≈ ₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- 24h High / Low Stats -->
+                    <div class="hidden sm:flex items-center gap-5 pl-4 border-l border-border-glass-subtle text-xs font-mono">
+                        <div>
+                            <div class="text-text-secondary text-[10px] uppercase">24h High</div>
+                            <div id="tickerHigh" class="font-bold text-text-primary mt-0.5">--</div>
+                        </div>
+                        <div>
+                            <div class="text-text-secondary text-[10px] uppercase">24h Low</div>
+                            <div id="tickerLow" class="font-bold text-text-primary mt-0.5">--</div>
+                        </div>
+                        <div>
+                            <div class="text-text-secondary text-[10px] uppercase">USD/INR</div>
+                            <div id="fxRateLabel" class="font-bold text-hc-green dark:text-hc-neon mt-0.5">₹84.50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Asset Selector + Refresh -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="asset-selector" onchange="onAssetChanged()" class="field-input !w-auto font-mono text-xs sm:text-sm font-bold py-2.5">
+                        <option value="BTCUSDT">BTC / USDT (Bitcoin)</option>
+                        <option value="ETHUSDT">ETH / USDT (Ethereum)</option>
+                        <option value="SOLUSDT">SOL / USDT (Solana)</option>
+                        <option value="BNBUSDT">BNB / USDT (BNB)</option>
+                        <option value="XRPUSDT">XRP / USDT (Ripple)</option>
+                        <option value="DOGEUSDT">DOGE / USDT (Dogecoin)</option>
+                        <option value="ADAUSDT">ADA / USDT (Cardano)</option>
+                        <option value="AVAXUSDT">AVAX / USDT (Avalanche)</option>
+                        <option value="LINKUSDT">LINK / USDT (Chainlink)</option>
+                        <option value="SUIUSDT">SUI / USDT (Sui)</option>
+                        <option value="TONUSDT">TON / USDT (Toncoin)</option>
+                        <option value="NEARUSDT">NEAR / USDT (NEAR)</option>
+                    </select>
+                    <button type="button" onclick="fetchLivePrice(true)" class="px-3.5 py-2.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle hover:border-hc-green text-text-primary text-xs font-bold transition flex items-center gap-1.5" title="Refresh Binance Price">
+                        <i class="fas fa-sync-alt text-hc-green" id="sync-icon"></i>
+                        <span class="hidden sm:inline">Sync</span>
+                    </button>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <select id="asset-selector" onchange="fetchLivePrice()" class="bg-[#0B141A] border border-gray-700 rounded-lg px-4 py-2 text-white text-sm focus:outline-none focus:border-green-500 font-mono">
-                    <option value="BTCUSDT">Bitcoin (BTC / USDT)</option>
-                    <option value="ETHUSDT">Ethereum (ETH / USDT)</option>
-                    <option value="SOLUSDT">Solana (SOL / USDT)</option>
-                    <option value="BNBUSDT">BNB (BNB / USDT)</option>
-                    <option value="XRPUSDT">Ripple (XRP / USDT)</option>
-                    <option value="DOGEUSDT">Dogecoin (DOGE / USDT)</option>
-                    <option value="ADAUSDT">Cardano (ADA / USDT)</option>
-                    <option value="AVAXUSDT">Avalanche (AVAX / USDT)</option>
-                    <option value="LINKUSDT">Chainlink (LINK / USDT)</option>
-                    <option value="NEARUSDT">NEAR Protocol (NEAR / USDT)</option>
-                </select>
-                <button onclick="fetchLivePrice()" class="bg-gray-800 hover:bg-gray-700 text-gray-200 px-3 py-2 rounded-lg text-sm transition" title="Refresh Price"><i class="fas fa-sync-alt" id="sync-icon"></i></button>
+
+            <!-- Quick Coin Switcher Pills -->
+            <div class="mt-3.5 pt-3.5 border-t border-border-glass-subtle flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5" id="quickCoinPills">
+                    <button type="button" class="coin-pill active" data-sym="BTCUSDT">BTC</button>
+                    <button type="button" class="coin-pill" data-sym="ETHUSDT">ETH</button>
+                    <button type="button" class="coin-pill" data-sym="SOLUSDT">SOL</button>
+                    <button type="button" class="coin-pill" data-sym="BNBUSDT">BNB</button>
+                    <button type="button" class="coin-pill" data-sym="XRPUSDT">XRP</button>
+                    <button type="button" class="coin-pill" data-sym="DOGEUSDT">DOGE</button>
+                </div>
+                <span id="tickerStatusText" class="text-[11px] font-mono text-text-secondary">Fetching live feed...</span>
             </div>
-        </div>
+        </section>
 
-        <!-- Calculators Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- ================= DUAL CALCULATOR ENGINES ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 items-start">
 
-            <!-- 1. Crypto Leverage & Futures Calculator -->
-            <div class="bg-[#111B21] border border-gray-800 p-6 md:p-8 rounded-2xl shadow-xl">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fas fa-bolt text-yellow-500"></i> Crypto Futures Engine</h2>
-                    <span class="text-xs font-mono bg-yellow-500/10 text-yellow-400 px-2.5 py-1 rounded-md border border-yellow-500/20">LEVERAGE 1-125x</span>
+            <!-- ==========================================================
+                 ENGINE 1: CRYPTO FUTURES, LIQUIDATION & RISK-REWARD
+                 ========================================================== -->
+            <section id="futures-engine" class="glass-panel p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-bolt text-amber-500"></i> Crypto Futures Engine
+                        </h2>
+                        <p class="text-xs text-text-secondary mt-0.5">Live auto-updating PnL, Liquidation, Fees &amp; Risk:Reward</p>
+                    </div>
+                    <span class="text-[10.5px] font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/12 text-amber-500 border border-amber-500/25">ISOLATED 1–125x</span>
+                </div>
+
+                <!-- Long / Short Segmented Toggle -->
+                <div class="flex gap-2 p-1 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle mb-5">
+                    <button type="button" id="btnLong" onclick="setPositionSide('long')" class="seg-btn long-active">
+                        <i class="fas fa-arrow-trend-up mr-1.5"></i>Long (Buy)
+                    </button>
+                    <button type="button" id="btnShort" onclick="setPositionSide('short')" class="seg-btn text-text-secondary">
+                        <i class="fas fa-arrow-trend-down mr-1.5"></i>Short (Sell)
+                    </button>
                 </div>
 
                 <div class="space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Position</label>
-                            <select id="pos-type" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-green-500">
-                                <option value="long">Long (Buy)</option>
-                                <option value="short">Short (Sell)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Leverage</label>
-                            <input type="number" id="pos-leverage" value="10" min="1" max="125" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-green-500 font-mono">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Entry Price ($)</label>
-                            <input type="number" id="entry-price" placeholder="Auto or Enter" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-green-500 font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Exit Price ($)</label>
-                            <input type="number" id="exit-price" placeholder="Target Price" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-green-500 font-mono">
-                        </div>
-                    </div>
-
+                    <!-- Leverage Slider + Quick Presets -->
                     <div>
-                        <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Position Size / Quantity (Coins)</label>
-                        <input type="number" id="coin-qty" placeholder="e.g. 0.25" step="any" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-green-500 font-mono">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="pos-leverage" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Leverage</label>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" class="preset-chip" onclick="setLev(5)">5x</button>
+                                <button type="button" class="preset-chip" onclick="setLev(10)">10x</button>
+                                <button type="button" class="preset-chip" onclick="setLev(20)">20x</button>
+                                <button type="button" class="preset-chip" onclick="setLev(50)">50x</button>
+                                <span id="levBadge" class="font-mono text-xs font-extrabold text-hc-green dark:text-hc-neon ml-1">10x</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="pos-leverage-slider" min="1" max="125" value="10" class="flex-1" oninput="syncLevFromSlider(this.value)">
+                            <input type="number" id="pos-leverage" value="10" min="1" max="125" class="field-input !w-20 text-center font-mono font-bold !py-2" oninput="syncLevFromInput(this.value)">
+                        </div>
                     </div>
 
-                    <button onclick="calculateCryptoPnL()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3.5 rounded-lg transition duration-200 uppercase tracking-wide text-sm shadow-lg shadow-green-600/20">Execute Calculation</button>
+                    <!-- Entry & Target Exit Prices -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="entry-price" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Entry Price ($)</label>
+                                <button type="button" onclick="fillEntryWithLive()" class="text-[10.5px] font-bold text-hc-green dark:text-hc-neon hover:underline">Use Live</button>
+                            </div>
+                            <input type="number" id="entry-price" step="any" placeholder="e.g. 94000" class="field-input font-mono font-semibold" oninput="calculateCryptoPnL()">
+                        </div>
+                        <div>
+                            <label for="exit-price" class="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1">Target Exit Price ($)</label>
+                            <input type="number" id="exit-price" step="any" placeholder="Target price" class="field-input font-mono font-semibold" oninput="calculateCryptoPnL()">
+                        </div>
+                    </div>
+
+                    <!-- Size Mode (USDT Margin vs Coin Qty) + Stop Loss -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="size-input" id="sizeLabel" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Margin (USDT)</label>
+                                <button type="button" id="sizeModeToggle" onclick="toggleSizeMode()" class="text-[10.5px] font-bold text-sky-500 hover:underline">Switch to Coins</button>
+                            </div>
+                            <input type="number" id="size-input" value="100" step="any" placeholder="e.g. 100" class="field-input font-mono font-semibold" oninput="calculateCryptoPnL()">
+                        </div>
+                        <div>
+                            <label for="sl-price" class="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1">Stop-Loss ($) <span class="opacity-60 normal-case">(Optional)</span></label>
+                            <input type="number" id="sl-price" step="any" placeholder="For Risk:Reward" class="field-input font-mono font-semibold" oninput="calculateCryptoPnL()">
+                        </div>
+                    </div>
+
+                    <!-- Fee Tier Selector -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+                        <span class="font-bold text-text-secondary">Exchange Fee (Round-Trip):</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" class="preset-chip fee-chip" data-fee="0" onclick="setFeeRate(0, this)">0%</button>
+                            <button type="button" class="preset-chip fee-chip" data-fee="0.02" onclick="setFeeRate(0.02, this)">Maker 0.02%</button>
+                            <button type="button" class="preset-chip fee-chip !border-hc-green !text-hc-green" data-fee="0.05" onclick="setFeeRate(0.05, this)">Taker 0.05%</button>
+                        </div>
+                    </div>
+
+                    <!-- Inline Validation Warning (Zero alert() popups!) -->
+                    <div id="crypto-msg" class="hidden text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-amber-500/12 border border-amber-500/30 text-amber-500"></div>
                 </div>
 
-                <!-- Result Box -->
-                <div id="crypto-output" class="mt-6 p-5 bg-[#0B141A] rounded-xl border border-gray-800 space-y-3 font-mono">
-                    <div class="flex justify-between text-sm"><span class="text-gray-400">Required Margin:</span><span id="out-margin" class="text-white font-bold">$0.00</span></div>
-                    <div class="flex justify-between text-sm"><span class="text-gray-400">Est. Liquidation Price:</span><span id="out-liq" class="text-yellow-400 font-bold">$0.00</span></div>
-                    <div class="flex justify-between text-sm"><span class="text-gray-400">Net Profit / Loss (PnL):</span><span id="out-pnl" class="text-gray-200 font-bold text-lg">$0.00</span></div>
-                    <div class="flex justify-between text-sm border-t border-gray-800 pt-2"><span class="text-gray-400">ROE (Return on Equity):</span><span id="out-roe" class="font-bold text-lg">0.00%</span></div>
-                </div>
-            </div>
+                <!-- Results Dashboard -->
+                <div class="mt-6 p-5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle space-y-3 font-mono">
+                    <div class="grid grid-cols-2 gap-3 pb-3 border-b border-border-glass-subtle">
+                        <div>
+                            <div class="text-[10.5px] uppercase text-text-secondary font-sans font-semibold">Net Profit / Loss</div>
+                            <div id="out-pnl" class="text-xl sm:text-2xl font-extrabold text-emerald-500 mt-0.5">+$0.00</div>
+                            <div id="out-pnl-inr" class="text-[11px] text-text-secondary">≈ ₹0</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10.5px] uppercase text-text-secondary font-sans font-semibold">Return on Equity (ROE)</div>
+                            <div id="out-roe" class="text-xl sm:text-2xl font-extrabold text-emerald-500 mt-0.5">+0.00%</div>
+                            <div id="out-rr" class="text-[11px] text-sky-500 font-semibold">R:R — add SL</div>
+                        </div>
+                    </div>
 
-            <!-- 2. Stock / SIP Compounding Engine -->
-            <div class="bg-[#111B21] border border-gray-800 p-6 md:p-8 rounded-2xl shadow-xl">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fas fa-chart-line text-blue-500"></i> Stock & SIP Wealth Engine</h2>
-                    <span class="text-xs font-mono bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-md border border-blue-500/20">COMPOUNDING</span>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="flex justify-between"><span class="text-text-secondary font-sans">Required Margin:</span><span id="out-margin" class="font-bold text-text-primary">$0.00</span></div>
+                        <div class="flex justify-between"><span class="text-text-secondary font-sans">Notional Position Size:</span><span id="out-notional" class="font-bold text-text-primary">$0.00 (0 coins)</span></div>
+                        <div class="flex justify-between"><span class="text-text-secondary font-sans">Est. Liquidation Price:</span><span id="out-liq" class="font-bold text-amber-500">$0.00</span></div>
+                        <div class="flex justify-between"><span class="text-text-secondary font-sans">Est. Trading Fees:</span><span id="out-fees" class="font-semibold text-text-secondary">$0.00</span></div>
+                        <div id="out-sl-row" class="hidden flex justify-between pt-1.5 border-t border-border-glass-subtle">
+                            <span class="text-text-secondary font-sans">Max Loss at Stop-Loss:</span>
+                            <span id="out-sl-loss" class="font-bold text-red-500">-$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================================
+                 ENGINE 2: INDIAN SIP, STEP-UP SIP & LUMPSUM WEALTH ENGINE
+                 ========================================================== -->
+            <section id="sip-engine" class="glass-panel p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-sky-500"></i> Indian SIP &amp; Wealth Engine
+                        </h2>
+                        <p class="text-xs text-text-secondary mt-0.5">SIP, Annual Step-Up SIP &amp; Lumpsum compounding in INR (₹)</p>
+                    </div>
+                    <span class="text-[10.5px] font-mono font-bold px-2.5 py-1 rounded-lg bg-sky-500/12 text-sky-500 border border-sky-500/25">INR COMPOUNDING</span>
+                </div>
+
+                <!-- SIP / Lumpsum Mode Toggle -->
+                <div class="flex gap-2 p-1 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle mb-5">
+                    <button type="button" id="btnSipMode" onclick="setWealthMode('sip')" class="seg-btn blue-active">
+                        <i class="fas fa-calendar-check mr-1.5"></i>Monthly SIP
+                    </button>
+                    <button type="button" id="btnLumpMode" onclick="setWealthMode('lumpsum')" class="seg-btn text-text-secondary">
+                        <i class="fas fa-coins mr-1.5"></i>One-Time Lumpsum
+                    </button>
                 </div>
 
                 <div class="space-y-4">
+                    <!-- Investment Amount -->
                     <div>
-                        <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Monthly Investment (₹)</label>
-                        <input type="number" id="sip-inv" placeholder="e.g. 5000" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-blue-500 font-mono">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="sip-inv" id="sipInvLabel" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Monthly Investment (₹)</label>
+                            <div class="flex gap-1.5">
+                                <button type="button" class="preset-chip" onclick="setSipAmt(5000)">₹5k</button>
+                                <button type="button" class="preset-chip" onclick="setSipAmt(10000)">₹10k</button>
+                                <button type="button" class="preset-chip" onclick="setSipAmt(25000)">₹25k</button>
+                            </div>
+                        </div>
+                        <input type="number" id="sip-inv" value="5000" min="100" step="500" class="field-input font-mono font-semibold" oninput="calculateWealthSIP()">
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Expected Return & Tenure -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Expected Return (%) Per Annum</label>
-                            <input type="number" id="sip-cagr" value="14" step="0.1" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-blue-500 font-mono">
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="sip-cagr" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Expected Return (% p.a.)</label>
+                            </div>
+                            <input type="number" id="sip-cagr" value="14" min="1" max="50" step="0.5" class="field-input font-mono font-semibold" oninput="calculateWealthSIP()">
+                            <div class="flex gap-1.5 mt-1.5">
+                                <button type="button" class="preset-chip" onclick="setCagr(12)">12% Nifty</button>
+                                <button type="button" class="preset-chip" onclick="setCagr(15)">15% Mid</button>
+                                <button type="button" class="preset-chip" onclick="setCagr(18)">18% Small</button>
+                            </div>
                         </div>
                         <div>
-                            <label class="block text-gray-400 text-xs font-semibold uppercase mb-1">Tenure (Years)</label>
-                            <input type="number" id="sip-dur" placeholder="e.g. 10" class="w-full bg-[#0B141A] border border-gray-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-blue-500 font-mono">
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="sip-dur" class="text-xs font-bold uppercase tracking-wider text-text-secondary">Tenure (Years)</label>
+                                <span id="sipYearsLabel" class="text-xs font-mono font-bold text-sky-500">10 Yrs</span>
+                            </div>
+                            <input type="number" id="sip-dur" value="10" min="1" max="40" class="field-input font-mono font-semibold" oninput="syncYearsFromInput(this.value)">
+                            <input type="range" id="sip-dur-slider" min="1" max="40" value="10" class="w-full mt-2" oninput="syncYearsFromSlider(this.value)">
                         </div>
                     </div>
 
-                    <button onclick="calculateWealthSIP()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-lg transition duration-200 uppercase tracking-wide text-sm shadow-lg shadow-blue-600/20 mt-8">Compute Maturity Wealth</button>
+                    <!-- Annual Step-Up SIP Slider (Hidden in Lumpsum Mode) -->
+                    <div id="stepUpRow" class="p-3.5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="sip-stepup" class="text-xs font-bold text-text-primary">
+                                <i class="fas fa-stairs text-hc-green mr-1.5"></i>Annual Step-Up SIP
+                            </label>
+                            <span id="stepUpLabel" class="font-mono text-xs font-extrabold text-hc-green dark:text-hc-neon">10% / yr</span>
+                        </div>
+                        <input type="range" id="sip-stepup" min="0" max="25" value="10" class="w-full" oninput="calculateWealthSIP()">
+                        <p class="text-[11px] text-text-secondary mt-1">Increases your monthly SIP automatically each year as your salary grows (set 0% for flat SIP).</p>
+                    </div>
+
+                    <!-- Inflation Adjustment Toggle -->
+                    <label class="flex items-center justify-between text-xs font-semibold text-text-secondary cursor-pointer select-none">
+                        <span><i class="fas fa-fire-flame-curved text-amber-500 mr-1.5"></i>Show 6% Inflation-Adjusted Purchasing Power</span>
+                        <input type="checkbox" id="sip-inflation" class="w-4 h-4 accent-[#00A859]" onchange="calculateWealthSIP()">
+                    </label>
                 </div>
 
-                <!-- Result Box -->
-                <div id="sip-output" class="mt-6 p-5 bg-[#0B141A] rounded-xl border border-gray-800 space-y-3 font-mono">
-                    <div class="flex justify-between text-sm"><span class="text-gray-400">Invested Amount:</span><span id="sip-out-invested" class="text-white font-bold">₹0</span></div>
-                    <div class="flex justify-between text-sm"><span class="text-gray-400">Estimated Gains:</span><span id="sip-out-gains" class="text-green-400 font-bold">₹0</span></div>
-                    <div class="flex justify-between text-sm border-t border-gray-800 pt-2"><span class="text-gray-300 font-bold">Total Portfolio Value:</span><span id="sip-out-total" class="text-blue-400 font-bold text-xl">₹0</span></div>
-                </div>
-            </div>
+                <!-- Visual Donut + Summary Output -->
+                <div class="mt-6 p-5 rounded-2xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                    <div class="flex flex-col sm:flex-row items-center gap-5">
+                        <!-- Crisp SVG Donut Chart -->
+                        <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" aria-label="Invested vs Gains Chart">
+                                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="14"/>
+                                <circle id="sipDonutInvested" cx="60" cy="60" r="46" fill="none" stroke="#0284C7" stroke-width="14" stroke-dasharray="144 289" stroke-linecap="butt" class="donut-ring"/>
+                                <circle id="sipDonutGains" cx="60" cy="60" r="46" fill="none" stroke="#00E676" stroke-width="14" stroke-dasharray="145 289" stroke-dashoffset="-144" stroke-linecap="butt" class="donut-ring"/>
+                            </svg>
+                            <div class="absolute text-center">
+                                <div id="sipMultiplier" class="font-mono text-base font-extrabold text-text-primary">2.1x</div>
+                                <div class="text-[9.5px] uppercase font-bold text-text-secondary">Growth</div>
+                            </div>
+                        </div>
 
+                        <!-- Numbers Breakdown -->
+                        <div class="flex-1 w-full space-y-2.5 font-mono">
+                            <div class="flex justify-between text-xs sm:text-sm">
+                                <span class="text-text-secondary font-sans flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Invested:</span>
+                                <span id="sip-out-invested" class="font-bold text-text-primary">₹0</span>
+                            </div>
+                            <div class="flex justify-between text-xs sm:text-sm">
+                                <span class="text-text-secondary font-sans flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#00E676]"></span>Est. Gains:</span>
+                                <span id="sip-out-gains" class="font-bold text-hc-green dark:text-hc-neon">₹0</span>
+                            </div>
+                            <div class="pt-2.5 border-t border-border-glass-subtle flex justify-between items-baseline">
+                                <span class="text-xs font-sans font-bold uppercase text-text-secondary">Maturity Value:</span>
+                                <span id="sip-out-total" class="text-xl sm:text-2xl font-extrabold text-sky-500">₹0</span>
+                            </div>
+                            <div id="sip-real-row" class="hidden flex justify-between text-xs text-amber-500">
+                                <span class="font-sans font-semibold">Today's Value (6% infl.):</span>
+                                <span id="sip-out-real" class="font-bold">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Milestone Schedule -->
+                    <details class="mt-4 pt-3 border-t border-border-glass-subtle">
+                        <summary class="text-xs font-bold text-hc-green dark:text-hc-neon cursor-pointer select-none">
+                            <i class="fas fa-table mr-1.5"></i>View Year-by-Year Wealth Milestones
+                        </summary>
+                        <div class="mt-3 max-h-44 overflow-y-auto rounded-xl border border-border-glass-subtle">
+                            <table class="w-full text-left text-[11.5px] font-mono">
+                                <thead class="bg-[var(--bg-surface)] text-text-secondary uppercase text-[10px]">
+                                    <tr>
+                                        <th class="px-3 py-2">Year</th>
+                                        <th class="px-3 py-2">Invested</th>
+                                        <th class="px-3 py-2 text-right">Portfolio Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sipMilestoneBody" class="divide-y divide-border-glass-subtle"></tbody>
+                            </table>
+                        </div>
+                    </details>
+                </div>
+            </section>
         </div>
 
-        <!-- ================= ABOUT THIS TOOL (SEO) ================= -->
-        <section class="mt-12 bg-[#111B21] p-8 rounded-2xl border border-gray-800 shadow-xl" aria-label="About the Crypto & SIP Calculator">
-            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Ultimate Crypto Futures & SIP ROI Calculator</h2>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                Welcome to the most precise and user-friendly <strong>Crypto Futures & SIP Wealth Calculator</strong>. Designed by <span class="text-green-500 font-semibold">Velqur</span>, this tool caters to both aggressive crypto day-traders and long-term stock market investors. By integrating a live <em>Binance API feed</em>, you get real-time price updates for accurate calculations.
-            </p>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                Our <strong>Crypto Futures Engine</strong> helps you manage risk by instantly calculating exact Profit/Loss (PnL), required margin, Return on Equity (ROE), and the crucial <strong>liquidation price</strong> for leveraged positions up to 125x. Whether you are going Long (Buy) or Short (Sell), you'll know your exact financial exposure before placing a trade.
-            </p>
-            <p class="text-gray-400 text-sm leading-relaxed">
-                For traditional wealth building, the <strong>SIP Compounding Engine</strong> projects your mutual fund or stock portfolio's future value. Input your monthly SIP amount, expected CAGR, and investment tenure to see the magic of compounding in action. Best of all, no personal financial data is stored—everything calculates safely and locally on your browser.
-            </p>
+        <!-- ================= EDITORIAL GUIDE & FAQ ================= -->
+        <section id="faq" class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div class="lg:col-span-7 glass-panel p-6 sm:p-8">
+                <h2 class="font-display text-2xl font-bold mb-4">Mastering Leverage Risk &amp; Long-Term Compounding</h2>
+                <p class="text-sm text-text-secondary leading-relaxed mb-4">
+                    The <strong class="text-text-primary">Velqur Crypto &amp; SIP ROI Engine</strong> is built for modern Indian retail traders and long-term investors who want instant math without clutter or logins. By pulling live 24-hour spot ticker data straight from Binance, you can calculate perpetual futures margin, estimated liquidation thresholds, round-trip exchange fees, and exact <strong class="text-text-primary">Risk-to-Reward ratios</strong> before entering any leveraged position.
+                </p>
+                <p class="text-sm text-text-secondary leading-relaxed">
+                    On the long-term wealth side, our <strong class="text-text-primary">Indian Step-Up SIP Calculator</strong> demonstrates how even a modest 10% annual SIP top-up can multiply your mutual fund or equity index corpus over 10–25 years — complete with an inflation-adjusted purchasing power view and year-by-year milestones.
+                </p>
+                <p class="text-xs text-text-secondary/80 mt-4 pt-4 border-t border-border-glass-subtle">
+                    <i class="fas fa-circle-info text-hc-green mr-1"></i> Disclaimer: All calculations are mathematical estimates for educational and planning purposes and do not constitute financial or investment advice.
+                </p>
+            </div>
+
+            <div class="lg:col-span-5 glass-panel p-6 sm:p-8">
+                <h3 class="font-display text-xl font-bold mb-4">Quick FAQ</h3>
+                <div class="space-y-3 text-sm">
+                    <details class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <summary class="font-bold cursor-pointer">Why include a Stop-Loss price?</summary>
+                        <p class="text-xs text-text-secondary mt-2 leading-relaxed">Entering a Stop-Loss immediately computes your maximum downside risk and Risk-to-Reward ratio (e.g. 1:2.5), helping you avoid over-leveraged trades.</p>
+                    </details>
+                    <details class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <summary class="font-bold cursor-pointer">Does Step-Up SIP work with Nifty 50 / Mutual Funds?</summary>
+                        <p class="text-xs text-text-secondary mt-2 leading-relaxed">Yes! Most Indian platforms like Groww, Zerodha Coin, and Kuvera let you configure an annual 5%–15% SIP step-up automatically.</p>
+                    </details>
+                    <details class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-border-glass-subtle">
+                        <summary class="font-bold cursor-pointer">Are my financial numbers sent to any server?</summary>
+                        <p class="text-xs text-text-secondary mt-2 leading-relaxed">Never. Every calculation executes 100% client-side inside your browser.</p>
+                    </details>
+                </div>
+            </div>
         </section>
 
         <!-- AdSense Display Ad Slot -->
-        <div class="mt-12 text-center p-4 border border-dashed border-gray-800 bg-gray-900/30 rounded-xl text-gray-500 font-mono text-xs">
-            <span class="block mb-2">SPONSORED ADVERTISEMENT</span>
+        <div class="mt-10 text-center p-4 border border-dashed border-border-glass-subtle rounded-2xl text-text-secondary font-mono text-xs">
+            <span class="block mb-2 opacity-70">SPONSORED ADVERTISEMENT</span>
             <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-client="ca-pub-6277909939753506"
                  data-ad-slot="auto"
                  data-ad-format="auto"
                  data-full-width-responsive="true"></ins>
-            <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
-
     </main>
 
-    <!-- ==========================================================================
-         FOOTER SECTION (Legal & Contact - Dark Theme Version)
-         ========================================================================== -->
-    <footer class="relative z-50 mt-10 border-t border-gray-800 bg-[#0B141A] pb-4">
-        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            
-            <!-- Left: Copyright & Founder -->
-            <div class="text-center md:text-left text-sm text-gray-400">
-                <p class="font-bold text-gray-200 mb-1 text-lg">
-                    &copy; 2026 Velqur. All rights reserved.
-                </p>
-                <p class="mt-1">
-                    Built with <i class="fa-solid fa-heart text-red-500"></i> by 
-                    <span class="font-bold text-green-500">Ankit Shrivastav</span> 
-                    <span class="text-xs ml-1 opacity-80">(Founder & Developer)</span>
-                </p>
+    <!-- ================= FOOTER ================= -->
+    <footer class="mt-10 border-t border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-text-secondary">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqFinFoot" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqFinFoot)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div>
+                    <p class="font-bold text-text-primary text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                    <p class="text-xs mt-0.5">
+                        Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                        <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span>
+                    </p>
+                </div>
             </div>
-
-            <!-- Right: Legal Links & Contact -->
-            <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-400">
-                <a href="about.html" class="hover:text-green-500 transition-colors duration-300">About Us</a>
-                <a href="privacy.html" class="hover:text-green-500 transition-colors duration-300">Privacy Policy</a>
-                <a href="mailto:customerservice@velqur.in" class="hover:text-green-500 transition-colors duration-300">
-                    <i class="fa-solid fa-envelope mr-1"></i> customerservice@velqur.in
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Home</a>
+                <a href="tools.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Tools Hub</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Privacy Policy</a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition">
+                    <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- Logic Engine -->
     <script>
-        // Binance Real-time API Fetcher
-        async function fetchLivePrice() {
-            const symbol = document.getElementById('asset-selector').value;
-            const priceEl = document.getElementById('live-price-display');
-            const entryInput = document.getElementById('entry-price');
-            const icon = document.getElementById('sync-icon');
+        /* ==========================================================================
+           1. UNIFIED DUAL THEME SYNC
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
 
-            icon.classList.add('fa-spin');
+        function applyTheme(dark) {
+            htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            try { localStorage.setItem('hc_theme', dark ? 'dark' : 'light'); } catch (_) {}
+        }
 
+        let isDark = true;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : true;
+        } catch (_) {}
+        applyTheme(isDark);
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme(isDark);
+        });
+
+        /* ==========================================================================
+           2. LIVE BINANCE 24H MARKET ENGINE + INR CONVERSION
+           ========================================================================== */
+        let livePrice = 0;
+        let usdInrRate = 84.5;
+        let positionSide = 'long';
+        let sizeMode = 'margin'; // 'margin' (USDT) or 'coins'
+        let feeRatePercent = 0.05; // per side
+        let wealthMode = 'sip'; // 'sip' or 'lumpsum'
+
+        const inrFormatter = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        });
+
+        function formatUsd(val, smartDigits = false) {
+            const abs = Math.abs(val);
+            const digits = smartDigits
+                ? (abs >= 1000 ? 2 : abs >= 1 ? 3 : 5)
+                : 2;
+            return '$' + abs.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        }
+
+        async function fetchUsdInrRate() {
             try {
-                const res = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`);
+                const res = await fetch('https://open.er-api.com/v6/latest/USD');
+                if (!res.ok) return;
                 const data = await res.json();
-                const price = parseFloat(data.price);
-
-                priceEl.innerText = '$' + price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-                if(!entryInput.value || entryInput.dataset.autofilled === "true") {
-                    entryInput.value = price;
-                    entryInput.dataset.autofilled = "true";
+                if (data && data.rates && data.rates.INR) {
+                    usdInrRate = parseFloat(data.rates.INR);
+                    document.getElementById('fxRateLabel').textContent = '₹' + usdInrRate.toFixed(2);
+                    updateLivePriceInr();
+                    calculateCryptoPnL();
                 }
-            } catch (err) {
-                console.error("Live ticker error:", err);
-                priceEl.innerText = "Fetch Error";
-            } finally {
-                setTimeout(() => icon.classList.remove('fa-spin'), 600);
+            } catch (_) {}
+        }
+
+        function updateLivePriceInr() {
+            if (livePrice > 0) {
+                document.getElementById('live-price-inr').textContent = '≈ ' + inrFormatter.format(livePrice * usdInrRate);
             }
         }
 
-        // Crypto PnL & Liquidation Logic
+        async function fetchLivePrice(forceEntryFill = false) {
+            const symbol = document.getElementById('asset-selector').value;
+            const coinName = symbol.replace('USDT', '');
+            const icon = document.getElementById('sync-icon');
+            const statusEl = document.getElementById('tickerStatusText');
+            const entryInput = document.getElementById('entry-price');
+            const exitInput = document.getElementById('exit-price');
+
+            icon.classList.add('fa-spin');
+            document.getElementById('tickerSymbolLabel').textContent = `${coinName} / USDT Spot`;
+            document.querySelectorAll('#quickCoinPills .coin-pill').forEach((p) => {
+                p.classList.toggle('active', p.dataset.sym === symbol);
+            });
+
+            try {
+                const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                livePrice = parseFloat(data.lastPrice);
+                const pct = parseFloat(data.priceChangePercent);
+                const high = parseFloat(data.highPrice);
+                const low = parseFloat(data.lowPrice);
+
+                document.getElementById('live-price-display').textContent = formatUsd(livePrice, true);
+                updateLivePriceInr();
+                document.getElementById('tickerHigh').textContent = formatUsd(high, true);
+                document.getElementById('tickerLow').textContent = formatUsd(low, true);
+
+                const badge = document.getElementById('tickerChangeBadge');
+                const up = pct >= 0;
+                badge.textContent = `${up ? '+' : ''}${pct.toFixed(2)}%`;
+                badge.className = `text-[11px] font-mono font-bold px-2 py-0.5 rounded-md ${up ? 'bg-emerald-500/15 text-emerald-500' : 'bg-red-500/15 text-red-500'}`;
+
+                if (forceEntryFill || !entryInput.value || entryInput.dataset.autofilled === 'true') {
+                    const decimals = livePrice >= 100 ? 2 : livePrice >= 1 ? 3 : 5;
+                    entryInput.value = livePrice.toFixed(decimals);
+                    entryInput.dataset.autofilled = 'true';
+                    // Auto-suggest a clean +5% Long or -5% Short target on asset switch
+                    const targetMult = positionSide === 'long' ? 1.05 : 0.95;
+                    if (forceEntryFill || !exitInput.value || exitInput.dataset.autofilled === 'true') {
+                        exitInput.value = (livePrice * targetMult).toFixed(decimals);
+                        exitInput.dataset.autofilled = 'true';
+                    }
+                }
+
+                statusEl.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+                calculateCryptoPnL();
+            } catch (err) {
+                statusEl.textContent = 'Live feed unavailable — enter prices manually';
+                if (!entryInput.value) {
+                    entryInput.value = '94000';
+                    exitInput.value = '98500';
+                    calculateCryptoPnL();
+                }
+            } finally {
+                setTimeout(() => icon.classList.remove('fa-spin'), 450);
+            }
+        }
+
+        function onAssetChanged() {
+            document.getElementById('entry-price').dataset.autofilled = 'true';
+            document.getElementById('exit-price').dataset.autofilled = 'true';
+            fetchLivePrice(true);
+        }
+
+        document.querySelectorAll('#quickCoinPills .coin-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                document.getElementById('asset-selector').value = pill.dataset.sym;
+                onAssetChanged();
+            });
+        });
+
+        document.getElementById('entry-price').addEventListener('input', (e) => { e.target.dataset.autofilled = 'false'; });
+        document.getElementById('exit-price').addEventListener('input', (e) => { e.target.dataset.autofilled = 'false'; });
+
+        function fillEntryWithLive() {
+            if (livePrice <= 0) { fetchLivePrice(true); return; }
+            const decimals = livePrice >= 100 ? 2 : livePrice >= 1 ? 3 : 5;
+            document.getElementById('entry-price').value = livePrice.toFixed(decimals);
+            calculateCryptoPnL();
+        }
+
+        /* ==========================================================================
+           3. CRYPTO FUTURES ENGINE (PnL, Liquidation, Fees, Risk:Reward)
+           ========================================================================== */
+        function setPositionSide(side) {
+            positionSide = side;
+            const bL = document.getElementById('btnLong');
+            const bS = document.getElementById('btnShort');
+            bL.className = side === 'long' ? 'seg-btn long-active' : 'seg-btn text-text-secondary';
+            bS.className = side === 'short' ? 'seg-btn short-active' : 'seg-btn text-text-secondary';
+            calculateCryptoPnL();
+        }
+
+        function setLev(v) {
+            const val = Math.max(1, Math.min(125, parseInt(v, 10) || 1));
+            document.getElementById('pos-leverage').value = val;
+            document.getElementById('pos-leverage-slider').value = val;
+            document.getElementById('levBadge').textContent = `${val}x`;
+            calculateCryptoPnL();
+        }
+        function syncLevFromSlider(v) { setLev(v); }
+        function syncLevFromInput(v) {
+            const val = Math.max(1, Math.min(125, parseInt(v, 10) || 1));
+            document.getElementById('pos-leverage-slider').value = val;
+            document.getElementById('levBadge').textContent = `${val}x`;
+            calculateCryptoPnL();
+        }
+
+        function toggleSizeMode() {
+            const label = document.getElementById('sizeLabel');
+            const toggleBtn = document.getElementById('sizeModeToggle');
+            const input = document.getElementById('size-input');
+            if (sizeMode === 'margin') {
+                sizeMode = 'coins';
+                label.textContent = 'Position Qty (Coins)';
+                toggleBtn.textContent = 'Switch to Margin ($)';
+                input.value = livePrice > 1000 ? '0.05' : '10';
+            } else {
+                sizeMode = 'margin';
+                label.textContent = 'Margin (USDT)';
+                toggleBtn.textContent = 'Switch to Coins';
+                input.value = '100';
+            }
+            calculateCryptoPnL();
+        }
+
+        function setFeeRate(rate, btnEl) {
+            feeRatePercent = rate;
+            document.querySelectorAll('.fee-chip').forEach((c) => {
+                c.classList.remove('!border-hc-green', '!text-hc-green');
+            });
+            btnEl.classList.add('!border-hc-green', '!text-hc-green');
+            calculateCryptoPnL();
+        }
+
         function calculateCryptoPnL() {
-            const pos = document.getElementById('pos-type').value;
-            const lev = parseFloat(document.getElementById('pos-leverage').value) || 1;
+            const msgEl = document.getElementById('crypto-msg');
+            const lev = Math.max(1, Math.min(125, parseFloat(document.getElementById('pos-leverage').value) || 1));
             const entry = parseFloat(document.getElementById('entry-price').value);
             const exit = parseFloat(document.getElementById('exit-price').value);
-            const qty = parseFloat(document.getElementById('coin-qty').value);
+            const sizeVal = parseFloat(document.getElementById('size-input').value);
+            const sl = parseFloat(document.getElementById('sl-price').value);
 
-            if(!entry || !exit || !qty) {
-                alert("Please provide Entry Price, Exit Price, and Quantity.");
+            if (!entry || entry <= 0 || !exit || exit <= 0 || !sizeVal || sizeVal <= 0) {
+                msgEl.textContent = 'Enter valid Entry Price, Exit Price, and Position Size to calculate live PnL.';
+                msgEl.classList.remove('hidden');
                 return;
             }
+            msgEl.classList.add('hidden');
 
-            const initialMargin = (entry * qty) / lev;
-            let pnl = (pos === 'long') ? (exit - entry) * qty : (entry - exit) * qty;
-            let roe = (pnl / initialMargin) * 100;
+            let initialMargin = 0;
+            let qty = 0;
+            let notional = 0;
 
-            // Approximate Liquidation Formula
-            let liq = 0;
-            if(pos === 'long') {
-                liq = entry * (1 - (1 / lev));
+            if (sizeMode === 'margin') {
+                initialMargin = sizeVal;
+                notional = initialMargin * lev;
+                qty = notional / entry;
             } else {
-                liq = entry * (1 + (1 / lev));
+                qty = sizeVal;
+                notional = entry * qty;
+                initialMargin = notional / lev;
             }
-            if(liq < 0) liq = 0;
 
-            // UI Render
-            document.getElementById('out-margin').innerText = '$' + initialMargin.toFixed(2);
-            document.getElementById('out-liq').innerText = '$' + liq.toFixed(2);
+            const grossPnl = positionSide === 'long' ? (exit - entry) * qty : (entry - exit) * qty;
+            const exitNotional = exit * qty;
+            const totalFees = ((notional + exitNotional) * feeRatePercent) / 100;
+            const netPnl = grossPnl - totalFees;
+            const roe = initialMargin > 0 ? (netPnl / initialMargin) * 100 : 0;
+
+            // Maintenance margin rate (~0.4% standard tier) for realistic isolated liquidation estimate
+            const mmr = 0.004;
+            let liq = positionSide === 'long'
+                ? entry * (1 - (1 / lev) + mmr)
+                : entry * (1 + (1 / lev) - mmr);
+            if (liq < 0) liq = 0;
+
+            const coinSym = document.getElementById('asset-selector').value.replace('USDT', '');
+            document.getElementById('out-margin').textContent = formatUsd(initialMargin);
+            document.getElementById('out-notional').textContent = `${formatUsd(notional)} (${qty.toFixed(qty >= 10 ? 2 : 4)} ${coinSym})`;
+            document.getElementById('out-liq').textContent = formatUsd(liq, true);
+            document.getElementById('out-fees').textContent = formatUsd(totalFees);
 
             const pnlEl = document.getElementById('out-pnl');
             const roeEl = document.getElementById('out-roe');
+            const isWin = netPnl >= 0;
 
-            pnlEl.innerText = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
-            pnlEl.className = pnl >= 0 ? "text-green-400 font-bold text-lg" : "text-red-400 font-bold text-lg";
+            pnlEl.textContent = `${isWin ? '+' : '-'}${formatUsd(netPnl)}`;
+            pnlEl.className = `text-xl sm:text-2xl font-extrabold mt-0.5 ${isWin ? 'text-emerald-500' : 'text-red-500'}`;
+            document.getElementById('out-pnl-inr').textContent = `≈ ${isWin ? '+' : '-'}${inrFormatter.format(Math.abs(netPnl) * usdInrRate)}`;
 
-            roeEl.innerText = (roe >= 0 ? '+' : '') + roe.toFixed(2) + '%';
-            roeEl.className = roe >= 0 ? "font-bold text-lg text-green-400" : "font-bold text-lg text-red-400";
+            roeEl.textContent = `${roe >= 0 ? '+' : ''}${roe.toFixed(2)}%`;
+            roeEl.className = `text-xl sm:text-2xl font-extrabold mt-0.5 ${roe >= 0 ? 'text-emerald-500' : 'text-red-500'}`;
+
+            // Optional Stop-Loss & Risk:Reward ratio
+            const slRow = document.getElementById('out-sl-row');
+            const rrEl = document.getElementById('out-rr');
+            if (sl && sl > 0) {
+                const riskDist = positionSide === 'long' ? (entry - sl) : (sl - entry);
+                const rewardDist = positionSide === 'long' ? (exit - entry) : (entry - exit);
+                if (riskDist > 0) {
+                    const slLoss = riskDist * qty + totalFees;
+                    const rr = rewardDist > 0 ? (rewardDist / riskDist) : 0;
+                    document.getElementById('out-sl-loss').textContent = `-${formatUsd(slLoss)} (${inrFormatter.format(slLoss * usdInrRate)})`;
+                    slRow.classList.remove('hidden');
+                    rrEl.textContent = rr > 0 ? `R:R  1 : ${rr.toFixed(2)}` : 'Target below entry';
+                } else {
+                    slRow.classList.add('hidden');
+                    rrEl.textContent = positionSide === 'long' ? 'SL must be < Entry' : 'SL must be > Entry';
+                }
+            } else {
+                slRow.classList.add('hidden');
+                rrEl.textContent = 'R:R — add SL';
+            }
         }
 
-        // SIP Calculation Logic
-        function calculateWealthSIP() {
-            const p = parseFloat(document.getElementById('sip-inv').value);
-            const rate = parseFloat(document.getElementById('sip-cagr').value);
-            const yr = parseFloat(document.getElementById('sip-dur').value);
+        /* ==========================================================================
+           4. INDIAN SIP, STEP-UP SIP & LUMPSUM WEALTH ENGINE
+           ========================================================================== */
+        function setWealthMode(mode) {
+            wealthMode = mode;
+            const isSip = mode === 'sip';
+            document.getElementById('btnSipMode').className = isSip ? 'seg-btn blue-active' : 'seg-btn text-text-secondary';
+            document.getElementById('btnLumpMode').className = !isSip ? 'seg-btn blue-active' : 'seg-btn text-text-secondary';
+            document.getElementById('sipInvLabel').textContent = isSip ? 'Monthly Investment (₹)' : 'One-Time Investment (₹)';
+            document.getElementById('stepUpRow').classList.toggle('hidden', !isSip);
+            if (!isSip && parseFloat(document.getElementById('sip-inv').value) < 25000) {
+                document.getElementById('sip-inv').value = '100000';
+            } else if (isSip && parseFloat(document.getElementById('sip-inv').value) >= 100000) {
+                document.getElementById('sip-inv').value = '5000';
+            }
+            calculateWealthSIP();
+        }
 
-            if(!p || !rate || !yr) {
-                alert("Please fill all SIP investment fields.");
-                return;
+        function setSipAmt(v) { document.getElementById('sip-inv').value = v; calculateWealthSIP(); }
+        function setCagr(v) { document.getElementById('sip-cagr').value = v; calculateWealthSIP(); }
+        function syncYearsFromSlider(v) {
+            document.getElementById('sip-dur').value = v;
+            document.getElementById('sipYearsLabel').textContent = `${v} Yrs`;
+            calculateWealthSIP();
+        }
+        function syncYearsFromInput(v) {
+            const yr = Math.max(1, Math.min(40, parseInt(v, 10) || 1));
+            document.getElementById('sip-dur-slider').value = yr;
+            document.getElementById('sipYearsLabel').textContent = `${yr} Yrs`;
+            calculateWealthSIP();
+        }
+
+        function calculateWealthSIP() {
+            const p = Math.max(0, parseFloat(document.getElementById('sip-inv').value) || 0);
+            const annualRate = Math.max(0.1, parseFloat(document.getElementById('sip-cagr').value) || 12);
+            const years = Math.max(1, Math.min(40, parseInt(document.getElementById('sip-dur').value, 10) || 10));
+            const stepUpPct = parseFloat(document.getElementById('sip-stepup').value) || 0;
+            const showInfl = document.getElementById('sip-inflation').checked;
+
+            document.getElementById('stepUpLabel').textContent = `${stepUpPct}% / yr`;
+
+            const monthlyRate = (annualRate / 100) / 12;
+            let totalInvested = 0;
+            let portfolio = 0;
+            const milestones = [];
+
+            if (wealthMode === 'lumpsum') {
+                totalInvested = p;
+                for (let y = 1; y <= years; y++) {
+                    portfolio = p * Math.pow(1 + annualRate / 100, y);
+                    milestones.push({ year: y, invested: totalInvested, value: portfolio });
+                }
+            } else {
+                let currentMonthly = p;
+                for (let y = 1; y <= years; y++) {
+                    for (let m = 0; m < 12; m++) {
+                        portfolio = (portfolio + currentMonthly) * (1 + monthlyRate);
+                        totalInvested += currentMonthly;
+                    }
+                    milestones.push({ year: y, invested: totalInvested, value: portfolio });
+                    currentMonthly *= (1 + stepUpPct / 100);
+                }
             }
 
-            const i = (rate / 12) / 100;
-            const n = yr * 12;
-            const maturity = p * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
-            const totalInvested = p * n;
-            const totalGains = maturity - totalInvested;
+            const gains = Math.max(0, portfolio - totalInvested);
+            const mult = totalInvested > 0 ? (portfolio / totalInvested) : 1;
 
-            const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+            document.getElementById('sip-out-invested').textContent = inrFormatter.format(totalInvested);
+            document.getElementById('sip-out-gains').textContent = inrFormatter.format(gains);
+            document.getElementById('sip-out-total').textContent = inrFormatter.format(portfolio);
+            document.getElementById('sipMultiplier').textContent = `${mult.toFixed(2)}x`;
 
-            document.getElementById('sip-out-invested').innerText = inr.format(totalInvested);
-            document.getElementById('sip-out-gains').innerText = inr.format(totalGains);
-            document.getElementById('sip-out-total').innerText = inr.format(maturity);
+            // Inflation-adjusted real value (6% p.a. Indian CPI average)
+            const realRow = document.getElementById('sip-real-row');
+            if (showInfl) {
+                const realVal = portfolio / Math.pow(1.06, years);
+                document.getElementById('sip-out-real').textContent = inrFormatter.format(realVal);
+                realRow.classList.remove('hidden');
+            } else {
+                realRow.classList.add('hidden');
+            }
+
+            // Update SVG Donut (circumference = 2 * pi * 46 ≈ 289.03)
+            const C = 289.03;
+            const invFrac = portfolio > 0 ? Math.min(1, totalInvested / portfolio) : 0.5;
+            const invLen = C * invFrac;
+            const gainLen = C - invLen;
+
+            const invRing = document.getElementById('sipDonutInvested');
+            const gainRing = document.getElementById('sipDonutGains');
+            invRing.setAttribute('stroke-dasharray', `${invLen.toFixed(1)} ${C.toFixed(1)}`);
+            gainRing.setAttribute('stroke-dasharray', `${gainLen.toFixed(1)} ${C.toFixed(1)}`);
+            gainRing.setAttribute('stroke-dashoffset', (-invLen).toFixed(1));
+
+            // Populate Year-by-Year Table
+            const tbody = document.getElementById('sipMilestoneBody');
+            tbody.innerHTML = milestones.map((row) => `
+                <tr>
+                    <td class="px-3 py-1.5 font-bold text-text-primary">Yr ${row.year}</td>
+                    <td class="px-3 py-1.5 text-text-secondary">${inrFormatter.format(row.invested)}</td>
+                    <td class="px-3 py-1.5 text-right font-bold text-hc-green dark:text-hc-neon">${inrFormatter.format(row.value)}</td>
+                </tr>
+            `).join('');
         }
 
-        // Auto trigger price fetch on page load
-        window.addEventListener('DOMContentLoaded', fetchLivePrice);
+        // Boot engines
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchUsdInrRate();
+            fetchLivePrice(true);
+            calculateWealthSIP();
+            // Silent auto-refresh live ticker every 20s
+            setInterval(() => fetchLivePrice(false), 20000);
+        });
     </script>
 </body>
 </html>
