@@ -1,129 +1,840 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- 🚀 SEO Meta Tags (For High Google Ranking) -->
-    <title>Premium Developer Tools & Calculators | Velqur</title>
-    <meta name="description" content="Free online tools including Binance crypto profit calculators, DaVinci AI prompt generators, Mobile SSH terminal commands, and advanced speedcubing algorithms.">
-    <meta name="keywords" content="Binance futures profit calculator, Groww SIP calculator, DaVinci AI prompts, Fliki video scripts, Mobile terminal SSH commands, Speedcubing advanced algorithms, Layer-by-layer formulas">
-    <meta name="robots" content="index, follow">
 
-    <!-- 💰 Google AdSense Code (As requested, pre-added) -->
+    <!-- Primary SEO Meta Tags -->
+    <title>Velqur Tools Hub — Free Crypto, AI Prompt, 3D Cube, SSH, UPI QR &amp; Dev Utilities</title>
+    <meta name="description" content="Explore Velqur's free, zero-signup, 100% browser-based tools: 3D Rubik's Cube Solver with Camera Scanner, Binance Futures &amp; Indian SIP ROI Calculator, AI Prompt Dispenser, 230+ Terminal &amp; SSH Cheat Sheet, UPI QR Studio, and Dev Security Utilities.">
+    <meta name="keywords" content="Velqur Tools Hub, free developer tools online, Binance futures calculator, Groww SIP calculator, 3D Rubik's cube solver camera, AI prompt generator DaVinci Fliki Canva, Linux SSH cheat sheet, UPI QR code generator, secure password generator JSON formatter">
+    <meta name="author" content="Ankit Shrivastav, Velqur">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#00A859">
+    <link rel="canonical" href="https://velqur.in/tools">
+
+    <!-- Velqur V-Prism Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300E676'/%3E%3Cstop offset='55%25' stop-color='%2300A859'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071118'/%3E%3Cpath d='M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%2300E676'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="https://velqur.in/icon.png">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Velqur">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://velqur.in/tools">
+    <meta property="og:title" content="Velqur Tools Hub — 6 Free Browser-Native Developer, Finance &amp; Creator Toolkits">
+    <meta property="og:description" content="Instant, private client-side web utilities: 3D Cube Solver, Live Crypto &amp; SIP ROI, AI Prompt Dispenser, 230+ SSH Commands, UPI QR Studio, and Dev Security Suite.">
+    <meta property="og:image" content="https://velqur.in/icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Velqur Global Tools Hub | Free Web Utilities">
+    <meta name="twitter:description" content="6 fast, zero-signup, privacy-first web tools built by Velqur.">
+    <meta name="twitter:image" content="https://velqur.in/icon.png">
+
+    <!-- Structured Data (JSON-LD CollectionPage + ItemList + BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Velqur Home", "item": "https://velqur.in/" },
+            { "@type": "ListItem", "position": 2, "name": "Tools Hub", "item": "https://velqur.in/tools" }
+          ]
+        },
+        {
+          "@type": "CollectionPage",
+          "name": "Velqur Global Tools Hub",
+          "url": "https://velqur.in/tools",
+          "description": "Free client-side calculators, AI prompt engineering engine, 3D Rubik's Cube solver, SSH terminal cheat sheet, UPI QR studio, and developer security utilities.",
+          "publisher": { "@type": "Organization", "name": "Velqur", "url": "https://velqur.in/" },
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "3D Rubik's Cube Solver with Camera Scanner", "url": "https://velqur.in/speedcube" },
+              { "@type": "ListItem", "position": 2, "name": "Crypto Futures & Indian SIP ROI Calculator", "url": "https://velqur.in/crypto-calculator" },
+              { "@type": "ListItem", "position": 3, "name": "AI Prompt Dispenser & Multi-Engine Lab", "url": "https://velqur.in/ai-prompts" },
+              { "@type": "ListItem", "position": 4, "name": "230+ Terminal & SSH Commands Cheat Sheet", "url": "https://velqur.in/ssh-tools" },
+              { "@type": "ListItem", "position": 5, "name": "UPI & Branded QR Code Studio", "url": "https://velqur.in/qr-studio" },
+              { "@type": "ListItem", "position": 6, "name": "Dev & Security Utility Studio", "url": "https://velqur.in/dev-utils" }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google AdSense Code -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277909939753506" crossorigin="anonymous"></script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        'hc-green': 'var(--hc-green)',
+                        'hc-neon': 'var(--hc-neon)',
+                        'text-primary': 'var(--text-primary)',
+                        'text-secondary': 'var(--text-secondary)',
+                        'border-glass-subtle': 'var(--border-glass-subtle)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ==========================================================================
+           DUAL THEME TOKENS (Synced with index.html via localStorage `hc_theme`)
+           ========================================================================== */
+        :root {
+            --hc-green: #00A859;
+            --hc-neon: #00E676;
+            --bg-page: #F4F9F6;
+            --bg-surface: #FFFFFF;
+            --bg-glass: rgba(255, 255, 255, 0.80);
+            --bg-glass-heavy: rgba(255, 255, 255, 0.92);
+            --border-glass: rgba(255, 255, 255, 0.90);
+            --border-glass-subtle: rgba(17, 27, 33, 0.09);
+            --text-primary: #111B21;
+            --text-secondary: #54656F;
+            --shadow-glass: 0 20px 42px -12px rgba(0, 168, 89, 0.14);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #060A0D;
+            --bg-surface: #0E161C;
+            --bg-glass: rgba(14, 22, 28, 0.78);
+            --bg-glass-heavy: rgba(9, 15, 20, 0.92);
+            --border-glass: rgba(0, 230, 118, 0.16);
+            --border-glass-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #E9EDEF;
+            --text-secondary: #94A3B8;
+            --shadow-glass: 0 25px 50px -14px rgba(0, 0, 0, 0.85);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+        .orb-1 { width: 42vw; height: 42vw; background: rgba(0, 168, 89, 0.22); top: -12%; left: -8%; }
+        .orb-2 { width: 38vw; height: 38vw; background: rgba(6, 182, 212, 0.16); bottom: -8%; right: -6%; }
+
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border-glass-subtle);
+            box-shadow: var(--shadow-glass), inset 0 1px 0 var(--border-glass);
+            border-radius: 24px;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .glass-panel:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 230, 118, 0.40);
+            box-shadow: 0 28px 56px -14px rgba(0, 168, 89, 0.24);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00A859, #06B6D4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="dark"] .text-gradient {
+            background: linear-gradient(135deg, #00E676, #38BDF8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mini Preview Stage */
+        .preview-stage {
+            height: 158px;
+            border-radius: 16px;
+            background: linear-gradient(155deg, #0D1620, #070C12);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mini-tile {
+            width: 22px; height: 22px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 -3px 5px rgba(0,0,0,0.32), inset 0 2px 3px rgba(255,255,255,0.38);
+            cursor: pointer;
+            transition: transform 0.14s ease;
+        }
+        .mini-tile:hover { transform: scale(1.12); }
+
+        .qr-beam {
+            position: absolute;
+            left: 5px; right: 5px; height: 2px;
+            background: linear-gradient(90deg, transparent, #00E676, transparent);
+            box-shadow: 0 0 10px #00E676;
+            animation: qr-sweep 2.4s ease-in-out infinite;
+        }
+        @keyframes qr-sweep {
+            0%, 100% { top: 8px; opacity: 0.35; }
+            50% { top: calc(100% - 10px); opacity: 1; }
+        }
+
+        .filter-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid var(--border-glass-subtle);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .filter-pill:hover {
+            border-color: var(--hc-green);
+            color: var(--text-primary);
+        }
+        .filter-pill.active {
+            background: linear-gradient(135deg, #00A859, #007A40);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px rgba(0, 168, 89, 0.45);
+        }
+
+        .theme-switch {
+            width: 56px; height: 30px; border-radius: 30px;
+            background: var(--bg-surface); border: 1px solid var(--border-glass-subtle);
+            display: flex; align-items: center; padding: 3px; cursor: pointer;
+        }
+        .theme-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--hc-green); color: white;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        [data-theme="dark"] .theme-thumb {
+            transform: translateX(26px);
+            background: #1B2831;
+            color: var(--hc-neon);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.45);
+        }
+
+        .term-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
 </head>
-<body class="bg-[#0B141A] text-gray-200 font-sans antialiased">
+<body class="antialiased">
 
-    <!-- Navbar -->
-    <nav class="border-b border-gray-800 bg-[#111B21] p-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold text-green-500 hover:text-green-400 transition"><i class="fas fa-arrow-left mr-2"></i> Velqur Home</a>
-            <span class="text-gray-400 text-sm font-mono">Global Tools Hub</span>
+    <!-- Ambient Glow Mesh -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- ================= HEADER (Unified Velqur V-Prism Branding) ================= -->
+    <header class="sticky top-0 z-50 border-b border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqHubNav" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqHubNav)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-xl tracking-tight block">Velqur</span>
+                    <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-hc-green dark:text-hc-neon">Tools Hub</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-text-secondary" aria-label="Hub Navigation">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Haal Chaal App</a>
+                <a href="tools.html" class="text-hc-green dark:text-hc-neon font-bold">Tools Hub</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Privacy</a>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-3">
+                <a href="index.html#download" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-full bg-hc-green/12 text-hc-green dark:text-hc-neon border border-hc-green/25 hover:bg-hc-green hover:text-white transition">
+                    <i class="fab fa-android text-sm"></i> Get Haal Chaal
+                </a>
+                <button type="button" id="themeBtn" class="theme-switch" aria-label="Toggle Light and Dark Theme">
+                    <div class="theme-thumb"><i class="fas fa-moon" id="themeIcon"></i></div>
+                </button>
+            </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Content -->
-    <main class="max-w-6xl mx-auto p-6 py-12">
-        <div class="text-center mb-16">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Professional <span class="text-green-500">Toolkits</span></h1>
-            <p class="text-gray-400 max-w-2xl mx-auto">Access our highly optimized calculators, AI prompt engineering labs, server management commands, and puzzle algorithms.</p>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+        <!-- ================= HERO & LIVE SEARCH ================= -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hc-green/12 border border-hc-green/25 text-hc-green dark:text-hc-neon text-[11px] font-bold uppercase tracking-widest mb-4">
+                <span class="w-2 h-2 rounded-full bg-[#00E676] animate-pulse"></span>
+                6 Free Browser-Native Utilities · 100% Client-Side
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] mb-4">
+                Professional <span class="text-gradient">Toolkits</span><br>Built for Speed.
+            </h1>
+
+            <p class="text-text-secondary text-sm sm:text-base leading-relaxed mb-8">
+                Every Velqur utility executes directly inside your browser — zero signups, zero server tracking, and instant results across desktop and mobile.
+            </p>
+
+            <!-- Live Search Bar -->
+            <div class="relative max-w-xl mx-auto mb-6">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary text-sm"></i>
+                <input id="hubSearch" type="text" placeholder="Search tools... e.g. 'cube', 'crypto', 'SIP', 'QR', 'SSH', 'password'"
+                       class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[var(--bg-surface)] border border-border-glass-subtle text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-hc-green shadow-lg transition">
+                <button id="clearSearchBtn" type="button" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary p-1" aria-label="Clear search">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2" id="filterBar" role="tablist" aria-label="Filter tools by category">
+                <button type="button" class="filter-pill active" data-cat="all">All Tools (6)</button>
+                <button type="button" class="filter-pill" data-cat="puzzle">3D &amp; Puzzles</button>
+                <button type="button" class="filter-pill" data-cat="finance">Finance &amp; Crypto</button>
+                <button type="button" class="filter-pill" data-cat="ai">AI &amp; Design</button>
+                <button type="button" class="filter-pill" data-cat="dev">Developer &amp; Security</button>
+                <button type="button" class="filter-pill" data-cat="utility">Daily Utilities</button>
+            </div>
+        </section>
+
+        <!-- ================= TOOLS GRID (6 LIVE INTERACTIVE CARDS) ================= -->
+        <section id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            <!-- TOOL 1: 3D RUBIK'S CUBE SOLVER -->
+            <article class="tool-card glass-panel p-5 flex flex-col justify-between" data-cat="puzzle" data-keywords="rubik cube 3d solver camera scanner kociemba cfop oll pll speedcube">
+                <div>
+                    <div class="preview-stage p-3.5 flex flex-col justify-between mb-5">
+                        <div class="flex items-center justify-between text-[10px] font-mono">
+                            <span class="text-cyan-400 font-bold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span> CAMERA + 3D
+                            </span>
+                            <button type="button" onclick="scrambleHubCube()" class="px-2 py-0.5 rounded bg-white/10 hover:bg-cyan-500/25 text-gray-200 border border-white/10 font-semibold transition">
+                                <i class="fas fa-shuffle mr-1 text-cyan-400"></i>Mix
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-center gap-5">
+                            <div id="hubCubeGrid" class="grid grid-cols-3 gap-1 p-1.5 rounded-xl bg-black/80 border border-white/15" style="transform: perspective(360px) rotateY(-12deg) rotateX(8deg);"></div>
+                            <div class="space-y-1.5 text-left">
+                                <div class="text-[9.5px] text-gray-400 uppercase font-bold tracking-wider">Kociemba ~20</div>
+                                <div id="hubCubeMoves" class="font-mono text-xs font-bold text-[#00E676] bg-[#00E676]/10 border border-[#00E676]/25 px-2 py-1 rounded-lg">R U R' U'</div>
+                                <div class="text-[9.5px] text-cyan-300"><i class="fas fa-lock mr-1"></i>Spin-Locked Paint</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-gray-400">
+                            <span>Live 3×3 Camera Scan</span>
+                            <span>2D Map + CFOP</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-display font-bold text-xl text-text-primary">3D Rubik's Cube Solver</h2>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/12 text-cyan-500 border border-cyan-500/25">Upgraded</span>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Scan your physical cube via phone camera or paint steady drift-free 3D stickers with 6 Face-Snap views and animated step-by-step playback.
+                    </p>
+                </div>
+
+                <a href="speedcube.html" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-hc-green/12 hover:bg-hc-green text-hc-green dark:text-hc-neon hover:text-white font-bold text-xs flex items-center justify-between transition border border-hc-green/25">
+                    <span>Open 3D Cube Solver</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- TOOL 2: CRYPTO FUTURES & SIP ROI -->
+            <article class="tool-card glass-panel p-5 flex flex-col justify-between" data-cat="finance" data-keywords="crypto bitcoin btc binance futures leverage pnl liquidation sip mutual fund groww stock roi inr">
+                <div>
+                    <div class="preview-stage p-3.5 flex flex-col justify-between mb-5">
+                        <div class="flex items-center justify-between text-[10px] font-mono">
+                            <span class="text-[#00E676] font-bold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#00E676] animate-pulse"></span> BINANCE LIVE
+                            </span>
+                            <span class="text-amber-400 font-bold">1–125x LEVERAGE</span>
+                        </div>
+                        <div class="flex items-end justify-between my-auto">
+                            <div>
+                                <div class="text-[10px] text-gray-400">BTC / USDT Spot</div>
+                                <div id="hubBtcPrice" class="font-mono text-xl font-black text-white">$94,280.50</div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-[#00E676] border border-emerald-500/25">SIP + Futures</span>
+                                <div class="text-[10px] text-sky-400 font-mono mt-1">₹ Step-Up Wealth</div>
+                            </div>
+                        </div>
+                        <svg viewBox="0 0 220 34" class="w-full h-8 overflow-visible" aria-hidden="true">
+                            <path d="M0 28 L30 23 L60 26 L90 16 L125 19 L160 10 L190 12 L220 4" fill="none" stroke="#00E676" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="220" cy="4" r="3" fill="#00E676"/>
+                        </svg>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-display font-bold text-xl text-text-primary">Crypto &amp; SIP ROI Engine</h2>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-500 border border-emerald-500/25">Live Feed</span>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Live Binance spot prices, perpetual futures PnL, liquidation &amp; risk-reward planner, plus Indian mutual fund SIP compounding charts.
+                    </p>
+                </div>
+
+                <a href="crypto-calculator.html" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-hc-green/12 hover:bg-hc-green text-hc-green dark:text-hc-neon hover:text-white font-bold text-xs flex items-center justify-between transition border border-hc-green/25">
+                    <span>Launch Finance Calculator</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- TOOL 3: AI PROMPT DISPENSER -->
+            <article class="tool-card glass-panel p-5 flex flex-col justify-between" data-cat="ai" data-keywords="ai prompt generator davinci fliki canva chatgpt claude video script image design">
+                <div>
+                    <div class="preview-stage p-3.5 flex flex-col justify-between mb-5">
+                        <div class="flex items-center justify-between text-[10px] font-mono">
+                            <span class="text-violet-400 font-bold">5 AI ENGINES</span>
+                            <span class="text-gray-500">#PR-9042</span>
+                        </div>
+                        <div class="bg-[#14171F] border border-white/10 rounded-xl p-2.5 my-auto">
+                            <div class="flex gap-1.5 mb-1.5 text-[9.5px] font-mono font-bold">
+                                <span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300">DaVinci</span>
+                                <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">Fliki</span>
+                                <span class="px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Canva</span>
+                                <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">GPT</span>
+                            </div>
+                            <p class="font-mono text-[10.5px] text-gray-300 leading-snug line-clamp-2">
+                                Hyper-realistic cinematic 8k portrait, studio softbox lighting, 35mm f/1.8 lens, negative prompt ready...
+                            </p>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-gray-400">
+                            <span>Instant Variations</span>
+                            <span>Saved Favorites</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-display font-bold text-xl text-text-primary">AI Prompt Dispenser</h2>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-violet-500/12 text-violet-400 border border-violet-500/25">5 Engines</span>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Craft structured, high-converting prompts for DaVinci AI, Fliki video scripts, Canva Pro layouts, ChatGPT/Claude, and Code Architecture.
+                    </p>
+                </div>
+
+                <a href="ai-prompts.html" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-hc-green/12 hover:bg-hc-green text-hc-green dark:text-hc-neon hover:text-white font-bold text-xs flex items-center justify-between transition border border-hc-green/25">
+                    <span>Open Prompt Lab</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- TOOL 4: TERMINAL & SSH CHEAT SHEET -->
+            <article class="tool-card glass-panel p-5 flex flex-col justify-between" data-cat="dev" data-keywords="ssh terminal linux commands docker git kubernetes mysql postgres mongodb redis cheat sheet">
+                <div>
+                    <div class="preview-stage flex flex-col justify-between mb-5">
+                        <div class="bg-[#131B24] px-3 py-2 border-b border-white/10 flex items-center justify-between">
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-[9.5px] font-mono text-gray-400">root@velqur:~</span>
+                        </div>
+                        <div class="p-3 font-mono text-[11px] my-auto space-y-1.5">
+                            <div class="text-gray-500 text-[10px]">/* Stream live Docker container logs */</div>
+                            <div class="bg-black/55 border border-white/10 rounded-lg px-2.5 py-1.5 text-[#00E676] truncate">
+                                <span class="text-purple-400 mr-1">$</span>docker logs -f api-prod<span class="term-blink text-purple-400">_</span>
+                            </div>
+                        </div>
+                        <div class="px-3 pb-2.5 flex justify-between text-[10px] font-mono text-gray-400">
+                            <span class="text-purple-400">24 Categories</span>
+                            <span>1-Tap Copy</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-display font-bold text-xl text-text-primary">Terminal &amp; SSH Guide</h2>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-500/12 text-purple-400 border border-purple-500/25">230+ Cmds</span>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Searchable, difficulty-tagged command library covering SSH, Linux, Docker, Kubernetes, Git, MySQL, PostgreSQL, MongoDB, and Redis.
+                    </p>
+                </div>
+
+                <a href="ssh-tools.html" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-hc-green/12 hover:bg-hc-green text-hc-green dark:text-hc-neon hover:text-white font-bold text-xs flex items-center justify-between transition border border-hc-green/25">
+                    <span>Browse 230+ Commands</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- TOOL 5 (NEW): UPI & BRANDED QR STUDIO -->
+            <article class="tool-card glass-panel p-5 flex flex-col justify-between" data-cat="utility" data-keywords="upi qr code generator payment wifi whatsapp link png custom branded studio">
+                <div>
+                    <div class="preview-stage p-3.5 flex items-center justify-between gap-4 mb-5">
+                        <div class="relative w-24 h-24 bg-white rounded-xl p-1.5 shrink-0 flex items-center justify-center overflow-hidden shadow-lg">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
+                                <rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="#071118" stroke-width="6"/>
+                                <rect x="11" y="11" width="12" height="12" rx="2" fill="#00A859"/>
+                                <rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="#071118" stroke-width="6"/>
+                                <rect x="77" y="11" width="12" height="12" rx="2" fill="#00A859"/>
+                                <rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="#071118" stroke-width="6"/>
+                                <rect x="11" y="77" width="12" height="12" rx="2" fill="#00A859"/>
+                                <g fill="#071118">
+                                    <rect x="38" y="8" width="7" height="7" rx="1"/><rect x="52" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="8" y="42" width="7" height="7" rx="1"/><rect x="22" y="48" width="7" height="7" rx="1"/>
+                                    <rect x="74" y="40" width="7" height="7" rx="1"/><rect x="86" y="54" width="7" height="7" rx="1"/>
+                                    <rect x="40" y="74" width="7" height="7" rx="1"/><rect x="60" y="80" width="7" height="7" rx="1"/>
+                                    <rect x="80" y="78" width="7" height="7" rx="1"/>
+                                </g>
+                                <rect x="38" y="38" width="24" height="24" rx="6" fill="#071118"/>
+                                <path d="M43 44h4l3 9 3-9h4l-5.2 13h-3.6L43 44z" fill="#00E676"/>
+                            </svg>
+                            <div class="qr-beam"></div>
+                        </div>
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <span class="text-[9.5px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/25">INDIAN UPI READY</span>
+                            <div class="font-mono text-xs font-bold text-white truncate">shop@upi · ₹250</div>
+                            <div class="text-[10px] text-gray-400 leading-snug">UPI Pay · Wi-Fi Auto-Join · WhatsApp · Web URLs</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-display font-bold text-xl text-text-primary">UPI &amp; Branded QR Studio</h2>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/25">New</span>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Create scannable, custom-colored QR codes for UPI payments (GPay/PhonePe/Paytm), Wi-Fi sharing, WhatsApp links, and URLs with instant HD PNG download.
+                    </p>
+                </div>
+
+                <a href="qr-studio.html" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-hc-green/12 hover:bg-hc-green text-hc-green dark:text-hc-neon hover:text-white font-bold text-xs flex items-center justify-between transition border border-hc-green/25">
+                    <span>Launch QR Studio</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- TOOL 6 (NEW): DEV & SECURITY STUDIO -->
+            <article class="tool-card glass-panel p-5 flex flex-col justify-between" data-cat="dev utility" data-keywords="password generator json formatter validator jwt decoder base64 url encoder word counter security">
+                <div>
+                    <div class="preview-stage p-3.5 flex flex-col justify-between mb-5">
+                        <div class="flex items-center justify-between text-[10px] font-mono">
+                            <span class="text-rose-400 font-bold"><i class="fas fa-shield-halved mr-1"></i>ZERO-SERVER</span>
+                            <button type="button" onclick="regenHubPass()" class="text-gray-300 hover:text-white bg-white/10 px-2 py-0.5 rounded font-semibold transition">
+                                <i class="fas fa-rotate mr-1 text-rose-400"></i>New
+                            </button>
+                        </div>
+                        <div class="my-auto space-y-2">
+                            <div class="bg-black/55 border border-white/10 rounded-xl px-3 py-2 font-mono text-xs font-bold text-white tracking-wider truncate" id="hubPassPreview">
+                                Vq8#nK4!pX2@mR7
+                            </div>
+                            <div class="grid grid-cols-4 gap-1">
+                                <span class="h-1.5 rounded-full bg-[#00E676]"></span>
+                                <span class="h-1.5 rounded-full bg-[#00E676]"></span>
+                                <span class="h-1.5 rounded-full bg-[#00E676]"></span>
+                                <span class="h-1.5 rounded-full bg-[#00E676]"></span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-mono text-gray-400">
+                            <span>JSON · JWT · Base64</span>
+                            <span>Word Stats</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-display font-bold text-xl text-text-primary">Dev &amp; Security Studio</h2>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 border border-rose-500/25">New</span>
+                    </div>
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Cryptographic Password Generator, JSON Beautifier &amp; Validator, JWT Token Inspector, Base64/URL Codec, and Live Text Word Counter.
+                    </p>
+                </div>
+
+                <a href="dev-utils.html" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-hc-green/12 hover:bg-hc-green text-hc-green dark:text-hc-neon hover:text-white font-bold text-xs flex items-center justify-between transition border border-hc-green/25">
+                    <span>Open Dev Studio</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </article>
+
+        </section>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16">
+            <div class="w-14 h-14 rounded-2xl bg-hc-green/12 text-hc-green mx-auto flex items-center justify-center text-2xl mb-4">
+                <i class="fas fa-magnifying-glass"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl mb-1">No matching tools found</h3>
+            <p class="text-sm text-text-secondary mb-5">Try searching for "cube", "crypto", "prompt", "SSH", "QR", or "JSON".</p>
+            <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-hc-green text-white font-bold text-xs">Show All 6 Tools</button>
         </div>
 
-        <!-- Tools Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-            
-            <!-- Tool 1: Crypto & Finance -->
-            <a href="crypto-calculator.html" class="bg-[#111B21] border border-gray-800 p-8 rounded-2xl hover:border-green-500 transition group">
-                <div class="w-14 h-14 bg-green-500/10 text-green-500 flex items-center justify-center rounded-xl text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-chart-line"></i></div>
-                <h2 class="text-2xl font-bold text-white mb-2">Finance & Crypto ROI</h2>
-                <p class="text-gray-400 text-sm">Calculate Binance futures profits, Angel One margins, and Groww SIP returns instantly.</p>
+        <!-- ================= FLAGSHIP APP BANNER (HAAL CHAAL AUTO-SYNC) ================= -->
+        <section class="mt-14 glass-panel p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-hc-green/30">
+            <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden shadow-xl border border-white/15 shrink-0 bg-hc-green flex items-center justify-center">
+                    <img src="icon.png" alt="Haal Chaal App Icon" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="text-white font-black text-xl hidden">HA</span>
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-hc-green dark:text-hc-neon mb-1">
+                        <i class="fab fa-android"></i> Flagship Android App · <span id="hubAppVer">Latest Release</span>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl text-text-primary">Try Haal Chaal — India's Private Messaging App</h2>
+                    <p class="text-sm text-text-secondary mt-1 max-w-xl">
+                        End-to-end encrypted chats, thermal-cool HD video calling with Portrait Face Glow, 24-hour status stories, and custom photo wallpapers.
+                    </p>
+                </div>
+            </div>
+            <a href="index.html#download" class="shrink-0 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#00A859] to-[#007A40] text-white font-bold text-sm shadow-lg hover:scale-[1.02] transition inline-flex items-center gap-2.5">
+                <i class="fas fa-download"></i>
+                <span>Explore &amp; Download</span>
             </a>
+        </section>
 
-            <!-- Tool 2: AI Prompts -->
-            <a href="ai-prompts.html" class="bg-[#111B21] border border-gray-800 p-8 rounded-2xl hover:border-blue-500 transition group">
-                <div class="w-14 h-14 bg-blue-500/10 text-blue-500 flex items-center justify-center rounded-xl text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-robot"></i></div>
-                <h2 class="text-2xl font-bold text-white mb-2">AI Prompt Engineering</h2>
-                <p class="text-gray-400 text-sm">Generate high-quality prompts for DaVinci AI, Canva Pro templates, and Fliki video scripts.</p>
-            </a>
-
-            <!-- Tool 3: SSH & Dev Commands -->
-            <a href="ssh-tools.html" class="bg-[#111B21] border border-gray-800 p-8 rounded-2xl hover:border-purple-500 transition group">
-                <div class="w-14 h-14 bg-purple-500/10 text-purple-500 flex items-center justify-center rounded-xl text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-terminal"></i></div>
-                <h2 class="text-2xl font-bold text-white mb-2">Terminal & SSH Guide</h2>
-                <p class="text-gray-400 text-sm">Essential mobile terminal SSH commands, local database sync scripts, and server troubleshooting logs.</p>
-            </a>
-
-            <!-- Tool 4: Speedcubing -->
-            <a href="speedcube.html" class="bg-[#111B21] border border-gray-800 p-8 rounded-2xl hover:border-orange-500 transition group">
-                <div class="w-14 h-14 bg-orange-500/10 text-orange-500 flex items-center justify-center rounded-xl text-2xl mb-6 group-hover:scale-110 transition"><i class="fas fa-cube"></i></div>
-                <h2 class="text-2xl font-bold text-white mb-2">Speedcubing Algorithms</h2>
-                <p class="text-gray-400 text-sm">Master advanced layer-by-layer formulas and execution strategies to optimize your solving time.</p>
-            </a>
-
-        </div>
-
-        <!-- ================= ABOUT THIS HUB (SEO) ================= -->
-        <section class="mt-16 bg-[#111B21] p-8 rounded-2xl border border-gray-800 shadow-xl" aria-label="About Velqur Tools Hub">
-            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Ultimate Developer & Creator Tools Hub</h2>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                Welcome to the <strong>Velqur Global Tools Hub</strong>, your one-stop destination for highly optimized, browser-based utilities. Designed by <span class="text-green-500 font-semibold">Ankit Shrivastav</span>, this platform provides lightning-fast solutions for developers, traders, and creative professionals. Every tool operates seamlessly on your local device, ensuring zero latency and absolute data privacy.
-            </p>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                Whether you need to calculate real-time <strong>Binance Futures ROI</strong> and <strong>Groww SIP compounding</strong>, or engineer high-converting <em>DaVinci AI prompts</em> and <em>Fliki video scripts</em>, our tools are built for precision. We also offer comprehensive guides for <strong>Mobile SSH terminal commands</strong> and advanced <strong>Speedcubing algorithms (CFOP, OLL, PLL)</strong> for puzzle enthusiasts.
-            </p>
-            <p class="text-gray-400 text-sm leading-relaxed">
-                By eliminating heavy server-side processing, Velqur ensures that your workflows remain uninterrupted. Explore the premium toolkits above to streamline your financial planning, automate your AI prompt generation, and enhance your technical productivity today.
-            </p>
+        <!-- ================= EDITORIAL OVERVIEW (AdSense & SEO Trust) ================= -->
+        <section class="mt-12 glass-panel p-7 sm:p-9" aria-label="About Velqur Tools Hub">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Why Developers, Traders &amp; Creators Use Velqur Tools</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-text-secondary leading-relaxed">
+                <p>
+                    The <strong class="text-text-primary">Velqur Global Tools Hub</strong> is engineered around one guiding principle: high-utility web software should launch instantaneously and respect your privacy. Instead of routing your financial numbers, passwords, JSON payloads, or Rubik's Cube camera frames through remote servers, every calculation and visualization executes locally inside your browser tab.
+                </p>
+                <p>
+                    Designed and maintained by <strong class="text-hc-green dark:text-hc-neon">Ankit Shrivastav</strong>, the suite brings together practical daily utilities — from live <strong class="text-text-primary">Binance Futures &amp; Indian SIP calculators</strong> and <strong class="text-text-primary">UPI QR generation</strong> to <strong class="text-text-primary">230+ Linux/Docker/SSH commands</strong>, <strong class="text-text-primary">multi-engine AI prompts</strong>, and a <strong class="text-text-primary">camera-powered 3D Rubik's Cube solver</strong>.
+                </p>
+            </div>
         </section>
 
         <!-- AdSense Display Ad Slot -->
-        <div class="mt-12 text-center p-4 border border-dashed border-gray-800 bg-gray-900/30 rounded-xl text-gray-500 font-mono text-xs">
-            <span class="block mb-2">SPONSORED ADVERTISEMENT</span>
+        <div class="mt-10 text-center p-4 border border-dashed border-border-glass-subtle rounded-2xl text-text-secondary font-mono text-xs">
+            <span class="block mb-2 opacity-70">SPONSORED ADVERTISEMENT</span>
             <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-client="ca-pub-6277909939753506"
                  data-ad-slot="auto"
                  data-ad-format="auto"
                  data-full-width-responsive="true"></ins>
-            <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
-
     </main>
 
-    <!-- ==========================================================================
-         FOOTER SECTION (Legal & Contact - Dark Theme Version)
-         ========================================================================== -->
-    <footer class="relative z-50 mt-10 border-t border-gray-800 bg-[#0B141A] pb-4">
-        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            
-            <!-- Left: Copyright & Founder -->
-            <div class="text-center md:text-left text-sm text-gray-400">
-                <p class="font-bold text-gray-200 mb-1 text-lg">
-                    &copy; 2026 Velqur. All rights reserved.
-                </p>
-                <p class="mt-1">
-                    Built with <i class="fa-solid fa-heart text-red-500"></i> by 
-                    <span class="font-bold text-green-500">Ankit Shrivastav</span> 
-                    <span class="text-xs ml-1 opacity-80">(Founder & Developer)</span>
-                </p>
+    <!-- ================= FOOTER ================= -->
+    <footer class="mt-10 border-t border-border-glass-subtle bg-[var(--bg-glass-heavy)] backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5 text-center md:text-left text-sm text-text-secondary">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 rounded-xl shadow-lg shrink-0" aria-label="Velqur Brand Logo">
+                    <defs>
+                        <linearGradient id="vqHubFoot" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00E676"/>
+                            <stop offset="55%" stop-color="#00A859"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#071118"/>
+                    <path d="M16 18h10.5l5.5 16.5L37.5 18H48L35.2 48h-6.4L16 18z" fill="url(#vqHubFoot)"/>
+                    <circle cx="32" cy="15" r="3" fill="#00E676"/>
+                </svg>
+                <div>
+                    <p class="font-bold text-text-primary text-base font-display">&copy; 2026 Velqur. All rights reserved.</p>
+                    <p class="text-xs mt-0.5">
+                        Built with <i class="fa-solid fa-heart text-red-500"></i> in India by
+                        <span class="font-bold text-hc-green dark:text-hc-neon">Ankit Shrivastav</span>
+                    </p>
+                </div>
             </div>
 
-            <!-- Right: Legal Links & Contact -->
-            <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-400">
-                <a href="about.html" class="hover:text-green-500 transition-colors duration-300">About Us</a>
-                <a href="privacy.html" class="hover:text-green-500 transition-colors duration-300">Privacy Policy</a>
-                <a href="mailto:customerservice@velqur.in" class="hover:text-green-500 transition-colors duration-300">
-                    <i class="fa-solid fa-envelope mr-1"></i> customerservice@velqur.in
+            <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold text-text-secondary">
+                <a href="index.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Home</a>
+                <a href="about.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">About Us</a>
+                <a href="privacy.html" class="hover:text-hc-green dark:hover:text-hc-neon transition">Privacy Policy</a>
+                <a href="mailto:customerservice@velqur.in" class="hover:text-hc-green dark:hover:text-hc-neon transition">
+                    <i class="fa-solid fa-envelope mr-1"></i>customerservice@velqur.in
                 </a>
             </div>
         </div>
     </footer>
 
+    <script>
+        /* ==========================================================================
+           1. UNIFIED DUAL THEME SYNC (Matches index.html `hc_theme`)
+           ========================================================================== */
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(dark) {
+            htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+            themeIcon.className = dark ? 'fas fa-moon' : 'fas fa-sun';
+            try { localStorage.setItem('hc_theme', dark ? 'dark' : 'light'); } catch (_) {}
+        }
+
+        let isDark = true;
+        try {
+            const saved = localStorage.getItem('hc_theme');
+            isDark = saved ? saved === 'dark' : true;
+        } catch (_) {}
+        applyTheme(isDark);
+
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme(isDark);
+        });
+
+        /* ==========================================================================
+           2. LIVE SEARCH & CATEGORY FILTERING
+           ========================================================================== */
+        const searchInput = document.getElementById('hubSearch');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const filterBtns = document.querySelectorAll('.filter-pill');
+        const cards = document.querySelectorAll('.tool-card');
+        const emptyState = document.getElementById('emptyState');
+        let activeCat = 'all';
+
+        function applyFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            clearBtn.classList.toggle('hidden', q.length === 0);
+            let visible = 0;
+
+            cards.forEach((card) => {
+                const cats = (card.dataset.cat || '').split(' ');
+                const kw = (card.dataset.keywords || '') + ' ' + card.textContent.toLowerCase();
+                const catMatch = activeCat === 'all' || cats.includes(activeCat);
+                const textMatch = !q || kw.includes(q);
+                const show = catMatch && textMatch;
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+
+            emptyState.classList.toggle('hidden', visible > 0);
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            applyFilters();
+            searchInput.focus();
+        });
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCat = btn.dataset.cat;
+                applyFilters();
+            });
+        });
+
+        function resetFilters() {
+            searchInput.value = '';
+            activeCat = 'all';
+            filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.cat === 'all'));
+            applyFilters();
+        }
+
+        /* ==========================================================================
+           3. LIVE MINI-WIDGET INTERACTIONS (Cube, Binance BTC, CSPRNG Password, GH Ver)
+           ========================================================================== */
+        const CUBE_COLORS = ['#00C853', '#2E62FF', '#FF3B30', '#FFD500', '#FF9500', '#FFFFFF'];
+        const CUBE_MOVES = ["R U R' U'", "F R U R' U' F'", "R U2 R' U' R U' R'", "U R U' L' U R' U' L"];
+        let hubCube = ['#00C853', '#FFD500', '#2E62FF', '#FF3B30', '#00C853', '#FFFFFF', '#FF9500', '#2E62FF', '#FFD500'];
+
+        function renderHubCube() {
+            const grid = document.getElementById('hubCubeGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            hubCube.forEach((hex, idx) => {
+                const t = document.createElement('button');
+                t.type = 'button';
+                t.className = 'mini-tile';
+                t.style.backgroundColor = hex;
+                t.addEventListener('click', () => {
+                    if (idx === 4) return;
+                    hubCube[idx] = CUBE_COLORS[(CUBE_COLORS.indexOf(hubCube[idx]) + 1) % CUBE_COLORS.length];
+                    t.style.backgroundColor = hubCube[idx];
+                });
+                grid.appendChild(t);
+            });
+        }
+
+        function scrambleHubCube() {
+            hubCube = hubCube.map((_, i) => i === 4 ? '#00C853' : CUBE_COLORS[Math.floor(Math.random() * CUBE_COLORS.length)]);
+            renderHubCube();
+            document.getElementById('hubCubeMoves').textContent = CUBE_MOVES[Math.floor(Math.random() * CUBE_MOVES.length)];
+        }
+
+        function regenHubPass() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';
+            const arr = new Uint32Array(15);
+            let out = '';
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(arr);
+                for (let i = 0; i < arr.length; i++) out += chars[arr[i] % chars.length];
+            } else {
+                for (let i = 0; i < 15; i++) out += chars[Math.floor(Math.random() * chars.length)];
+            }
+            document.getElementById('hubPassPreview').textContent = out;
+        }
+
+        async function hydrateLiveBadges() {
+            // Live BTC Ticker
+            try {
+                const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
+                if (res.ok) {
+                    const data = await res.json();
+                    const p = parseFloat(data.price);
+                    if (!Number.isNaN(p)) {
+                        document.getElementById('hubBtcPrice').textContent = '$' + p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    }
+                }
+            } catch (_) {}
+
+            // Latest Haal Chaal GitHub Release Tag
+            try {
+                const res = await fetch('https://api.github.com/repos/ankitucr/haalchaal-apk/releases/latest');
+                if (res.ok) {
+                    const rel = await res.json();
+                    if (rel.tag_name) {
+                        document.getElementById('hubAppVer').textContent = `${rel.tag_name} Live`;
+                    }
+                }
+            } catch (_) {}
+        }
+
+        renderHubCube();
+        hydrateLiveBadges();
+    </script>
 </body>
 </html>
