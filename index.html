@@ -1030,7 +1030,7 @@
     </section>
 
     <!-- ==========================================================================
-         SECTION 2: CORE FEATURES (Aligned 100% with Haal Chaal v1.0.11)
+         SECTION 2: CORE FEATURES
          ========================================================================== -->
     <section id="features" class="py-20 sm:py-24 px-5 sm:px-6 relative z-10">
         <div class="max-w-7xl mx-auto">
@@ -1167,7 +1167,7 @@
                         </div>
 
                         <div class="flex gap-3.5 items-start">
-                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-reply text-xs"></i></span>
+                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-bell text-xs"></i></span>
                             <div>
                                 <p class="font-bold text-text-primary">3-Tier Notification Inline Reply &amp; Missed Call Alerts</p>
                                 <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Reply directly from the shade in foreground, background, or killed states with automatic token refresh — plus dedicated Missed Call notifications with Call Back.</p>
@@ -1178,12 +1178,12 @@
                             <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-share-from-square text-xs"></i></span>
                             <div>
                                 <p class="font-bold text-text-primary">Native Android System Share Sheet</p>
-                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Haal Chaal now appears directly in your phone's Share menu to send photos, videos, PDFs, links, and text to multiple chats at once.</p>
+                                <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Haal Chaal appears directly in your phone's Share menu to send photos, videos, PDFs, links, and text to multiple chats at once.</p>
                             </div>
                         </div>
 
                         <div class="flex gap-3.5 items-start">
-                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-image text-xs"></i></span>
+                            <span class="w-7 h-7 rounded-xl bg-hc-green/15 text-hc-green dark:text-hc-neon flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-palette text-xs"></i></span>
                             <div>
                                 <p class="font-bold text-text-primary">Custom Gallery Wallpapers &amp; Smooth Animations</p>
                                 <p class="text-text-secondary text-xs sm:text-sm mt-0.5">Pick your own photo background with dimming control, enjoy fluid message send/receive animations, balanced typography, and clean calibrated haptics.</p>
@@ -1502,8 +1502,8 @@
            3. FAST SPLASH SCREEN + ZERO-MAINTENANCE GITHUB RELEASE AUTO-SYNC
            ========================================================================== */
         const GITHUB_REPO = 'ankitucr/haalchaal-apk';
-        const RELEASE_CACHE_KEY = 'hc_github_latest_release_v2';
-        const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000; // 10 min cache to protect API quota
+        const RELEASE_CACHE_KEY = 'hc_github_latest_release_v3';
+        const RELEASE_CACHE_TTL_MS = 2 * 60 * 1000; // 2-min cache so new releases reflect fast
         window.__hcLatestTag = '';
 
         function initPageExperience() {
@@ -1527,6 +1527,18 @@
             document.addEventListener('DOMContentLoaded', initPageExperience);
         } else {
             initPageExperience();
+        }
+
+        function stripMarkdown(str) {
+            return String(str || '')
+                .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+                .replace(/`([^`]+)`/g, '$1')
+                .replace(/\*\*([^*]+)\*\*/g, '$1')
+                .replace(/\*([^*]+)\*/g, '$1')
+                .replace(/__([^_]+)__/g, '$1')
+                .replace(/~~([^~]+)~~/g, '$1')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
         function pickIconForNote(text) {
@@ -1585,7 +1597,7 @@
                 } else {
                     const clean = stripMarkdown(content);
                     const colonIdx = clean.indexOf(':');
-                    if (colonIdx > 4 && colonIdx < 52) {
+                    if (colonIdx > 4 && colonIdx < 56) {
                         title = clean.slice(0, colonIdx).trim();
                         desc = clean.slice(colonIdx + 1).trim();
                     } else {
@@ -1695,7 +1707,6 @@
         }
 
         async function syncLatestGithubRelease() {
-            // Paint immediately from fresh local cache if available (0ms UI + rate-limit safe)
             let hasFreshCache = false;
             try {
                 const raw = localStorage.getItem(RELEASE_CACHE_KEY);
